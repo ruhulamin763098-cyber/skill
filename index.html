@@ -798,6 +798,118 @@
                 text-decoration: underline
             }
 
+            /* Premium subscription CTA (seal style) */
+            .gateSubCta {
+                width: 100%;
+                margin-top: 16px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 11px 14px;
+                border: 1px solid rgba(255,255,255,.17);
+                border-radius: 14px;
+                background: linear-gradient(180deg,#2f86e0 0%,#1c63bd 52%,#14509c 100%);
+                color: #fff;
+                font-family: inherit;
+                text-align: left;
+                cursor: pointer;
+                box-shadow: 0 14px 30px -14px rgba(30,110,210,.9),inset 0 1px 0 rgba(255,255,255,.26);
+                transition: transform .16s ease,filter .16s ease,box-shadow .16s ease
+            }
+
+            .gateSubCta:hover {
+                transform: translateY(-1px);
+                filter: brightness(1.06);
+                box-shadow: 0 18px 36px -14px rgba(30,110,210,1),inset 0 1px 0 rgba(255,255,255,.3)
+            }
+
+            .gateSubCta:active {
+                transform: translateY(0);
+                filter: brightness(.98)
+            }
+
+            .gateSubCta:focus-visible {
+                outline: 2px solid #7cc7ff;
+                outline-offset: 2px
+            }
+
+            .gscSeal {
+                flex: none;
+                width: 42px;
+                height: 42px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                filter: drop-shadow(0 2px 4px rgba(0,0,0,.28))
+            }
+
+            .gscSeal svg {
+                width: 42px;
+                height: 42px;
+                display: block
+            }
+
+            .gscBody {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 2px
+            }
+
+            .gscTitle {
+                font-size: 14.5px;
+                font-weight: 800;
+                letter-spacing: -.01em;
+                line-height: 1.25
+            }
+
+            .gscMeta {
+                font-size: 9.5px;
+                font-weight: 700;
+                letter-spacing: .13em;
+                text-transform: uppercase;
+                color: rgba(255,255,255,.74)
+            }
+
+            .gscArrow {
+                flex: none;
+                font-size: 17px;
+                font-weight: 700;
+                opacity: .85;
+                transition: transform .16s ease
+            }
+
+            .gateSubCta:hover .gscArrow {
+                transform: translateX(3px)
+            }
+
+            @media (max-width: 420px) {
+                .gateSubCta {
+                    gap:10px;
+                    padding: 10px 12px;
+                    border-radius: 12px
+                }
+
+                .gscSeal,.gscSeal svg {
+                    width: 36px;
+                    height: 36px
+                }
+
+                .gscTitle {
+                    font-size: 13px
+                }
+
+                .gscMeta {
+                    font-size: 8.5px;
+                    letter-spacing: .1em
+                }
+
+                .gscArrow {
+                    font-size: 15px
+                }
+            }
+
             @media (max-width: 560px) {
                 .subHead h1 {
                     font-size:27px
@@ -8462,7 +8574,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     document.getElementById('gatePlansLink').style.display = 'none';
                     var em = auth.currentUser ? auth.currentUser.email : '';
                     var info = expired ? 'Renew করতে admin-কে এই ইমেইলটা জানান: ' : 'Access পেতে admin-কে এই ইমেইলটা জানান: ';
-                    gateExtra.innerHTML = '<div style="margin-top:14px;font-size:13px;color:#a1a1aa;">' + info + '<b style="color:#fff;">' + em + '</b></div>' + '<button id="gateSubBtn" class="gbtn" type="button" style="width:100%;margin-top:14px;background:linear-gradient(135deg,#22c1e6,#0ea5c4);color:#04121c;">💳 ' + (expired ? 'Renew' : 'Subscribe') + ' — ৳450 / month</button>' + '<div style="margin-top:9px;font-size:12px;color:#8d96ab;">bKash: <b style="color:#e7f4ff;">01351086148</b> · WhatsApp: <b style="color:#e7f4ff;">+880 1601-674115</b></div>' + '<button id="gateSignOutBtn" class="gbtn" style="margin-top:14px;background:#27272a;">অন্য Gmail দিয়ে চেষ্টা করুন</button>';
+                    gateExtra.innerHTML = '<div style="margin-top:14px;font-size:13px;color:#a1a1aa;">' + info + '<b style="color:#fff;">' + em + '</b></div>' + '<button id="gateSubBtn" class="gateSubCta" type="button">' + '<span class="gscSeal" aria-hidden="true">' + '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' + '<polygon fill="#ffffff" points="24,2 28.1,8.6 35,5 35.3,12.7 43.1,13 39.5,19.9 46,24 39.5,28.1 43.1,35 35.3,35.3 35,43.1 28.1,39.5 24,46 19.9,39.5 13,43.1 12.7,35.3 5,35 8.6,28.1 2,24 8.6,19.9 5,13 12.7,12.7 13,5 19.9,8.6"/>' + '<path fill="#1657a5" d="M24 12.5 L25.12 15.96 L28.76 15.96 L25.82 18.09 L26.94 21.55 L24 19.41 L21.06 21.55 L22.18 18.09 L19.24 15.96 L22.88 15.96 Z"/>' + '<path fill="#1657a5" d="M16.5 23.8 L17.22 26.01 L19.54 26.01 L17.66 27.38 L18.38 29.59 L16.5 28.22 L14.62 29.59 L15.34 27.38 L13.46 26.01 L15.78 26.01 Z"/>' + '<path fill="#1657a5" d="M31.5 23.8 L32.22 26.01 L34.54 26.01 L32.66 27.38 L33.38 29.59 L31.5 28.22 L29.62 29.59 L30.34 27.38 L28.46 26.01 L30.78 26.01 Z"/>' + '</svg>' + '</span>' + '<span class="gscBody">' + '<span class="gscTitle">' + (expired ? 'Renew' : 'Subscribe') + ' — ৳450 / month</span>' + '<span class="gscMeta">SKILL ITBD · Premium Access</span>' + '</span>' + '<span class="gscArrow" aria-hidden="true">→</span>' + '</button>' + '<div style="margin-top:9px;font-size:12px;color:#8d96ab;">bKash: <b style="color:#e7f4ff;">01351086148</b> · WhatsApp: <b style="color:#e7f4ff;">+880 1601-674115</b></div>' + '<button id="gateSignOutBtn" class="gbtn" style="margin-top:14px;background:#27272a;">অন্য Gmail দিয়ে চেষ্টা করুন</button>';
                     document.getElementById('gateSubBtn').onclick = function() {
                         if (window.rpOpenSubscription)
                             window.rpOpenSubscription();
