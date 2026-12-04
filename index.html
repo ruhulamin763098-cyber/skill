@@ -880,29 +880,11 @@
                     <p>One plan. Everything included. Pay securely with bKash and get access after verification.</p>
                 </div>
                 <div class="planCard">
-                    <div class="planBadge">MOST POPULAR</div>
-                    <div class="planName">Basic</div>
+                    <div class="planName">Motion &amp; Similarity Checker</div>
                     <div class="planPrice">
                         ৳450<small>Tk/Month</small>
                     </div>
-                    <div class="planSub">Monthly subscription</div>
-                    <ul class="planFeatures">
-                        <li>
-                            <span class="tick">✓</span> Unlimited Metadata Generations
-                        </li>
-                        <li>
-                            <span class="tick">✓</span> Full Image to Prompt Features
-                        </li>
-                        <li>
-                            <span class="tick">✓</span> Full Access to Metadata Customization
-                        </li>
-                        <li>
-                            <span class="tick">✓</span> Fast Processing
-                        </li>
-                        <li>
-                            <span class="tick">✓</span> Priority Support
-                        </li>
-                    </ul>
+                    <div class="planSub">Remover Pack</div>
                     <button class="payBtn" type="button" id="subPayBtn">Pay with bKash</button>
                     <div class="secureNote">🔒 Manual verification via WhatsApp</div>
                 </div>
@@ -931,7 +913,7 @@
                     <button class="bkCopy" type="button" id="bkCopyBtn">Copy</button>
                 </div>
                 <div class="payField">
-                    <label for="payPhoneInput">Phone Number (Optional)</label>
+                    <label for="payPhoneInput">Phone Number</label>
                     <input id="payPhoneInput" type="tel" placeholder="Enter your phone number" autocomplete="tel">
                 </div>
                 <div class="payField">
@@ -1033,12 +1015,17 @@
                         payMsg.textContent = 'Please sign in with Google first, then submit your payment proof.';
                         return;
                     }
+                    if (!phone) {
+                        payMsg.textContent = 'Please enter your phone number.';
+                        phoneInput.focus();
+                        return;
+                    }
                     if (!trx) {
                         payMsg.textContent = 'Please enter your bKash Transaction ID.';
                         trxInput.focus();
                         return;
                     }
-                    var lines = ['Payment Verification Request', '', 'Plan: Basic Plan (1 Month)', 'Amount: ৳450', 'Payment Method: bKash', '', 'Customer Details:', '* Email: ' + email, '* Phone: ' + (phone || 'Not provided'), '', 'Transaction ID: ' + trx, '', 'Please verify my payment. Thank you!'];
+                    var lines = ['Payment Verification Request', 'Buy Motion Pro Subscription', '', 'Plan: Basic Plan (1 Month)', 'Amount: ৳450', 'Payment Method: bKash', '', 'Customer Details:', '* Email: ' + email, '* Phone: ' + phone, '', 'Transaction ID: ' + trx, '', 'Please verify my payment. Thank you!'];
                     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
                     var w = window.open(url, '_blank');
                     if (w) {
@@ -8359,6 +8346,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 var signOutBtn = document.getElementById('signOutBtn');
                 var userEmailLabel = document.getElementById('userEmailLabel');
                 var adminTabBtn = document.getElementById('adminTabBtn');
+                var accessExpiresAt = 0;
+                var accessCheckTimer = null;
 
                 signInBtn.onclick = function() {
                     signInBtn.disabled = true;
@@ -8377,6 +8366,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 
                 auth.onAuthStateChanged(function(user) {
                     if (!user) {
+                        stopExpiryWatch();
+                        accessExpiresAt = 0;
                         gate.style.display = 'flex';
                         appShell.style.display = 'none';
                         signInBtn.disabled = false;
@@ -8391,40 +8382,87 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     userEmailLabel.textContent = user.email;
 
                     if (email === ADMIN_EMAIL.toLowerCase()) {
-                        grantAccess(true);
+                        grantAccess(true, 0);
                         return;
                     }
 
                     db.collection('access').doc(email).get().then(function(doc) {
                         var data = doc.exists ? doc.data() : null;
                         var allowed = !!(data && data.allowed);
-                        var notExpired = !(data && data.expiresAt && data.expiresAt.toMillis() < Date.now());
+                        var expiresAt = data && data.expiresAt && typeof data.expiresAt.toMillis === 'function' ? data.expiresAt.toMillis() : 0;
+                        var notExpired = !expiresAt || expiresAt > Date.now();
                         if (allowed && notExpired) {
-                            grantAccess(false);
+                            grantAccess(false, expiresAt);
                         } else {
-                            denyAccess();
+                            denyAccess(null, !!expiresAt && !notExpired);
                         }
                     }).catch(function(e) {
                         denyAccess(e.message);
                     });
                 });
 
-                function grantAccess(isAdmin) {
+                function stopExpiryWatch() {
+                    if (accessCheckTimer) {
+                        clearInterval(accessCheckTimer);
+                        accessCheckTimer = null;
+                    }
+                }
+
+                function startExpiryWatch() {
+                    stopExpiryWatch();
+                    if (!accessExpiresAt || accessExpiresAt <= Date.now())
+                        return;
+                    accessCheckTimer = setInterval(checkAccessExpiry, 30000);
+                }
+
+                function checkAccessExpiry() {
+                    if (!accessExpiresAt)
+                        return;
+                    if (Date.now() >= accessExpiresAt) {
+                        accessExpiresAt = 0;
+                        stopExpiryWatch();
+                        denyAccess(null, true);
+                    }
+                }
+
+                window.addEventListener('focus', checkAccessExpiry);
+                document.addEventListener('visibilitychange', function() {
+                    if (!document.hidden)
+                        checkAccessExpiry();
+                });
+
+                function grantAccess(isAdmin, expiresAt) {
                     gate.style.display = 'none';
                     appShell.style.display = 'flex';
                     adminTabBtn.style.display = isAdmin ? '' : 'none';
+                    if (isAdmin) {
+                        stopExpiryWatch();
+                        accessExpiresAt = 0;
+                    } else {
+                        accessExpiresAt = expiresAt || 0;
+                        startExpiryWatch();
+                    }
                     if (isAdmin && window.rpShow)
                         window.rpShow('admin');
                 }
 
-                function denyAccess(errMsg) {
+                function denyAccess(errMsg, expired) {
+                    stopExpiryWatch();
+                    accessExpiresAt = 0;
                     gate.style.display = 'flex';
                     appShell.style.display = 'none';
-                    gateMsg.textContent = errMsg ? ('ত্রুটি: ' + errMsg) : 'আপনার অ্যাকাউন্টে এখনো subscription/access সক্রিয় করা হয়নি।';
-                    document.getElementById('gateTitle').textContent = 'Subscription required';
+                    if (errMsg) {
+                        gateMsg.textContent = 'ত্রুটি: ' + errMsg;
+                    } else if (expired) {
+                        gateMsg.textContent = 'আপনার ১ মাসের subscription শেষ হয়েছে। চালিয়ে যেতে আবার subscribe করুন।';
+                    } else {
+                        gateMsg.textContent = 'আপনার অ্যাকাউন্টে এখনো subscription/access সক্রিয় করা হয়নি।';
+                    }
+                    document.getElementById('gateTitle').textContent = expired ? 'Subscription expired' : 'Subscription required';
                     document.getElementById('gatePlansLink').style.display = 'none';
                     var em = auth.currentUser ? auth.currentUser.email : '';
-                    gateExtra.innerHTML = '<div style="margin-top:14px;font-size:13px;color:#a1a1aa;">' + 'Access পেতে admin-কে এই ইমেইলটা জানান: <b style="color:#fff;">' + em + '</b></div>' + '<button id="gateSubBtn" class="gbtn" type="button" style="width:100%;margin-top:14px;background:linear-gradient(135deg,#22c1e6,#0ea5c4);color:#04121c;">💳 Subscribe — ৳450 / month</button>' + '<div style="margin-top:9px;font-size:12px;color:#8d96ab;">bKash: <b style="color:#e7f4ff;">01351086148</b> · WhatsApp: <b style="color:#e7f4ff;">+880 1601-674115</b></div>' + '<button id="gateSignOutBtn" class="gbtn" style="margin-top:14px;background:#27272a;">অন্য Gmail দিয়ে চেষ্টা করুন</button>';
+                    var info = expired ? 'Renew করতে admin-কে এই ইমেইলটা জানান: ' : 'Access পেতে admin-কে এই ইমেইলটা জানান: ';
+                    gateExtra.innerHTML = '<div style="margin-top:14px;font-size:13px;color:#a1a1aa;">' + info + '<b style="color:#fff;">' + em + '</b></div>' + '<button id="gateSubBtn" class="gbtn" type="button" style="width:100%;margin-top:14px;background:linear-gradient(135deg,#22c1e6,#0ea5c4);color:#04121c;">💳 ' + (expired ? 'Renew' : 'Subscribe') + ' — ৳450 / month</button>' + '<div style="margin-top:9px;font-size:12px;color:#8d96ab;">bKash: <b style="color:#e7f4ff;">01351086148</b> · WhatsApp: <b style="color:#e7f4ff;">+880 1601-674115</b></div>' + '<button id="gateSignOutBtn" class="gbtn" style="margin-top:14px;background:#27272a;">অন্য Gmail দিয়ে চেষ্টা করুন</button>';
                     document.getElementById('gateSubBtn').onclick = function() {
                         if (window.rpOpenSubscription)
                             window.rpOpenSubscription();
@@ -8438,29 +8476,66 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 
                 // ---- Admin panel (Firestore-backed access manager) ----
                 var adminRendered = false;
+
+                function escHtml(v) {
+                    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) {
+                        return {
+                            '&': '&amp;',
+                            '<': '&lt;',
+                            '>': '&gt;',
+                            '"': '&quot;',
+                            "'": '&#39;'
+                        }[c];
+                    });
+                }
+
+                function grantAccessDoc(email, days, plan) {
+                    var expiresAt = null;
+                    if (days > 0) {
+                        expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + days * 86400000);
+                    }
+                    return db.collection('access').doc(email).set({
+                        allowed: true,
+                        plan: plan || 'monthly',
+                        expiresAt: expiresAt,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedBy: ADMIN_EMAIL
+                    }, {
+                        merge: true
+                    });
+                }
+
                 window.initAdminPanel = function() {
                     if (adminRendered)
                         return;
                     adminRendered = true;
                     var el = document.getElementById('fadmin');
-                    el.innerHTML = '<div style="max-width:760px;margin:0 auto;color:#f2f2f4;">' + '<h2 style="margin-top:0;">🛠️ Access Manager</h2>' + '<p style="color:#a1a1aa;font-size:13px;">এখানে যাদের Gmail "Grant" করবেন তারাই অ্যাপ ব্যবহার করতে পারবে।</p>' + '<div style="display:flex;gap:8px;margin:16px 0;flex-wrap:wrap;">' + '<input id="newEmail" placeholder="user@gmail.com" style="flex:1;min-width:200px;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<select id="newPlan" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="pro">Pro</option><option value="trial">Trial</option><option value="custom">Custom</option>' + '</select>' + '<button id="grantBtn" class="gbtn">Grant Access</button>' + '</div>' + '<div id="userList" style="font-size:13px;"></div>' + '</div>';
+                    el.innerHTML = '<div style="max-width:820px;margin:0 auto;color:#f2f2f4;">' + '<h2 style="margin-top:0;">🛠️ Access Manager</h2>' + '<p style="color:#a1a1aa;font-size:13px;">Grant a monthly pack. Access expires automatically after the selected duration, then the user must renew.</p>' + '<div style="display:flex;gap:8px;margin:16px 0;flex-wrap:wrap;">' + '<input id="newEmail" placeholder="user@gmail.com" style="flex:1;min-width:200px;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<select id="newPlan" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="monthly" selected>Monthly Pack</option><option value="pro">Pro</option><option value="trial">Trial</option><option value="custom">Custom</option>' + '</select>' + '<select id="newDuration" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="30" selected>1 Month (30 days)</option><option value="90">3 Months (90 days)</option><option value="180">6 Months (180 days)</option><option value="365">1 Year (365 days)</option><option value="0">No expiry</option>' + '</select>' + '<button id="grantBtn" class="gbtn">Grant Access</button>' + '</div>' + '<div id="adminMsg" style="font-size:12.5px;min-height:18px;margin:-6px 0 10px;"></div>' + '<div id="userList" style="font-size:13px;"></div>' + '</div>';
 
                     document.getElementById('grantBtn').onclick = function() {
                         var em = document.getElementById('newEmail').value.trim().toLowerCase();
                         var plan = document.getElementById('newPlan').value;
-                        if (!em)
+                        var days = parseInt(document.getElementById('newDuration').value, 10) || 0;
+                        var msg = document.getElementById('adminMsg');
+                        if (!em) {
+                            msg.style.color = '#f87171';
+                            msg.textContent = 'Please enter an email address.';
                             return;
-                        db.collection('access').doc(em).set({
-                            allowed: true,
-                            plan: plan,
-                            expiresAt: null,
-                            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                            updatedBy: ADMIN_EMAIL
-                        }, {
-                            merge: true
-                        }).then(function() {
+                        }
+                        msg.style.color = '#a1a1aa';
+                        msg.textContent = 'Saving...';
+                        grantAccessDoc(em, days, plan).then(function() {
                             document.getElementById('newEmail').value = '';
+                            msg.style.color = '#34d399';
+                            msg.textContent = days > 0 ? ('✅ Access granted for ' + days + ' days.') : '✅ Access granted with no expiry.';
+                            setTimeout(function() {
+                                if (msg.textContent.indexOf('✅') === 0)
+                                    msg.textContent = '';
+                            }, 4000);
                             renderUserList();
+                        }).catch(function(e) {
+                            msg.style.color = '#f87171';
+                            msg.textContent = '❌ ' + e.message;
                         });
                     }
                     ;
@@ -8477,10 +8552,16 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         var rows = [];
                         snap.forEach(function(doc) {
                             var d = doc.data();
+                            var expMs = d.expiresAt && typeof d.expiresAt.toMillis === 'function' ? d.expiresAt.toMillis() : 0;
+                            var expired = !!expMs && expMs < Date.now();
+                            var active = !!d.allowed && !expired;
                             rows.push({
                                 email: doc.id,
                                 allowed: !!d.allowed,
-                                plan: d.plan || '-'
+                                plan: d.plan || '-',
+                                expMs: expMs,
+                                expired: expired,
+                                active: active
                             });
                         });
                         if (!rows.length) {
@@ -8488,19 +8569,26 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                             return;
                         }
                         listEl.innerHTML = rows.map(function(r) {
-                            return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #202026;">' + '<span style="width:9px;height:9px;border-radius:50%;flex:none;background:' + (r.allowed ? '#34d399' : '#71717a') + ';"></span>' + '<span style="flex:1;">' + r.email + '</span>' + '<span style="font-size:11px;color:#a1a1aa;">' + r.plan + '</span>' + '<button data-email="' + r.email + '" data-allowed="' + r.allowed + '" class="toggleBtn chip">' + (r.allowed ? 'Revoke' : 'Grant') + '</button>' + '</div>';
+                            var status = !r.allowed ? 'Revoked' : r.expired ? 'Expired' : r.expMs ? ('Active until ' + new Date(r.expMs).toLocaleDateString('en-GB')) : 'Active (no expiry)';
+                            var dot = r.active ? '#34d399' : r.expired ? '#fbbf24' : '#71717a';
+                            var btnLabel = r.active ? 'Revoke' : r.expired ? 'Renew 30d' : 'Grant 30d';
+                            return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #202026;">' + '<span style="width:9px;height:9px;border-radius:50%;flex:none;background:' + dot + ';"></span>' + '<span style="flex:1;min-width:0;">' + escHtml(r.email) + '<br><small style="color:#a1a1aa;">' + escHtml(r.plan) + ' · ' + status + '</small></span>' + '<button data-email="' + escHtml(r.email) + '" data-active="' + r.active + '" class="toggleBtn chip">' + btnLabel + '</button>' + '</div>';
                         }).join('');
                         listEl.querySelectorAll('.toggleBtn').forEach(function(btn) {
                             btn.onclick = function() {
                                 var em = btn.dataset.email;
-                                var cur = btn.dataset.allowed === 'true';
-                                db.collection('access').doc(em).set({
-                                    allowed: !cur,
-                                    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                                    updatedBy: ADMIN_EMAIL
-                                }, {
-                                    merge: true
-                                }).then(renderUserList);
+                                var active = btn.dataset.active === 'true';
+                                if (active) {
+                                    db.collection('access').doc(em).set({
+                                        allowed: false,
+                                        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                                        updatedBy: ADMIN_EMAIL
+                                    }, {
+                                        merge: true
+                                    }).then(renderUserList);
+                                } else {
+                                    grantAccessDoc(em, 30, 'monthly').then(renderUserList);
+                                }
                             }
                             ;
                         });
