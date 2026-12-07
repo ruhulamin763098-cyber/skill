@@ -942,6 +942,280 @@
                 }
             }
         </style>
+        <style>
+            /* ===== Cute pill buttons (top tools + admin) ===== */
+            header .tab {
+                border-radius: 999px;
+                padding: 7px 15px 7px 8px;
+                background: linear-gradient(180deg,#101c2c,#0c1420);
+                border-color: rgba(56,189,248,.3);
+                color: #c7dcf2;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.06),0 8px 18px -16px rgba(56,189,248,.7);
+                transition: transform .16s ease,background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
+            }
+
+            header .tab svg {
+                width: 23px;
+                height: 23px;
+                flex: none;
+                padding: 4px;
+                box-sizing: border-box;
+                border-radius: 8px;
+                background: linear-gradient(135deg,rgba(56,189,248,.22),rgba(37,99,235,.22));
+                border: 1px solid rgba(125,211,252,.28);
+                color: #7dd3fc;
+                transition: transform .16s ease,background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
+            }
+
+            header .tab:hover {
+                color: #f0f9ff;
+                background: linear-gradient(180deg,#12243a,#0e1a2b);
+                border-color: rgba(56,189,248,.58);
+                box-shadow: 0 12px 24px -14px rgba(56,189,248,.85),inset 0 1px 0 rgba(255,255,255,.09);
+                transform: translateY(-2px);
+            }
+
+            header .tab:hover svg {
+                background: linear-gradient(135deg,#38bdf8,#2563eb);
+                border-color: rgba(191,219,254,.7);
+                color: #fff;
+                transform: rotate(-4deg) scale(1.07);
+            }
+
+            header .tab:active {
+                transform: translateY(0) scale(.97)
+            }
+
+            header .tab.on {
+                color: #fff;
+                background: linear-gradient(135deg,#0ea5e9 0%,#2563eb 100%);
+                border-color: rgba(191,219,254,.85);
+                box-shadow: 0 12px 26px -12px rgba(37,99,235,.95),inset 0 1px 0 rgba(255,255,255,.38);
+            }
+
+            header .tab.on svg {
+                background: rgba(255,255,255,.98);
+                border-color: rgba(255,255,255,.9);
+                color: #2563eb;
+                box-shadow: 0 4px 10px -4px rgba(0,0,0,.35);
+            }
+
+            header #signOutBtn {
+                background: rgba(56,189,248,.08);
+                border-color: rgba(56,189,248,.28);
+                color: #7dd3fc;
+            }
+
+            header #signOutBtn:hover {
+                background: rgba(56,189,248,.18);
+                color: #fff;
+                border-color: rgba(56,189,248,.5)
+            }
+
+            #fadmin .chip,#fadmin .gbtn {
+                font-weight: 700;
+                letter-spacing: .01em;
+                transition: transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease,color .16s ease,filter .16s ease;
+            }
+
+            #fadmin .chip:hover,#fadmin .gbtn:hover:not(:disabled) {
+                transform: translateY(-1px)
+            }
+
+            #fadmin .chip:active,#fadmin .gbtn:active:not(:disabled) {
+                transform: translateY(1px) scale(.985)
+            }
+
+            #fadmin .chip:focus-visible,#fadmin .gbtn:focus-visible {
+                outline: 2px solid #38bdf8;
+                outline-offset: 2px
+            }
+
+            #modeSwitch {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                padding: 4px;
+                margin-bottom: 12px;
+                background: #0d1420;
+                border: 1px solid #223047;
+                border-radius: 999px;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.05),0 8px 22px -18px rgba(56,189,248,.8);
+            }
+
+            #modeSwitch .chip {
+                background: transparent;
+                border: 1px solid transparent;
+                color: #8fa3bd;
+                padding: 8px 14px;
+            }
+
+            #modeSwitch .chip:hover {
+                background: rgba(56,189,248,.09);
+                color: #dbeafe
+            }
+
+            #modeSwitch .chip.on {
+                color: #fff;
+                background: linear-gradient(135deg,#38bdf8 0%,#2563eb 100%);
+                border-color: rgba(147,197,253,.7);
+                box-shadow: 0 8px 20px -8px rgba(37,99,235,.9),inset 0 1px 0 rgba(255,255,255,.3);
+            }
+
+            #grantBtn {
+                padding: 11px 24px;
+                border: 1px solid rgba(147,197,253,.6);
+                background: linear-gradient(135deg,#22c1e6 0%,#2563eb 100%);
+                color: #fff;
+                font-weight: 800;
+                box-shadow: 0 12px 28px -12px rgba(37,99,235,.95),inset 0 1px 0 rgba(255,255,255,.35);
+            }
+
+            #grantBtn:hover:not(:disabled) {
+                filter: brightness(1.06);
+                box-shadow: 0 16px 34px -12px rgba(37,99,235,1),inset 0 1px 0 rgba(255,255,255,.42);
+            }
+
+            #grantBtn:disabled {
+                filter: saturate(.45)
+            }
+
+            #clearEmailsBtn {
+                background: rgba(56,189,248,.08);
+                border-color: rgba(56,189,248,.3);
+                color: #7dd3fc;
+                padding: 9px 16px;
+            }
+
+            #clearEmailsBtn:hover {
+                background: rgba(56,189,248,.17);
+                color: #fff;
+                border-color: rgba(56,189,248,.55)
+            }
+
+            #selectAllBtn {
+                background: rgba(56,189,248,.08);
+                border-color: rgba(56,189,248,.32);
+                color: #7dd3fc;
+                padding: 8px 14px;
+            }
+
+            #selectAllBtn:hover {
+                background: rgba(56,189,248,.18);
+                color: #fff;
+                border-color: rgba(56,189,248,.55)
+            }
+
+            #bulkRenewBtn {
+                background: linear-gradient(135deg,#34d399,#0ea5a4);
+                border: 1px solid rgba(110,231,183,.6);
+                color: #04231f;
+                font-weight: 800;
+                box-shadow: 0 8px 20px -10px rgba(16,185,129,.9),inset 0 1px 0 rgba(255,255,255,.32);
+            }
+
+            #bulkRenewBtn:hover {
+                filter: brightness(1.06)
+            }
+
+            #bulkRevokeBtn {
+                background: linear-gradient(135deg,#fb7185,#e11d48);
+                border: 1px solid rgba(253,164,175,.55);
+                color: #fff;
+                font-weight: 800;
+                box-shadow: 0 8px 20px -10px rgba(225,29,72,.9),inset 0 1px 0 rgba(255,255,255,.25);
+            }
+
+            #bulkRevokeBtn:hover {
+                filter: brightness(1.06)
+            }
+
+            #bulkClearBtn {
+                background: rgba(148,163,184,.08);
+                border-color: rgba(148,163,184,.32);
+                color: #cbd5e1;
+            }
+
+            #bulkClearBtn:hover {
+                background: rgba(148,163,184,.16);
+                color: #fff
+            }
+
+            #userList .toggleBtn {
+                padding: 7px 14px;
+                white-space: nowrap
+            }
+
+            #userList .toggleBtn.primary {
+                background: rgba(56,189,248,.08);
+                border-color: rgba(56,189,248,.3);
+                color: #7dd3fc;
+            }
+
+            #userList .toggleBtn.primary:hover {
+                background: rgba(56,189,248,.18);
+                color: #fff;
+                border-color: rgba(56,189,248,.55)
+            }
+
+            #userList .toggleBtn.danger {
+                background: rgba(244,63,94,.08);
+                border-color: rgba(244,63,94,.34);
+                color: #fda4af;
+            }
+
+            #userList .toggleBtn.danger:hover {
+                background: rgba(244,63,94,.18);
+                color: #fff;
+                border-color: rgba(244,63,94,.6)
+            }
+
+            #fadmin input,#fadmin select,#fadmin textarea {
+                border-radius: 12px!important
+            }
+
+            #fadmin input:focus,#fadmin select:focus,#fadmin textarea:focus {
+                border-color: #38bdf8!important;
+                box-shadow: 0 0 0 3px rgba(56,189,248,.16)!important;
+            }
+
+            #fadmin .chip,#fadmin .gbtn {
+                border-radius: 999px!important
+            }
+
+            #fadmin #grantBtn {
+                font-weight: 800
+            }
+
+            #fadmin #bulkRenewBtn,#fadmin #bulkRevokeBtn {
+                font-weight: 800
+            }
+
+            #fadmin .chip:disabled,#fadmin .gbtn:disabled {
+                opacity: .5;
+                cursor: not-allowed;
+                transform: none!important
+            }
+
+            #adminMsg:empty,#listMsg:empty {
+                display: none
+            }
+
+            @media (max-width: 420px) {
+                #modeSwitch {
+                    display:flex;
+                    width: 100%;
+                    border-radius: 16px
+                }
+
+                #modeSwitch .chip {
+                    flex: 1;
+                    justify-content: center;
+                    padding: 8px 6px;
+                    font-size: 11.5px
+                }
+            }
+        </style>
     </head>
     <body>
         <div id="gate" class="gate-screen">
@@ -8784,8 +9058,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         return;
                     adminRendered = true;
                     var el = document.getElementById('fadmin');
-                    el.innerHTML = '<div style="max-width:900px;margin:0 auto;color:#f2f2f4;">' + '<h2 style="margin-top:0;">🛠️ Access Manager <span style="font-size:10px;letter-spacing:.1em;background:#12303b;border:1px solid #1f4a5a;color:#7dd3fc;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:6px;">SINGLE + BATCH</span></h2>' + '<p style="color:#a1a1aa;font-size:13px;margin:0 0 14px;">Add one email or paste a whole list — from WhatsApp, Excel, Gmail, anywhere. একটা বা অনেকগুলো ইমেইল একসাথে দিন; ডুপ্লিকেট বাদ যাবে, সবাই এক ক্লিকে access পাবে।</p>' + '<div style="background:#111116;border:1px solid #2a2a31;border-radius:12px;padding:14px;">' + '<div style="display:flex;gap:6px;margin-bottom:11px;">' + '<button id="modeSingleBtn" class="chip" type="button">✉️ Single email</button>' + '<button id="modeBatchBtn" class="chip" type="button">📋 Batch emails</button>' + '</div>' + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">' + '<label id="emailLabel" for="newEmails" style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#a1a1aa;">STUDENT EMAILS</label>' + '<span id="emailCount" style="font-size:12px;color:#71717a;">0 emails</span>' + '</div>' + '<div id="singleWrap" style="display:none;">' + '<input id="newEmail" type="email" spellcheck="false" autocomplete="off" placeholder="student@gmail.com" style="width:100%;box-sizing:border-box;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:11px 12px;border-radius:8px;font-size:14px;outline:none;">' + '<div style="color:#71717a;font-size:11.5px;margin-top:6px;">একজনের জন্য একটি ইমেইল। একাধিক হলে Batch emails-এ যান।</div>' + '</div>' + '<div id="batchWrap">' + '<textarea id="newEmails" rows="4" spellcheck="false" autocomplete="off" placeholder="Paste emails here — one per line or separated by commas&#10;rahim@gmail.com, karim@gmail.com&#10;student3@gmail.com" style="width:100%;box-sizing:border-box;resize:vertical;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;font:13px/1.6 Consolas,ui-monospace,monospace;outline:none;"></textarea>' + '<div id="emailPreview" style="display:none;margin-top:8px;max-height:86px;overflow:auto;font-size:12px;line-height:1.9;"></div>' + '</div>' + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;">' + '<select id="newPlan" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="monthly" selected>Monthly Pack</option><option value="pro">Pro</option><option value="trial">Trial</option><option value="custom">Custom</option>' + '</select>' + '<select id="newDuration" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="30" selected>1 Month (30 days)</option><option value="90">3 Months (90 days)</option><option value="180">6 Months (180 days)</option><option value="365">1 Year (365 days)</option><option value="0">No expiry</option>' + '</select>' + '<button id="grantBtn" class="gbtn" disabled style="opacity:.55;">Grant Access</button>' + '<button id="clearEmailsBtn" class="chip" type="button" style="margin-left:auto;">Clear</button>' + '</div>' + '</div>' + '<div id="adminMsg" role="status" style="font-size:12.5px;min-height:18px;margin:8px 0 2px;"></div>'
-                    + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 8px;">' + '<div style="font-size:13px;color:#a1a1aa;">Students <span id="userStats">…</span></div>' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' + '<button id="selectAllBtn" class="chip" type="button">Select all</button>' + '<input id="userSearch" type="search" placeholder="🔍 Search email…" autocomplete="off" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;min-width:180px;">' + '</div>' + '</div>' + '<div id="bulkBar" style="display:none;position:sticky;top:0;z-index:2;background:#0c2822;border:1px solid #1d5c4c;border-radius:10px;padding:9px 12px;margin-bottom:10px;align-items:center;gap:8px;flex-wrap:wrap;">' + '<b id="bulkCount" style="font-size:13px;color:#a7f3d0;">0 selected</b>' + '<button id="bulkRenewBtn" class="chip" type="button" style="background:#14532d;border-color:#22c55e;color:#bbf7d0;">✅ Renew +30 days</button>' + '<button id="bulkRevokeBtn" class="chip" type="button" style="background:#3f1d1d;border-color:#7f1d1d;color:#fecaca;">⛔ Revoke</button>' + '<button id="bulkClearBtn" class="chip" type="button">Clear</button>' + '</div>' + '<div id="listMsg" role="status" style="font-size:12.5px;min-height:16px;margin-bottom:4px;"></div>' + '<div id="userList" style="font-size:13px;"></div>' + '</div>';
+                    el.innerHTML = '<div style="max-width:900px;margin:0 auto;color:#f2f2f4;">' + '<h2 style="margin-top:0;">🛠️ Access Manager <span style="font-size:10px;letter-spacing:.1em;background:#12303b;border:1px solid #1f4a5a;color:#7dd3fc;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:6px;">SINGLE + BATCH</span></h2>' + '<p style="color:#a1a1aa;font-size:13px;margin:0 0 14px;">Add one email or paste a whole list — from WhatsApp, Excel, Gmail, anywhere. একটা বা অনেকগুলো ইমেইল একসাথে দিন; ডুপ্লিকেট বাদ যাবে, সবাই এক ক্লিকে access পাবে।</p>' + '<div style="background:#111116;border:1px solid #2a2a31;border-radius:12px;padding:14px;">' + '<div id="modeSwitch">' + '<button id="modeSingleBtn" class="chip" type="button">✉️ Single email</button>' + '<button id="modeBatchBtn" class="chip" type="button">📋 Batch emails</button>' + '</div>' + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">' + '<label id="emailLabel" for="newEmails" style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#a1a1aa;">STUDENT EMAILS</label>' + '<span id="emailCount" style="font-size:12px;color:#71717a;">0 emails</span>' + '</div>' + '<div id="singleWrap" style="display:none;">' + '<input id="newEmail" type="email" spellcheck="false" autocomplete="off" placeholder="student@gmail.com" style="width:100%;box-sizing:border-box;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:11px 12px;border-radius:8px;font-size:14px;outline:none;">' + '<div style="color:#71717a;font-size:11.5px;margin-top:6px;">একজনের জন্য একটি ইমেইল। একাধিক হলে Batch emails-এ যান।</div>' + '</div>' + '<div id="batchWrap">' + '<textarea id="newEmails" rows="4" spellcheck="false" autocomplete="off" placeholder="Paste emails here — one per line or separated by commas&#10;rahim@gmail.com, karim@gmail.com&#10;student3@gmail.com" style="width:100%;box-sizing:border-box;resize:vertical;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;font:13px/1.6 Consolas,ui-monospace,monospace;outline:none;"></textarea>' + '<div id="emailPreview" style="display:none;margin-top:8px;max-height:86px;overflow:auto;font-size:12px;line-height:1.9;"></div>' + '</div>' + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;">' + '<select id="newPlan" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="monthly" selected>Monthly Pack</option><option value="pro">Pro</option><option value="trial">Trial</option><option value="custom">Custom</option>' + '</select>' + '<select id="newDuration" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="30" selected>1 Month (30 days)</option><option value="90">3 Months (90 days)</option><option value="180">6 Months (180 days)</option><option value="365">1 Year (365 days)</option><option value="0">No expiry</option>' + '</select>' + '<button id="grantBtn" class="gbtn" disabled style="opacity:.55;">Grant Access</button>' + '<button id="clearEmailsBtn" class="chip" type="button" style="margin-left:auto;">Clear</button>' + '</div>' + '</div>' + '<div id="adminMsg" role="status" style="font-size:12.5px;min-height:18px;margin:8px 0 2px;"></div>'
+                    + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 8px;">' + '<div style="font-size:13px;color:#a1a1aa;">Students <span id="userStats">…</span></div>' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' + '<button id="selectAllBtn" class="chip" type="button">Select all</button>' + '<input id="userSearch" type="search" placeholder="🔍 Search email…" autocomplete="off" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;min-width:180px;">' + '</div>' + '</div>' + '<div id="bulkBar" style="display:none;position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#0b1a2e,#0d2238);border:1px solid #1e3a5f;border-radius:14px;padding:9px 12px;margin-bottom:10px;align-items:center;gap:8px;flex-wrap:wrap;">' + '<b id="bulkCount" style="font-size:13px;color:#bfdbfe;">0 selected</b>' + '<button id="bulkRenewBtn" class="chip" type="button">✅ Renew +30 days</button>' + '<button id="bulkRevokeBtn" class="chip" type="button">⛔ Revoke</button>' + '<button id="bulkClearBtn" class="chip" type="button">Clear</button>' + '</div>' + '<div id="listMsg" role="status" style="font-size:12.5px;min-height:16px;margin-bottom:4px;"></div>' + '<div id="userList" style="font-size:13px;"></div>' + '</div>';
 
                     var ta = document.getElementById('newEmails');
                     var single = document.getElementById('newEmail');
@@ -8938,13 +9212,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     var b = document.getElementById('modeBatchBtn');
                     if (!s || !b)
                         return;
-                    var singleOn = adminMode === 'single';
-                    s.style.background = singleOn ? '#12303b' : 'transparent';
-                    s.style.borderColor = singleOn ? '#22c1e6' : '#2a2a31';
-                    s.style.color = singleOn ? '#7dd3fc' : '#a1a1aa';
-                    b.style.background = singleOn ? 'transparent' : '#12303b';
-                    b.style.borderColor = singleOn ? '#2a2a31' : '#22c1e6';
-                    b.style.color = singleOn ? '#a1a1aa' : '#7dd3fc';
+                    s.classList.toggle('on', adminMode === 'single');
+                    b.classList.toggle('on', adminMode === 'batch');
                 }
 
                 function setAdminMode(mode, focus) {
@@ -9102,7 +9371,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         var status = !r.allowed ? 'Revoked' : r.expired ? 'Expired' : r.expMs ? ('Active until ' + new Date(r.expMs).toLocaleDateString('en-GB')) : 'Active (no expiry)';
                         var dot = r.active ? '#34d399' : r.expired ? '#fbbf24' : '#71717a';
                         var btnLabel = r.active ? 'Revoke' : r.expired ? 'Renew 30d' : 'Grant 30d';
-                        return '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #202026;">' + '<input type="checkbox" class="pickUser" data-email="' + escHtml(r.email) + '"' + (selectedEmails[r.email] ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#22c1e6;flex:none;cursor:pointer;" aria-label="Select ' + escHtml(r.email) + '">' + '<span style="width:9px;height:9px;border-radius:50%;flex:none;background:' + dot + ';"></span>' + '<span style="flex:1;min-width:0;word-break:break-all;">' + escHtml(r.email) + '<br><small style="color:#a1a1aa;">' + escHtml(r.plan) + ' · ' + status + '</small></span>' + '<button data-email="' + escHtml(r.email) + '" data-active="' + r.active + '" class="toggleBtn chip" type="button">' + btnLabel + '</button>' + '</div>';
+                        return '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #202026;">' + '<input type="checkbox" class="pickUser" data-email="' + escHtml(r.email) + '"' + (selectedEmails[r.email] ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#22c1e6;flex:none;cursor:pointer;" aria-label="Select ' + escHtml(r.email) + '">' + '<span style="width:9px;height:9px;border-radius:50%;flex:none;background:' + dot + ';"></span>' + '<span style="flex:1;min-width:0;word-break:break-all;">' + escHtml(r.email) + '<br><small style="color:#a1a1aa;">' + escHtml(r.plan) + ' · ' + status + '</small></span>' + '<button data-email="' + escHtml(r.email) + '" data-active="' + r.active + '" class="toggleBtn chip ' + (r.active ? 'danger' : 'primary') + '" type="button">' + btnLabel + '</button>' + '</div>';
                     }).join('');
 
                     listEl.querySelectorAll('.pickUser').forEach(function(cb) {
