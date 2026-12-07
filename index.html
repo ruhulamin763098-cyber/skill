@@ -8486,13 +8486,20 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     messagingSenderId: "981381483516",
                     appId: "1:981381483516:web:9c3d1159cfe8bbc7ad0079"
                 };
-                var ADMIN_EMAIL = "junayadmirdha6478@gmail.com";
+                var ADMIN_EMAILS = ["junayadmirdha6478@gmail.com", "ruhulamin763098@gmail.com"];
+                function isAdminEmail(email) {
+                    return ADMIN_EMAILS.indexOf(String(email || '').toLowerCase()) !== -1;
+                }
                 // ====================================================================
 
                 firebase.initializeApp(firebaseConfig);
                 var auth = firebase.auth();
                 var db = firebase.firestore();
                 var provider = new firebase.auth.GoogleAuthProvider();
+
+                function actingAdminEmail() {
+                    return (auth.currentUser && auth.currentUser.email) ? auth.currentUser.email.toLowerCase() : ADMIN_EMAILS[0];
+                }
 
                 var gate = document.getElementById('gate');
                 var appShell = document.getElementById('appShell');
@@ -8541,7 +8548,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     var email = (user.email || '').toLowerCase();
                     userEmailLabel.textContent = user.email;
 
-                    if (email === ADMIN_EMAIL.toLowerCase()) {
+                    if (isAdminEmail(email)) {
                         grantAccess(true, 0);
                         return;
                     }
@@ -8687,7 +8694,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         plan: plan || 'monthly',
                         expiresAt: expiresAt,
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                        updatedBy: ADMIN_EMAIL
+                        updatedBy: actingAdminEmail()
                     };
                 }
 
@@ -8732,7 +8739,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         return {
                             allowed: false,
                             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                            updatedBy: ADMIN_EMAIL
+                            updatedBy: actingAdminEmail()
                         };
                     }, onProgress);
                 }
