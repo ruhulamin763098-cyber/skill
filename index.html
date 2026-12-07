@@ -8776,38 +8776,58 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 
                 var adminRows = []
                   , selectedEmails = {}
-                  , listSearch = '';
+                  , listSearch = ''
+                  , adminMode = 'batch';
 
                 window.initAdminPanel = function() {
                     if (adminRendered)
                         return;
                     adminRendered = true;
                     var el = document.getElementById('fadmin');
-                    el.innerHTML = '<div style="max-width:900px;margin:0 auto;color:#f2f2f4;">' + '<h2 style="margin-top:0;">🛠️ Access Manager <span style="font-size:10px;letter-spacing:.1em;background:#12303b;border:1px solid #1f4a5a;color:#7dd3fc;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:6px;">BATCH</span></h2>' + '<p style="color:#a1a1aa;font-size:13px;margin:0 0 14px;">Add one email or paste a whole list — from WhatsApp, Excel, Gmail, anywhere. একটা বা অনেকগুলো ইমেইল একসাথে দিন; ডুপ্লিকেট বাদ যাবে, সবাই এক ক্লিকে access পাবে।</p>' + '<div style="background:#111116;border:1px solid #2a2a31;border-radius:12px;padding:14px;">' + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">' + '<label for="newEmails" style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#a1a1aa;">STUDENT EMAILS</label>' + '<span id="emailCount" style="font-size:12px;color:#71717a;">0 emails</span>' + '</div>' + '<textarea id="newEmails" rows="4" spellcheck="false" autocomplete="off" placeholder="Paste emails here — one per line or separated by commas&#10;rahim@gmail.com, karim@gmail.com&#10;student3@gmail.com" style="width:100%;box-sizing:border-box;resize:vertical;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;font:13px/1.6 Consolas,ui-monospace,monospace;outline:none;"></textarea>' + '<div id="emailPreview" style="display:none;margin-top:8px;max-height:86px;overflow:auto;font-size:12px;line-height:1.9;"></div>' + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;">' + '<select id="newPlan" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="monthly" selected>Monthly Pack</option><option value="pro">Pro</option><option value="trial">Trial</option><option value="custom">Custom</option>' + '</select>' + '<select id="newDuration" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="30" selected>1 Month (30 days)</option><option value="90">3 Months (90 days)</option><option value="180">6 Months (180 days)</option><option value="365">1 Year (365 days)</option><option value="0">No expiry</option>' + '</select>' + '<button id="grantBtn" class="gbtn" disabled style="opacity:.55;">Grant Access</button>' + '<button id="clearEmailsBtn" class="chip" type="button" style="margin-left:auto;">Clear</button>' + '</div>' + '</div>' + '<div id="adminMsg" role="status" style="font-size:12.5px;min-height:18px;margin:8px 0 2px;"></div>'
+                    el.innerHTML = '<div style="max-width:900px;margin:0 auto;color:#f2f2f4;">' + '<h2 style="margin-top:0;">🛠️ Access Manager <span style="font-size:10px;letter-spacing:.1em;background:#12303b;border:1px solid #1f4a5a;color:#7dd3fc;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:6px;">SINGLE + BATCH</span></h2>' + '<p style="color:#a1a1aa;font-size:13px;margin:0 0 14px;">Add one email or paste a whole list — from WhatsApp, Excel, Gmail, anywhere. একটা বা অনেকগুলো ইমেইল একসাথে দিন; ডুপ্লিকেট বাদ যাবে, সবাই এক ক্লিকে access পাবে।</p>' + '<div style="background:#111116;border:1px solid #2a2a31;border-radius:12px;padding:14px;">' + '<div style="display:flex;gap:6px;margin-bottom:11px;">' + '<button id="modeSingleBtn" class="chip" type="button">✉️ Single email</button>' + '<button id="modeBatchBtn" class="chip" type="button">📋 Batch emails</button>' + '</div>' + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">' + '<label id="emailLabel" for="newEmails" style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#a1a1aa;">STUDENT EMAILS</label>' + '<span id="emailCount" style="font-size:12px;color:#71717a;">0 emails</span>' + '</div>' + '<div id="singleWrap" style="display:none;">' + '<input id="newEmail" type="email" spellcheck="false" autocomplete="off" placeholder="student@gmail.com" style="width:100%;box-sizing:border-box;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:11px 12px;border-radius:8px;font-size:14px;outline:none;">' + '<div style="color:#71717a;font-size:11.5px;margin-top:6px;">একজনের জন্য একটি ইমেইল। একাধিক হলে Batch emails-এ যান।</div>' + '</div>' + '<div id="batchWrap">' + '<textarea id="newEmails" rows="4" spellcheck="false" autocomplete="off" placeholder="Paste emails here — one per line or separated by commas&#10;rahim@gmail.com, karim@gmail.com&#10;student3@gmail.com" style="width:100%;box-sizing:border-box;resize:vertical;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;font:13px/1.6 Consolas,ui-monospace,monospace;outline:none;"></textarea>' + '<div id="emailPreview" style="display:none;margin-top:8px;max-height:86px;overflow:auto;font-size:12px;line-height:1.9;"></div>' + '</div>' + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;">' + '<select id="newPlan" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="monthly" selected>Monthly Pack</option><option value="pro">Pro</option><option value="trial">Trial</option><option value="custom">Custom</option>' + '</select>' + '<select id="newDuration" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="30" selected>1 Month (30 days)</option><option value="90">3 Months (90 days)</option><option value="180">6 Months (180 days)</option><option value="365">1 Year (365 days)</option><option value="0">No expiry</option>' + '</select>' + '<button id="grantBtn" class="gbtn" disabled style="opacity:.55;">Grant Access</button>' + '<button id="clearEmailsBtn" class="chip" type="button" style="margin-left:auto;">Clear</button>' + '</div>' + '</div>' + '<div id="adminMsg" role="status" style="font-size:12.5px;min-height:18px;margin:8px 0 2px;"></div>'
                     + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 8px;">' + '<div style="font-size:13px;color:#a1a1aa;">Students <span id="userStats">…</span></div>' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' + '<button id="selectAllBtn" class="chip" type="button">Select all</button>' + '<input id="userSearch" type="search" placeholder="🔍 Search email…" autocomplete="off" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;min-width:180px;">' + '</div>' + '</div>' + '<div id="bulkBar" style="display:none;position:sticky;top:0;z-index:2;background:#0c2822;border:1px solid #1d5c4c;border-radius:10px;padding:9px 12px;margin-bottom:10px;align-items:center;gap:8px;flex-wrap:wrap;">' + '<b id="bulkCount" style="font-size:13px;color:#a7f3d0;">0 selected</b>' + '<button id="bulkRenewBtn" class="chip" type="button" style="background:#14532d;border-color:#22c55e;color:#bbf7d0;">✅ Renew +30 days</button>' + '<button id="bulkRevokeBtn" class="chip" type="button" style="background:#3f1d1d;border-color:#7f1d1d;color:#fecaca;">⛔ Revoke</button>' + '<button id="bulkClearBtn" class="chip" type="button">Clear</button>' + '</div>' + '<div id="listMsg" role="status" style="font-size:12.5px;min-height:16px;margin-bottom:4px;"></div>' + '<div id="userList" style="font-size:13px;"></div>' + '</div>';
 
                     var ta = document.getElementById('newEmails');
+                    var single = document.getElementById('newEmail');
                     ta.addEventListener('input', refreshEmailBox);
                     ta.addEventListener('paste', function() {
                         setTimeout(refreshEmailBox, 0);
                     });
+                    single.addEventListener('input', refreshEmailBox);
+                    single.addEventListener('paste', function() {
+                        setTimeout(refreshEmailBox, 0);
+                    });
+
+                    document.getElementById('modeSingleBtn').onclick = function() {
+                        setAdminMode('single', true);
+                    }
+                    ;
+                    document.getElementById('modeBatchBtn').onclick = function() {
+                        setAdminMode('batch', true);
+                    }
+                    ;
 
                     document.getElementById('clearEmailsBtn').onclick = function() {
-                        ta.value = '';
+                        var input = adminMode === 'single' ? single : ta;
+                        input.value = '';
                         refreshEmailBox();
                         adminSetMsg('', '');
-                        ta.focus();
+                        input.focus();
                     }
                     ;
 
                     document.getElementById('grantBtn').onclick = function() {
-                        var emails = extractEmails(ta.value);
+                        var emails = extractEmails(adminMode === 'single' ? single.value : ta.value);
                         var plan = document.getElementById('newPlan').value;
                         var days = parseInt(document.getElementById('newDuration').value, 10) || 0;
                         var btn = this
                           , saved = 0;
                         if (!emails.length) {
                             adminSetMsg('Please paste at least one email address.', '#f87171');
+                            return;
+                        }
+                        if (adminMode === 'single' && emails.length !== 1) {
+                            adminSetMsg('Single mode takes exactly one email. Switch to Batch emails for a list.', '#f87171');
                             return;
                         }
                         btn.disabled = true;
@@ -8817,13 +8837,13 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                             adminSetMsg('Granting ' + done + '/' + total + '…', '#a1a1aa');
                         }).then(function() {
                             ta.value = '';
+                            single.value = '';
                             refreshEmailBox();
                             adminSetMsg('✅ Access granted to ' + emails.length + ' email' + (emails.length > 1 ? 's' : '') + (days > 0 ? (' for ' + days + ' days.') : ' with no expiry.'), '#34d399');
                             renderUserList();
                         }).catch(function(e) {
                             btn.disabled = false;
-                            btn.style.opacity = '1';
-                            btn.textContent = 'Grant Access (' + emails.length + ')';
+                            refreshEmailBox();
                             adminSetMsg('❌ ' + e.message + (saved ? (' — ' + saved + '/' + emails.length + ' emails saved before the error.') : ''), '#f87171');
                         });
                     }
@@ -8908,18 +8928,75 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     }
                     ;
 
+                    setAdminMode('batch', false);
                     renderUserList();
                 }
                 ;
 
+                function paintModeButtons() {
+                    var s = document.getElementById('modeSingleBtn');
+                    var b = document.getElementById('modeBatchBtn');
+                    if (!s || !b)
+                        return;
+                    var singleOn = adminMode === 'single';
+                    s.style.background = singleOn ? '#12303b' : 'transparent';
+                    s.style.borderColor = singleOn ? '#22c1e6' : '#2a2a31';
+                    s.style.color = singleOn ? '#7dd3fc' : '#a1a1aa';
+                    b.style.background = singleOn ? 'transparent' : '#12303b';
+                    b.style.borderColor = singleOn ? '#2a2a31' : '#22c1e6';
+                    b.style.color = singleOn ? '#a1a1aa' : '#7dd3fc';
+                }
+
+                function setAdminMode(mode, focus) {
+                    adminMode = mode === 'single' ? 'single' : 'batch';
+                    var singleWrap = document.getElementById('singleWrap');
+                    var batchWrap = document.getElementById('batchWrap');
+                    if (singleWrap)
+                        singleWrap.style.display = adminMode === 'single' ? '' : 'none';
+                    if (batchWrap)
+                        batchWrap.style.display = adminMode === 'batch' ? '' : 'none';
+                    var label = document.getElementById('emailLabel');
+                    if (label) {
+                        label.textContent = adminMode === 'single' ? 'STUDENT EMAIL' : 'STUDENT EMAILS';
+                        label.htmlFor = adminMode === 'single' ? 'newEmail' : 'newEmails';
+                    }
+                    paintModeButtons();
+                    refreshEmailBox();
+                    if (focus) {
+                        var input = document.getElementById(adminMode === 'single' ? 'newEmail' : 'newEmails');
+                        if (input)
+                            input.focus();
+                    }
+                }
+
                 function refreshEmailBox() {
                     var ta = document.getElementById('newEmails');
-                    if (!ta)
+                    var single = document.getElementById('newEmail');
+                    var input = adminMode === 'single' ? single : ta;
+                    if (!input)
                         return;
-                    var list = extractEmails(ta.value);
+                    var list = extractEmails(input.value);
                     var countEl = document.getElementById('emailCount');
                     var preview = document.getElementById('emailPreview');
                     var btn = document.getElementById('grantBtn');
+
+                    if (adminMode === 'single') {
+                        if (countEl) {
+                            countEl.textContent = list.length === 1 ? '1 email ready' : list.length > 1 ? (list.length + ' emails — use Batch') : '0 emails';
+                            countEl.style.color = list.length === 1 ? '#34d399' : list.length > 1 ? '#fbbf24' : '#71717a';
+                        }
+                        if (btn) {
+                            btn.disabled = list.length !== 1;
+                            btn.style.opacity = list.length === 1 ? '1' : '.55';
+                            btn.textContent = 'Grant Access';
+                        }
+                        if (preview) {
+                            preview.style.display = 'none';
+                            preview.innerHTML = '';
+                        }
+                        return;
+                    }
+
                     if (countEl) {
                         countEl.textContent = list.length ? (list.length + ' email' + (list.length > 1 ? 's' : '') + ' found') : '0 emails';
                         countEl.style.color = list.length ? '#34d399' : '#71717a';
