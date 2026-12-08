@@ -1062,6 +1062,145 @@
                 box-shadow: 0 8px 20px -8px rgba(37,99,235,.9),inset 0 1px 0 rgba(255,255,255,.3);
             }
 
+            #accessSummary {
+                display: grid;
+                grid-template-columns: repeat(4,minmax(0,1fr));
+                gap: 8px;
+                margin: 16px 0 10px;
+            }
+
+            #accessSummary .sumCard {
+                position: relative;
+                padding: 10px 12px;
+                border: 1px solid #223047;
+                border-radius: 12px;
+                background: linear-gradient(160deg,#101a28,#0c131e);
+                overflow: hidden;
+            }
+
+            #accessSummary .sumCard::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: radial-gradient(120px 60px at 100% 0,rgba(56,189,248,.13),transparent 70%);
+            }
+
+            #accessSummary .sumCard b {
+                display: block;
+                font-size: 22px;
+                line-height: 1;
+                color: #eaf8ff;
+                font-variant-numeric: tabular-nums
+            }
+
+            #accessSummary .sumCard span {
+                display: block;
+                margin-top: 5px;
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: .11em;
+                color: #7f93aa
+            }
+
+            #accessSummary .sumCard.active {
+                border-color: rgba(52,211,153,.34);
+                background: linear-gradient(160deg,#0d2220,#0b1614)
+            }
+
+            #accessSummary .sumCard.active::after {
+                background: radial-gradient(120px 60px at 100% 0,rgba(52,211,153,.16),transparent 70%)
+            }
+
+            #accessSummary .sumCard.active b,#accessSummary .sumCard.active span {
+                color: #6ee7b7
+            }
+
+            #accessSummary .sumCard.expired {
+                border-color: rgba(251,191,36,.34);
+                background: linear-gradient(160deg,#241d0b,#161207)
+            }
+
+            #accessSummary .sumCard.expired::after {
+                background: radial-gradient(120px 60px at 100% 0,rgba(251,191,36,.16),transparent 70%)
+            }
+
+            #accessSummary .sumCard.expired b,#accessSummary .sumCard.expired span {
+                color: #fbbf24
+            }
+
+            #accessSummary .sumCard.revoked {
+                border-color: rgba(248,113,113,.3);
+                background: linear-gradient(160deg,#241013,#160b0d)
+            }
+
+            #accessSummary .sumCard.revoked::after {
+                background: radial-gradient(120px 60px at 100% 0,rgba(248,113,113,.14),transparent 70%)
+            }
+
+            #accessSummary .sumCard.revoked b,#accessSummary .sumCard.revoked span {
+                color: #f87171
+            }
+
+            #accessFilters {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-wrap: wrap;
+                margin-bottom: 10px
+            }
+
+            #accessFilters .chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: #0e1622;
+                border-color: #223047;
+                color: #93a7bd;
+                padding: 6px 12px;
+                transition: background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+            }
+
+            #accessFilters .chip:hover {
+                background: #121f30;
+                border-color: #2e4664;
+                color: #dbeafe;
+                transform: translateY(-1px)
+            }
+
+            #accessFilters .chip.on {
+                background: linear-gradient(135deg,#0ea5e9,#2563eb);
+                border-color: rgba(191,219,254,.85);
+                color: #fff;
+                box-shadow: 0 8px 18px -10px rgba(37,99,235,.9),inset 0 1px 0 rgba(255,255,255,.3);
+            }
+
+            #accessFilters .fc {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 18px;
+                height: 18px;
+                padding: 0 5px;
+                border-radius: 999px;
+                background: rgba(56,189,248,.12);
+                color: #7dd3fc;
+                font-size: 10px;
+                font-weight: 800;
+                line-height: 1;
+            }
+
+            #accessFilters .chip.on .fc {
+                background: rgba(255,255,255,.22);
+                color: #fff
+            }
+
+            @media (max-width: 560px) {
+                #accessSummary {
+                    grid-template-columns:repeat(2,minmax(0,1fr))
+                }
+            }
+
             #grantBtn {
                 padding: 11px 24px;
                 border: 1px solid rgba(147,197,253,.6);
@@ -1201,33 +1340,38 @@
                 display: none
             }
 
-            /* ===== Student plan countdown (cute pill + popover) ===== */
+            /* ===== Student plan countdown (Motion-blue pill + popover) ===== */
             #daysLeftBadge {
                 display: inline-flex;
                 align-items: center;
-                gap: 7px;
+                gap: 8px;
                 flex: none;
-                font: 700 11.5px/1 inherit;
-                color: #d9f3ff;
-                background: linear-gradient(180deg,#12263c 0%,#0c1727 100%);
-                border: 1px solid rgba(56,189,248,.38);
+                font: 800 12px/1 inherit;
+                color: #fff;
+                background: linear-gradient(135deg,#0ea5e9 0%,#2563eb 100%);
+                border: 1px solid rgba(191,219,254,.85);
                 border-radius: 999px;
-                padding: 4px 11px 4px 5px;
+                padding: 7px 15px 7px 8px;
                 cursor: pointer;
                 user-select: none;
                 white-space: nowrap;
-                box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px -14px rgba(34,193,230,.9);
-                transition: transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+                box-shadow: 0 12px 26px -12px rgba(37,99,235,.95),inset 0 1px 0 rgba(255,255,255,.38);
+                transition: transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease;
             }
 
             #daysLeftBadge:hover {
-                transform: translateY(-1px);
-                border-color: rgba(56,189,248,.72);
-                box-shadow: inset 0 1px 0 rgba(255,255,255,.1),0 10px 24px -12px rgba(34,193,230,.95)
+                transform: translateY(-2px);
+                background: linear-gradient(135deg,#22b8f0 0%,#3b82f6 100%);
+                border-color: rgba(219,234,254,.95);
+                box-shadow: 0 16px 30px -12px rgba(37,99,235,1),inset 0 1px 0 rgba(255,255,255,.45);
+            }
+
+            #daysLeftBadge:active {
+                transform: translateY(0) scale(.97)
             }
 
             #daysLeftBadge:focus-visible {
-                outline: 2px solid #38bdf8;
+                outline: 2px solid #7dd3fc;
                 outline-offset: 2px
             }
 
@@ -1235,69 +1379,79 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                width: 22px;
-                height: 22px;
-                border-radius: 50%;
-                font-size: 11px;
-                background: radial-gradient(circle at 30% 25%,#2b6f9e,#123149);
-                box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+                width: 23px;
+                height: 23px;
+                border-radius: 8px;
+                color: #2563eb;
+                background: rgba(255,255,255,.98);
+                border: 1px solid rgba(255,255,255,.9);
+                box-shadow: 0 4px 10px -4px rgba(0,0,0,.35);
+            }
+
+            #daysLeftBadge .pcIcon svg {
+                width: 13px;
+                height: 13px;
+                display: block;
+                flex: none
             }
 
             #daysLeftBadge .pcPlan {
                 font-size: 9px;
                 letter-spacing: .12em;
-                color: #7dd3fc;
+                color: #dbeafe;
                 font-weight: 800
             }
 
             #daysLeftBadge .pcTime {
                 font-variant-numeric: tabular-nums;
                 letter-spacing: .02em;
-                color: #eaf8ff;
-                font-size: 11px
+                color: #fff;
+                font-size: 12px
             }
 
             #daysLeftBadge.urgent {
-                border-color: rgba(251,191,36,.6);
-                box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px -13px rgba(251,191,36,.85)
+                background: linear-gradient(135deg,#f59e0b 0%,#ea580c 100%);
+                border-color: rgba(253,230,138,.85);
+                box-shadow: 0 12px 26px -12px rgba(234,88,12,.95),inset 0 1px 0 rgba(255,255,255,.4);
             }
 
             #daysLeftBadge.urgent .pcPlan {
-                color: #fbbf24
+                color: #fef3c7
             }
 
             #daysLeftBadge.urgent .pcTime {
-                color: #fde68a
+                color: #fff
             }
 
             #daysLeftBadge.urgent .pcIcon {
-                background: radial-gradient(circle at 30% 25%,#92610e,#3f2c05)
+                color: #b45309
             }
 
             #daysLeftBadge.critical {
-                border-color: rgba(248,113,113,.7);
-                animation: badgePulse 1.4s ease-in-out infinite
+                background: linear-gradient(135deg,#ef4444 0%,#b91c1c 100%);
+                border-color: rgba(254,202,202,.9);
+                animation: badgePulse 1.4s ease-in-out infinite;
             }
 
             #daysLeftBadge.critical .pcPlan {
-                color: #f87171
+                color: #fee2e2
             }
 
             #daysLeftBadge.critical .pcTime {
-                color: #fecaca
+                color: #fff
             }
 
             #daysLeftBadge.critical .pcIcon {
-                background: radial-gradient(circle at 30% 25%,#a31f1f,#430707)
+                color: #dc2626
             }
 
             @keyframes badgePulse {
                 0%,100% {
-                    box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 0 0 0 rgba(248,113,113,0)
+                    box-shadow: 0 12px 26px -12px rgba(220,38,38,.95),inset 0 1px 0 rgba(255,255,255,.38),0 0 0 0 rgba(248,113,113,0)
                 }
 
                 50% {
-                    box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 0 0 6px rgba(248,113,113,.14)
+                    box-shadow: 0 12px 26px -12px rgba(220,38,38,.95),inset 0 1px 0 rgba(255,255,255,.38),0 0 0 7px rgba(248,113,113,.16)
                 }
             }
 
@@ -9163,7 +9317,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     }
                     var msLeft = accessExpiresAt ? accessExpiresAt - Date.now() : 0;
                     var timeText = accessExpiresAt ? countdownText(msLeft) : 'No expiry';
-                    var icon = accessExpiresAt ? '⏳' : '∞';
+                    var icon = accessExpiresAt ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>' : '<span style="font-size:15px;font-weight:800;line-height:1;">∞</span>';
                     var fullDate = accessExpiresAt ? fmtDateTime(accessExpiresAt) : '';
                     daysLeftBadge.innerHTML = '<span class="pcIcon">' + icon + '</span>' + '<span class="pcPlan">' + escHtml(planShortName(accessPlan)) + '</span>' + '<span class="pcTime">' + escHtml(timeText) + '</span>';
                     daysLeftBadge.classList.toggle('urgent', !!accessExpiresAt && msLeft <= 86400000 && msLeft > 3600000);
@@ -9474,7 +9628,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 var adminRows = []
                   , selectedEmails = {}
                   , listSearch = ''
-                  , adminMode = 'batch';
+                  , adminMode = 'batch'
+                  , listFilter = 'all';
 
                 window.initAdminPanel = function() {
                     if (adminRendered)
@@ -9482,6 +9637,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     adminRendered = true;
                     var el = document.getElementById('fadmin');
                     el.innerHTML = '<div style="max-width:900px;margin:0 auto;color:#f2f2f4;">' + '<h2 style="margin-top:0;">🛠️ Access Manager <span style="font-size:10px;letter-spacing:.1em;background:#12303b;border:1px solid #1f4a5a;color:#7dd3fc;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:6px;">SINGLE + BATCH</span></h2>' + '<p style="color:#a1a1aa;font-size:13px;margin:0 0 14px;">Add one email or paste a whole list — from WhatsApp, Excel, Gmail, anywhere. একটা বা অনেকগুলো ইমেইল একসাথে দিন; ডুপ্লিকেট বাদ যাবে, সবাই এক ক্লিকে access পাবে।</p>' + '<div style="background:#111116;border:1px solid #2a2a31;border-radius:12px;padding:14px;">' + '<div id="modeSwitch">' + '<button id="modeSingleBtn" class="chip" type="button">✉️ Single email</button>' + '<button id="modeBatchBtn" class="chip" type="button">📋 Batch emails</button>' + '</div>' + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">' + '<label id="emailLabel" for="newEmails" style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#a1a1aa;">STUDENT EMAILS</label>' + '<span id="emailCount" style="font-size:12px;color:#71717a;">0 emails</span>' + '</div>' + '<div id="singleWrap" style="display:none;">' + '<input id="newEmail" type="email" spellcheck="false" autocomplete="off" placeholder="student@gmail.com" style="width:100%;box-sizing:border-box;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:11px 12px;border-radius:8px;font-size:14px;outline:none;">' + '<div style="color:#71717a;font-size:11.5px;margin-top:6px;">একজনের জন্য একটি ইমেইল। একাধিক হলে Batch emails-এ যান।</div>' + '</div>' + '<div id="batchWrap">' + '<textarea id="newEmails" rows="4" spellcheck="false" autocomplete="off" placeholder="Paste emails here — one per line or separated by commas&#10;rahim@gmail.com, karim@gmail.com&#10;student3@gmail.com" style="width:100%;box-sizing:border-box;resize:vertical;background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;font:13px/1.6 Consolas,ui-monospace,monospace;outline:none;"></textarea>' + '<div id="emailPreview" style="display:none;margin-top:8px;max-height:86px;overflow:auto;font-size:12px;line-height:1.9;"></div>' + '</div>' + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;">' + '<select id="newPlan" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="monthly" selected>Monthly Pack</option><option value="pro">Pro</option><option value="trial">Trial</option><option value="custom">Custom</option>' + '</select>' + '<select id="newDuration" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:10px 12px;border-radius:8px;">' + '<option value="30" selected>1 Month (30 days)</option><option value="90">3 Months (90 days)</option><option value="180">6 Months (180 days)</option><option value="365">1 Year (365 days)</option><option value="0">No expiry</option>' + '</select>' + '<button id="grantBtn" class="gbtn" disabled style="opacity:.55;">Grant Access</button>' + '<button id="clearEmailsBtn" class="chip" type="button" style="margin-left:auto;">Clear</button>' + '</div>' + '</div>' + '<div id="adminMsg" role="status" style="font-size:12.5px;min-height:18px;margin:8px 0 2px;"></div>'
+                    + '<div id="accessSummary" aria-label="Access summary">' + '<div class="sumCard total"><b id="sumTotal">0</b><span>TOTAL ACCESS</span></div>' + '<div class="sumCard active"><b id="sumActive">0</b><span>ACTIVE ACCESS</span></div>' + '<div class="sumCard expired"><b id="sumExpired">0</b><span>EXPIRED</span></div>' + '<div class="sumCard revoked"><b id="sumRevoked">0</b><span>REVOKED</span></div>' + '</div>' + '<div id="accessFilters" role="tablist" aria-label="Filter students by access status">' + '<button class="chip on" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="fc" id="filterAllCount">0</span></button>' + '<button class="chip" type="button" data-filter="active" role="tab" aria-selected="false">Active <span class="fc" id="filterActiveCount">0</span></button>' + '<button class="chip" type="button" data-filter="expired" role="tab" aria-selected="false">Expired <span class="fc" id="filterExpiredCount">0</span></button>' + '<button class="chip" type="button" data-filter="revoked" role="tab" aria-selected="false">Revoked <span class="fc" id="filterRevokedCount">0</span></button>' + '</div>'
                     + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 8px;">' + '<div style="font-size:13px;color:#a1a1aa;">Students <span id="userStats">…</span></div>' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' + '<button id="selectAllBtn" class="chip" type="button">Select all</button>' + '<input id="userSearch" type="search" placeholder="🔍 Search email…" autocomplete="off" style="background:#16161b;border:1px solid #2a2a31;color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;min-width:180px;">' + '</div>' + '</div>' + '<div id="bulkBar" style="display:none;position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#0b1a2e,#0d2238);border:1px solid #1e3a5f;border-radius:14px;padding:9px 12px;margin-bottom:10px;align-items:center;gap:8px;flex-wrap:wrap;">' + '<b id="bulkCount" style="font-size:13px;color:#bfdbfe;">0 selected</b>' + '<button id="bulkRenewBtn" class="chip" type="button">✅ Renew +30 days</button>' + '<button id="bulkRevokeBtn" class="chip" type="button">⛔ Revoke</button>' + '<button id="bulkClearBtn" class="chip" type="button">Clear</button>' + '</div>' + '<div id="listMsg" role="status" style="font-size:12.5px;min-height:16px;margin-bottom:4px;"></div>' + '<div id="userList" style="font-size:13px;"></div>' + '</div>';
 
                     var ta = document.getElementById('newEmails');
@@ -9548,6 +9704,14 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 
                     document.getElementById('userSearch').addEventListener('input', function() {
                         listSearch = this.value;
+                        paintUserList();
+                    });
+
+                    document.getElementById('accessFilters').addEventListener('click', function(e) {
+                        var btn = e.target.closest ? e.target.closest('[data-filter]') : null;
+                        if (!btn)
+                            return;
+                        listFilter = btn.getAttribute('data-filter') || 'all';
                         paintUserList();
                     });
 
@@ -9714,6 +9878,12 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 function filteredRows() {
                     var q = listSearch.trim().toLowerCase();
                     return adminRows.filter(function(r) {
+                        if (listFilter === 'active' && !r.active)
+                            return false;
+                        if (listFilter === 'expired' && !r.expired)
+                            return false;
+                        if (listFilter === 'revoked' && !r.revoked)
+                            return false;
                         return !q || r.email.indexOf(q) >= 0;
                     });
                 }
@@ -9746,11 +9916,14 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         snap.forEach(function(doc) {
                             var d = doc.data() || {};
                             var expMs = d.expiresAt && typeof d.expiresAt.toMillis === 'function' ? d.expiresAt.toMillis() : 0;
-                            var expired = !!expMs && expMs < Date.now();
-                            var active = !!d.allowed && !expired;
+                            var allowed = !!d.allowed;
+                            var expired = allowed && !!expMs && expMs < Date.now();
+                            var active = allowed && !expired;
+                            var revoked = !allowed;
                             adminRows.push({
                                 email: doc.id,
-                                allowed: !!d.allowed,
+                                allowed: allowed,
+                                revoked: revoked,
                                 plan: d.plan || '-',
                                 expMs: expMs,
                                 expired: expired,
@@ -9766,27 +9939,51 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     });
                 }
 
+                function setCount(id, n) {
+                    var el = document.getElementById(id);
+                    if (el)
+                        el.textContent = n;
+                }
+
                 function paintUserList() {
                     var listEl = document.getElementById('userList');
                     if (!listEl)
                         return;
                     var stats = document.getElementById('userStats');
+                    var totalN = adminRows.length;
                     var activeN = adminRows.filter(function(r) {
                         return r.active;
                     }).length;
                     var expiredN = adminRows.filter(function(r) {
                         return r.expired;
                     }).length;
+                    var revokedN = adminRows.filter(function(r) {
+                        return r.revoked;
+                    }).length;
                     if (stats)
-                        stats.textContent = adminRows.length ? ('· ' + adminRows.length + ' total · ' + activeN + ' active · ' + expiredN + ' expired') : '';
+                        stats.textContent = totalN ? ('· ' + totalN + ' total · ' + activeN + ' active · ' + expiredN + ' expired · ' + revokedN + ' revoked') : '';
+                    setCount('sumTotal', totalN);
+                    setCount('sumActive', activeN);
+                    setCount('sumExpired', expiredN);
+                    setCount('sumRevoked', revokedN);
+                    setCount('filterAllCount', totalN);
+                    setCount('filterActiveCount', activeN);
+                    setCount('filterExpiredCount', expiredN);
+                    setCount('filterRevokedCount', revokedN);
+                    document.querySelectorAll('#accessFilters [data-filter]').forEach(function(btn) {
+                        var on = btn.getAttribute('data-filter') === listFilter;
+                        btn.classList.toggle('on', on);
+                        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                    });
                     var rows = filteredRows();
-                    if (!adminRows.length) {
+                    if (!totalN) {
                         listEl.innerHTML = '<p style="color:#a1a1aa;">এখনো কোনো ইউজার যোগ করা হয়নি। উপরে ইমেইল পেস্ট করে Grant Access দিন।</p>';
                         updateBulkBar();
                         return;
                     }
                     if (!rows.length) {
-                        listEl.innerHTML = '<p style="color:#a1a1aa;">এই সার্চে কোনো ইমেইল মেলেনি।</p>';
+                        var emptyMsg = listSearch.trim() ? 'এই সার্চে কোনো ইমেইল মেলেনি।' : listFilter === 'active' ? 'এই মুহূর্তে কোনো active access নেই।' : listFilter === 'expired' ? 'কোনো expired access নেই।' : 'কোনো revoked access নেই।';
+                        listEl.innerHTML = '<p style="color:#a1a1aa;">' + emptyMsg + '</p>';
                         updateBulkBar();
                         return;
                     }
