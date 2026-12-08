@@ -1201,6 +1201,218 @@
                 display: none
             }
 
+            /* ===== Student plan countdown (cute pill + popover) ===== */
+            #daysLeftBadge {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                flex: none;
+                font: 700 11.5px/1 inherit;
+                color: #d9f3ff;
+                background: linear-gradient(180deg,#12263c 0%,#0c1727 100%);
+                border: 1px solid rgba(56,189,248,.38);
+                border-radius: 999px;
+                padding: 4px 11px 4px 5px;
+                cursor: pointer;
+                user-select: none;
+                white-space: nowrap;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px -14px rgba(34,193,230,.9);
+                transition: transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+            }
+
+            #daysLeftBadge:hover {
+                transform: translateY(-1px);
+                border-color: rgba(56,189,248,.72);
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.1),0 10px 24px -12px rgba(34,193,230,.95)
+            }
+
+            #daysLeftBadge:focus-visible {
+                outline: 2px solid #38bdf8;
+                outline-offset: 2px
+            }
+
+            #daysLeftBadge .pcIcon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                font-size: 11px;
+                background: radial-gradient(circle at 30% 25%,#2b6f9e,#123149);
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+            }
+
+            #daysLeftBadge .pcPlan {
+                font-size: 9px;
+                letter-spacing: .12em;
+                color: #7dd3fc;
+                font-weight: 800
+            }
+
+            #daysLeftBadge .pcTime {
+                font-variant-numeric: tabular-nums;
+                letter-spacing: .02em;
+                color: #eaf8ff;
+                font-size: 11px
+            }
+
+            #daysLeftBadge.urgent {
+                border-color: rgba(251,191,36,.6);
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px -13px rgba(251,191,36,.85)
+            }
+
+            #daysLeftBadge.urgent .pcPlan {
+                color: #fbbf24
+            }
+
+            #daysLeftBadge.urgent .pcTime {
+                color: #fde68a
+            }
+
+            #daysLeftBadge.urgent .pcIcon {
+                background: radial-gradient(circle at 30% 25%,#92610e,#3f2c05)
+            }
+
+            #daysLeftBadge.critical {
+                border-color: rgba(248,113,113,.7);
+                animation: badgePulse 1.4s ease-in-out infinite
+            }
+
+            #daysLeftBadge.critical .pcPlan {
+                color: #f87171
+            }
+
+            #daysLeftBadge.critical .pcTime {
+                color: #fecaca
+            }
+
+            #daysLeftBadge.critical .pcIcon {
+                background: radial-gradient(circle at 30% 25%,#a31f1f,#430707)
+            }
+
+            @keyframes badgePulse {
+                0%,100% {
+                    box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 0 0 0 rgba(248,113,113,0)
+                }
+
+                50% {
+                    box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 0 0 6px rgba(248,113,113,.14)
+                }
+            }
+
+            #planPopover {
+                position: fixed;
+                z-index: 49;
+                display: none;
+                width: 260px;
+                max-width: calc(100vw - 20px);
+                background: linear-gradient(165deg,#101f31 0%,#0a1421 72%);
+                border: 1px solid rgba(56,189,248,.36);
+                border-radius: 16px;
+                padding: 14px 15px;
+                color: #e6f4ff;
+                font-family: inherit;
+                box-shadow: 0 24px 54px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);
+            }
+
+            #planPopover::before {
+                content: '';
+                position: absolute;
+                top: -6px;
+                right: 22px;
+                width: 10px;
+                height: 10px;
+                background: #101f31;
+                border-left: 1px solid rgba(56,189,248,.36);
+                border-top: 1px solid rgba(56,189,248,.36);
+                transform: rotate(45deg);
+            }
+
+            #planPopover .ppTop {
+                display: flex;
+                align-items: center;
+                gap: 7px
+            }
+
+            #planPopover .ppDot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #34d399;
+                box-shadow: 0 0 8px rgba(52,211,153,.9)
+            }
+
+            #planPopover .ppKicker {
+                font-size: 9px;
+                letter-spacing: .16em;
+                font-weight: 800;
+                color: #7dd3fc
+            }
+
+            #planPopover .ppPlan {
+                font-size: 16px;
+                font-weight: 800;
+                margin: 6px 0 0
+            }
+
+            #planPopover .ppCount {
+                font-size: 24px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                color: #eaf8ff;
+                margin-top: 7px;
+                letter-spacing: .01em
+            }
+
+            #planPopover .ppCount small {
+                font-size: 10px;
+                font-weight: 700;
+                color: #7f93aa;
+                letter-spacing: .06em
+            }
+
+            #planPopover .ppDate {
+                font-size: 11.5px;
+                color: #9fc6de;
+                margin-top: 4px
+            }
+
+            #planPopover .ppNote {
+                font-size: 10.5px;
+                line-height: 1.55;
+                color: #7f93aa;
+                margin-top: 9px;
+                border-top: 1px dashed rgba(125,211,252,.18);
+                padding-top: 8px
+            }
+
+            .gate-card h1.expired {
+                color: #ff8fa8;
+                text-shadow: 0 0 24px rgba(255,61,104,.28)
+            }
+
+            .gate-card p#gateMsg.expired {
+                color: #ffd0da;
+                background: rgba(255,61,104,.09);
+                border: 1px solid rgba(255,61,104,.24);
+                border-radius: 12px;
+                padding: 10px 12px;
+                margin: 0 0 18px;
+                font-size: 12.5px;
+                line-height: 1.65;
+            }
+
+            @media (max-width: 720px) {
+                #userEmailLabel {
+                    display:none
+                }
+
+                #daysLeftBadge .pcPlan {
+                    display: none
+                }
+            }
+
             @media (max-width: 420px) {
                 #modeSwitch {
                     display:flex;
@@ -1282,7 +1494,7 @@
                     Admin
                 </button>
                 <span style="margin-left:auto;display:flex;align-items:center;gap:10px;">
-                    <span id="daysLeftBadge" style="display:none;font-size:11.5px;font-weight:700;color:#22c1e6;background:#101826;border:1px solid #1c3a4a;border-radius:999px;padding:5px 12px;"></span>
+                    <span id="daysLeftBadge" role="button" tabindex="0" aria-haspopup="dialog" style="display:none;"></span>
                     <span id="userEmailLabel" style="font-size:12px;color:#a1a1aa;"></span>
                     <button id="signOutBtn" class="chip">Sign out</button>
                 </span>
@@ -8785,6 +8997,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 var adminTabBtn = document.getElementById('adminTabBtn');
                 var accessExpiresAt = 0;
                 var accessCheckTimer = null;
+                var accessPlan = '';
+                var gateExpiredInfo = null;
 
                 signInBtn.onclick = function() {
                     signInBtn.disabled = true;
@@ -8792,7 +9006,13 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     auth.signInWithPopup(provider).catch(function(e) {
                         signInBtn.disabled = false;
                         signInBtn.textContent = 'Google দিয়ে সাইন-ইন করুন';
-                        gateMsg.textContent = 'সাইন-ইন ব্যর্থ: ' + e.message;
+                        if (gateExpiredInfo) {
+                            var kept = gateExpiredInfo;
+                            denyAccess(null, true, kept.at, kept.plan, kept.email);
+                            gateMsg.innerHTML = '<b>সাইন-ইন ব্যর্থ:</b> ' + escHtml(e.message) + '<br>আপনার subscription এখনো expired — renew করতে হবে।';
+                        } else {
+                            gateMsg.textContent = 'সাইন-ইন ব্যর্থ: ' + e.message;
+                        }
                     });
                 }
                 ;
@@ -8805,20 +9025,31 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     if (!user) {
                         stopExpiryWatch();
                         accessExpiresAt = 0;
+                        accessPlan = '';
                         window.rpSubscriptionActive = false;
-                        daysLeftBadge.style.display = 'none';
+                        hideCountdown();
                         if (window.rpOnAccessChange)
                             window.rpOnAccessChange();
                         gate.style.display = 'flex';
                         appShell.style.display = 'none';
+                        signInBtn.style.display = '';
                         signInBtn.disabled = false;
                         signInBtn.textContent = 'Google দিয়ে সাইন-ইন করুন';
+                        userEmailLabel.textContent = '';
+                        if (gateExpiredInfo) {
+                            // Keep the expiry message visible even after the auth session ends.
+                            denyAccess(null, true, gateExpiredInfo.at, gateExpiredInfo.plan, gateExpiredInfo.email);
+                            return;
+                        }
                         gateMsg.textContent = 'Welcome back!';
+                        gateMsg.classList.remove('expired');
                         document.getElementById('gateTitle').textContent = 'Log in';
+                        document.getElementById('gateTitle').classList.remove('expired');
                         document.getElementById('gatePlansLink').style.display = '';
                         gateExtra.innerHTML = '';
                         return;
                     }
+                    gateExpiredInfo = null;
                     var email = (user.email || '').toLowerCase();
                     userEmailLabel.textContent = user.email;
 
@@ -8827,34 +9058,188 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         return;
                     }
 
-                    db.collection('access').doc(email).get().then(function(doc) {
+                    refreshStudentAccess(user);
+                });
+
+                function refreshStudentAccess(user) {
+                    user = user || auth.currentUser;
+                    if (!user || !user.email)
+                        return Promise.resolve();
+                    var email = user.email.toLowerCase();
+                    return db.collection('access').doc(email).get().then(function(doc) {
                         var data = doc.exists ? doc.data() : null;
                         var allowed = !!(data && data.allowed);
                         var expiresAt = data && data.expiresAt && typeof data.expiresAt.toMillis === 'function' ? data.expiresAt.toMillis() : 0;
                         var notExpired = !expiresAt || expiresAt > Date.now();
                         if (allowed && notExpired) {
-                            grantAccess(false, expiresAt);
+                            grantAccess(false, expiresAt, data.plan);
                         } else {
-                            denyAccess(null, !!expiresAt && !notExpired);
+                            denyAccess(null, !!expiresAt && !notExpired, expiresAt, data && data.plan);
                         }
                     }).catch(function(e) {
                         denyAccess(e.message);
                     });
-                });
+                }
 
                 var daysLeftBadge = document.getElementById('daysLeftBadge');
+                var planPopover = document.createElement('div');
+                planPopover.id = 'planPopover';
+                planPopover.setAttribute('role', 'dialog');
+                document.body.appendChild(planPopover);
+                var planPopoverOpen = false;
                 window.rpSubscriptionActive = false;
 
+                var PLAN_NAMES = {
+                    monthly: 'Monthly Pack',
+                    pro: 'Pro Pack',
+                    trial: 'Trial Pack',
+                    custom: 'Custom Pack'
+                };
+                var PLAN_SHORT = {
+                    monthly: 'MONTHLY',
+                    pro: 'PRO',
+                    trial: 'TRIAL',
+                    custom: 'CUSTOM'
+                };
+                function planLongName(plan) {
+                    var key = String(plan || '').toLowerCase();
+                    return PLAN_NAMES[key] || 'Premium Plan';
+                }
+                function planShortName(plan) {
+                    var key = String(plan || '').toLowerCase();
+                    return PLAN_SHORT[key] || 'PREMIUM';
+                }
+                function pad2(n) {
+                    return n < 10 ? '0' + n : String(n);
+                }
+                function fmtDateTime(ms) {
+                    var d = new Date(ms);
+                    if (isNaN(d.getTime()))
+                        return '';
+                    try {
+                        return d.toLocaleString('en-GB', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: true
+                        });
+                    } catch (e) {
+                        return d.toString();
+                    }
+                }
+                function countdownText(msLeft) {
+                    var total = Math.max(0, Math.ceil(msLeft / 1000));
+                    var d = Math.floor(total / 86400);
+                    total -= d * 86400;
+                    var h = Math.floor(total / 3600);
+                    total -= h * 3600;
+                    var m = Math.floor(total / 60);
+                    var s = total - m * 60;
+                    if (d > 0)
+                        return d + 'd ' + pad2(h) + 'h ' + pad2(m) + 'm ' + pad2(s) + 's';
+                    if (h > 0)
+                        return h + 'h ' + pad2(m) + 'm ' + pad2(s) + 's';
+                    if (m > 0)
+                        return m + 'm ' + pad2(s) + 's';
+                    return s + 's';
+                }
+                function hideCountdown() {
+                    if (!daysLeftBadge)
+                        return;
+                    daysLeftBadge.style.display = 'none';
+                    daysLeftBadge.innerHTML = '';
+                    daysLeftBadge.title = '';
+                    daysLeftBadge.classList.remove('urgent', 'critical');
+                    closePlanPopover();
+                }
                 function updateDaysLeftBadge() {
-                    if (!accessExpiresAt) {
-                        daysLeftBadge.style.display = 'none';
+                    if (!daysLeftBadge)
+                        return;
+                    if (!accessPlan) {
+                        hideCountdown();
                         return;
                     }
-                    var msLeft = accessExpiresAt - Date.now();
-                    var daysLeft = Math.max(0, Math.ceil(msLeft / 86400000));
-                    daysLeftBadge.textContent = '⏳ ' + daysLeft + ' দিন বাকি';
+                    var msLeft = accessExpiresAt ? accessExpiresAt - Date.now() : 0;
+                    var timeText = accessExpiresAt ? countdownText(msLeft) : 'No expiry';
+                    var icon = accessExpiresAt ? '⏳' : '∞';
+                    var fullDate = accessExpiresAt ? fmtDateTime(accessExpiresAt) : '';
+                    daysLeftBadge.innerHTML = '<span class="pcIcon">' + icon + '</span>' + '<span class="pcPlan">' + escHtml(planShortName(accessPlan)) + '</span>' + '<span class="pcTime">' + escHtml(timeText) + '</span>';
+                    daysLeftBadge.classList.toggle('urgent', !!accessExpiresAt && msLeft <= 86400000 && msLeft > 3600000);
+                    daysLeftBadge.classList.toggle('critical', !!accessExpiresAt && msLeft <= 3600000);
                     daysLeftBadge.style.display = '';
+                    daysLeftBadge.title = accessExpiresAt ? planLongName(accessPlan) + ' · বাকি ' + timeText + ' · শেষ ' + fullDate : planLongName(accessPlan) + ' · no expiry';
+                    daysLeftBadge.setAttribute('aria-label', daysLeftBadge.title);
+                    if (planPopoverOpen)
+                        paintPlanPopover();
                 }
+                function paintPlanPopover() {
+                    if (!planPopover)
+                        return;
+                    var detail = accessExpiresAt ? '<div class="ppCount">' + escHtml(countdownText(accessExpiresAt - Date.now())) + ' <small>বাকি</small></div>' + '<div class="ppDate">⏰ শেষ হবে ' + escHtml(fmtDateTime(accessExpiresAt)) + '</div>' + '<div class="ppNote">টাইমার শেষ হলে অ্যাপ নিজে থেকেই lock হবে।</div>' : '<div class="ppCount">∞ <small>no expiry</small></div>' + '<div class="ppNote">Admin revoke না করা পর্যন্ত access চালু থাকবে।</div>';
+                    planPopover.innerHTML = '<div class="ppTop"><span class="ppDot"></span><span class="ppKicker">YOUR PLAN</span></div>' + '<div class="ppPlan">' + escHtml(planLongName(accessPlan)) + '</div>' + detail;
+                }
+                function placePlanPopover() {
+                    if (!planPopover || !daysLeftBadge)
+                        return;
+                    var r = daysLeftBadge.getBoundingClientRect();
+                    var right = Math.max(10, window.innerWidth - r.right);
+                    planPopover.style.top = (r.bottom + 10) + 'px';
+                    planPopover.style.right = right + 'px';
+                }
+                function openPlanPopover() {
+                    if (!accessPlan)
+                        return;
+                    planPopoverOpen = true;
+                    paintPlanPopover();
+                    placePlanPopover();
+                    planPopover.style.display = 'block';
+                    if (daysLeftBadge)
+                        daysLeftBadge.setAttribute('aria-expanded', 'true');
+                }
+                function closePlanPopover() {
+                    planPopoverOpen = false;
+                    if (planPopover)
+                        planPopover.style.display = 'none';
+                    if (daysLeftBadge)
+                        daysLeftBadge.setAttribute('aria-expanded', 'false');
+                }
+                function togglePlanPopover() {
+                    if (planPopoverOpen)
+                        closePlanPopover();
+                    else
+                        openPlanPopover();
+                }
+                if (daysLeftBadge) {
+                    daysLeftBadge.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        togglePlanPopover();
+                    });
+                    daysLeftBadge.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            togglePlanPopover();
+                        }
+                    });
+                }
+                document.addEventListener('click', function(e) {
+                    if (!planPopoverOpen)
+                        return;
+                    if (daysLeftBadge && (e.target === daysLeftBadge || daysLeftBadge.contains(e.target)))
+                        return;
+                    if (planPopover && (e.target === planPopover || planPopover.contains(e.target)))
+                        return;
+                    closePlanPopover();
+                });
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape')
+                        closePlanPopover();
+                });
+                window.addEventListener('resize', function() {
+                    if (planPopoverOpen)
+                        placePlanPopover();
+                });
 
                 function stopExpiryWatch() {
                     if (accessCheckTimer) {
@@ -8866,23 +9251,33 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 function startExpiryWatch() {
                     stopExpiryWatch();
                     updateDaysLeftBadge();
-                    if (!accessExpiresAt || accessExpiresAt <= Date.now())
+                    if (!accessExpiresAt)
                         return;
-                    accessCheckTimer = setInterval(function() {
+                    if (accessExpiresAt <= Date.now()) {
                         checkAccessExpiry();
+                        return;
+                    }
+                    accessCheckTimer = setInterval(function() {
+                        if (accessExpiresAt && Date.now() >= accessExpiresAt) {
+                            checkAccessExpiry();
+                            return;
+                        }
                         updateDaysLeftBadge();
-                    }, 30000);
+                    }, 1000);
                 }
 
                 function checkAccessExpiry() {
                     if (!accessExpiresAt)
                         return;
                     if (Date.now() >= accessExpiresAt) {
+                        var expiredAt = accessExpiresAt;
+                        var expiredPlan = accessPlan;
                         accessExpiresAt = 0;
+                        accessPlan = '';
                         stopExpiryWatch();
                         window.rpSubscriptionActive = false;
-                        daysLeftBadge.style.display = 'none';
-                        denyAccess(null, true);
+                        hideCountdown();
+                        denyAccess(null, true, expiredAt, expiredPlan);
                     }
                 }
 
@@ -8892,7 +9287,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         checkAccessExpiry();
                 });
 
-                function grantAccess(isAdmin, expiresAt) {
+                function grantAccess(isAdmin, expiresAt, plan) {
+                    gateExpiredInfo = null;
                     gate.style.display = 'none';
                     appShell.style.display = 'flex';
                     adminTabBtn.style.display = isAdmin ? '' : 'none';
@@ -8900,9 +9296,11 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     if (isAdmin) {
                         stopExpiryWatch();
                         accessExpiresAt = 0;
-                        daysLeftBadge.style.display = 'none';
+                        accessPlan = '';
+                        hideCountdown();
                     } else {
                         accessExpiresAt = expiresAt || 0;
+                        accessPlan = String(plan || 'monthly').toLowerCase();
                         startExpiryWatch();
                     }
                     if (window.rpOnAccessChange)
@@ -8911,36 +9309,61 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         window.rpShow('admin');
                 }
 
-                function denyAccess(errMsg, expired) {
+                function denyAccess(errMsg, expired, expiresAt, plan, emailOverride) {
                     stopExpiryWatch();
                     accessExpiresAt = 0;
+                    accessPlan = '';
                     window.rpSubscriptionActive = false;
-                    daysLeftBadge.style.display = 'none';
+                    hideCountdown();
                     if (window.rpOnAccessChange)
                         window.rpOnAccessChange();
                     gate.style.display = 'flex';
                     appShell.style.display = 'none';
+                    signInBtn.style.display = auth.currentUser ? 'none' : '';
+                    var expiredAtMs = expired ? (expiresAt || Date.now()) : 0;
+                    var planName = planLongName(plan);
+                    var em = String(emailOverride || (auth.currentUser ? auth.currentUser.email : '') || '');
                     if (errMsg) {
+                        gateExpiredInfo = null;
                         gateMsg.textContent = 'ত্রুটি: ' + errMsg;
                     } else if (expired) {
-                        gateMsg.textContent = 'আপনার ১ মাসের subscription শেষ হয়েছে। চালিয়ে যেতে আবার subscribe করুন।';
+                        gateExpiredInfo = {
+                            at: expiredAtMs,
+                            plan: plan || '',
+                            email: em
+                        };
+                        gateMsg.innerHTML = '<b>⏰ ' + escHtml(planName) + ' subscription শেষ হয়েছে</b>' + (expiredAtMs ? ' — ' + escHtml(fmtDateTime(expiredAtMs)) : '') + '<br>চালিয়ে যেতে আবার subscribe / renew করুন।';
                     } else {
+                        gateExpiredInfo = null;
                         gateMsg.textContent = 'আপনার অ্যাকাউন্টে এখনো subscription/access সক্রিয় করা হয়নি।';
                     }
-                    document.getElementById('gateTitle').textContent = expired ? 'Subscription expired' : 'Subscription required';
+                    gateMsg.classList.toggle('expired', !!expired && !errMsg);
+                    var gateTitleEl = document.getElementById('gateTitle');
+                    gateTitleEl.textContent = errMsg ? 'Access error' : expired ? 'Subscription expired' : 'Subscription required';
+                    gateTitleEl.classList.toggle('expired', !!expired && !errMsg);
                     document.getElementById('gatePlansLink').style.display = 'none';
-                    var em = auth.currentUser ? auth.currentUser.email : '';
                     var info = expired ? 'Renew করতে admin-কে এই ইমেইলটা জানান: ' : 'Access পেতে admin-কে এই ইমেইলটা জানান: ';
-                    gateExtra.innerHTML = '<div style="margin-top:14px;font-size:13px;color:#a1a1aa;">' + info + '<b style="color:#fff;">' + em + '</b></div>' + '<button id="gateSubBtn" class="gateSubCta" type="button">' + '<span class="gscSeal" aria-hidden="true">' + '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' + '<polygon fill="#ffffff" points="24,2 28.1,8.6 35,5 35.3,12.7 43.1,13 39.5,19.9 46,24 39.5,28.1 43.1,35 35.3,35.3 35,43.1 28.1,39.5 24,46 19.9,39.5 13,43.1 12.7,35.3 5,35 8.6,28.1 2,24 8.6,19.9 5,13 12.7,12.7 13,5 19.9,8.6"/>' + '<path fill="#1657a5" d="M24 12.5 L25.12 15.96 L28.76 15.96 L25.82 18.09 L26.94 21.55 L24 19.41 L21.06 21.55 L22.18 18.09 L19.24 15.96 L22.88 15.96 Z"/>' + '<path fill="#1657a5" d="M16.5 23.8 L17.22 26.01 L19.54 26.01 L17.66 27.38 L18.38 29.59 L16.5 28.22 L14.62 29.59 L15.34 27.38 L13.46 26.01 L15.78 26.01 Z"/>' + '<path fill="#1657a5" d="M31.5 23.8 L32.22 26.01 L34.54 26.01 L32.66 27.38 L33.38 29.59 L31.5 28.22 L29.62 29.59 L30.34 27.38 L28.46 26.01 L30.78 26.01 Z"/>' + '</svg>' + '</span>' + '<span class="gscBody">' + '<span class="gscTitle">' + (expired ? 'Renew' : 'Subscribe') + ' — ৳450 / month</span>' + '<span class="gscMeta">SKILL ITBD · Premium Access</span>' + '</span>' + '<span class="gscArrow" aria-hidden="true">→</span>' + '</button>' + '<div style="margin-top:9px;font-size:12px;color:#8d96ab;">bKash: <b style="color:#e7f4ff;">01351086148</b> · WhatsApp: <b style="color:#e7f4ff;">+880 1601-674115</b></div>' + '<button id="gateSignOutBtn" class="gbtn" style="margin-top:14px;background:#27272a;">অন্য Gmail দিয়ে চেষ্টা করুন</button>';
+                    var expDetail = expired && expiredAtMs ? '<div style="margin-top:14px;font-size:12px;color:#ffd0da;background:rgba(255,61,104,.08);border:1px solid rgba(255,61,104,.2);border-radius:10px;padding:8px 10px;">' + '⏰ ' + escHtml(planName) + ' · শেষ: ' + escHtml(fmtDateTime(expiredAtMs)) + '</div>' : '';
+                    gateExtra.innerHTML = expDetail + '<div style="margin-top:12px;font-size:13px;color:#a1a1aa;">' + info + '<b style="color:#fff;">' + escHtml(em || 'Not signed in') + '</b></div>' + '<button id="gateSubBtn" class="gateSubCta" type="button">' + '<span class="gscSeal" aria-hidden="true">' + '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' + '<polygon fill="#ffffff" points="24,2 28.1,8.6 35,5 35.3,12.7 43.1,13 39.5,19.9 46,24 39.5,28.1 43.1,35 35.3,35.3 35,43.1 28.1,39.5 24,46 19.9,39.5 13,43.1 12.7,35.3 5,35 8.6,28.1 2,24 8.6,19.9 5,13 12.7,12.7 13,5 19.9,8.6"/>' + '<path fill="#1657a5" d="M24 12.5 L25.12 15.96 L28.76 15.96 L25.82 18.09 L26.94 21.55 L24 19.41 L21.06 21.55 L22.18 18.09 L19.24 15.96 L22.88 15.96 Z"/>' + '<path fill="#1657a5" d="M16.5 23.8 L17.22 26.01 L19.54 26.01 L17.66 27.38 L18.38 29.59 L16.5 28.22 L14.62 29.59 L15.34 27.38 L13.46 26.01 L15.78 26.01 Z"/>' + '<path fill="#1657a5" d="M31.5 23.8 L32.22 26.01 L34.54 26.01 L32.66 27.38 L33.38 29.59 L31.5 28.22 L29.62 29.59 L30.34 27.38 L28.46 26.01 L30.78 26.01 Z"/>' + '</svg>' + '</span>' + '<span class="gscBody">' + '<span class="gscTitle">' + (expired ? 'Renew' : 'Subscribe') + ' — ৳450 / month</span>' + '<span class="gscMeta">SKILL ITBD · Premium Access</span>' + '</span>' + '<span class="gscArrow" aria-hidden="true">→</span>' + '</button>' + '<div style="margin-top:9px;font-size:12px;color:#8d96ab;">bKash: <b style="color:#e7f4ff;">01351086148</b> · WhatsApp: <b style="color:#e7f4ff;">+880 1601-674115</b></div>' + (expired && auth.currentUser ? '<button id="gateRecheckBtn" class="chip" type="button" style="margin-top:12px;width:100%;padding:10px 12px;">🔄 Renew হয়েছে? আবার চেক করুন</button>' : '') + (auth.currentUser ? '<button id="gateSignOutBtn" class="gbtn" style="margin-top:14px;background:#27272a;">অন্য Gmail দিয়ে চেষ্টা করুন</button>' : '');
                     document.getElementById('gateSubBtn').onclick = function() {
                         if (window.rpOpenSubscription)
                             window.rpOpenSubscription();
                     }
                     ;
-                    document.getElementById('gateSignOutBtn').onclick = function() {
-                        auth.signOut();
-                    }
-                    ;
+                    var gateRecheckBtn = document.getElementById('gateRecheckBtn');
+                    if (gateRecheckBtn)
+                        gateRecheckBtn.onclick = function() {
+                            gateRecheckBtn.disabled = true;
+                            gateRecheckBtn.textContent = 'চেক করা হচ্ছে…';
+                            refreshStudentAccess();
+                        }
+                        ;
+                    var gateSignOutBtn = document.getElementById('gateSignOutBtn');
+                    if (gateSignOutBtn)
+                        gateSignOutBtn.onclick = function() {
+                            auth.signOut();
+                        }
+                        ;
                 }
 
                 // ---- Admin panel (Firestore-backed access manager) ----
@@ -9368,10 +9791,11 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         return;
                     }
                     listEl.innerHTML = rows.map(function(r) {
-                        var status = !r.allowed ? 'Revoked' : r.expired ? 'Expired' : r.expMs ? ('Active until ' + new Date(r.expMs).toLocaleDateString('en-GB')) : 'Active (no expiry)';
+                        var status = !r.allowed ? 'Revoked' : r.expired ? ('Expired ' + fmtDateTime(r.expMs)) : r.expMs ? ('Active until ' + fmtDateTime(r.expMs)) : 'Active (no expiry)';
+                        var planText = r.plan && r.plan !== '-' ? planLongName(r.plan) : '—';
                         var dot = r.active ? '#34d399' : r.expired ? '#fbbf24' : '#71717a';
                         var btnLabel = r.active ? 'Revoke' : r.expired ? 'Renew 30d' : 'Grant 30d';
-                        return '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #202026;">' + '<input type="checkbox" class="pickUser" data-email="' + escHtml(r.email) + '"' + (selectedEmails[r.email] ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#22c1e6;flex:none;cursor:pointer;" aria-label="Select ' + escHtml(r.email) + '">' + '<span style="width:9px;height:9px;border-radius:50%;flex:none;background:' + dot + ';"></span>' + '<span style="flex:1;min-width:0;word-break:break-all;">' + escHtml(r.email) + '<br><small style="color:#a1a1aa;">' + escHtml(r.plan) + ' · ' + status + '</small></span>' + '<button data-email="' + escHtml(r.email) + '" data-active="' + r.active + '" class="toggleBtn chip ' + (r.active ? 'danger' : 'primary') + '" type="button">' + btnLabel + '</button>' + '</div>';
+                        return '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #202026;">' + '<input type="checkbox" class="pickUser" data-email="' + escHtml(r.email) + '"' + (selectedEmails[r.email] ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#22c1e6;flex:none;cursor:pointer;" aria-label="Select ' + escHtml(r.email) + '">' + '<span style="width:9px;height:9px;border-radius:50%;flex:none;background:' + dot + ';"></span>' + '<span style="flex:1;min-width:0;word-break:break-all;">' + escHtml(r.email) + '<br><small style="color:#a1a1aa;">' + escHtml(planText) + ' · ' + escHtml(status) + '</small></span>' + '<button data-email="' + escHtml(r.email) + '" data-active="' + r.active + '" class="toggleBtn chip ' + (r.active ? 'danger' : 'primary') + '" type="button">' + btnLabel + '</button>' + '</div>';
                     }).join('');
 
                     listEl.querySelectorAll('.pickUser').forEach(function(cb) {
