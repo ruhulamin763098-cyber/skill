@@ -2615,16 +2615,19 @@ input[type=range]{accent-color:#22c1e6}
   <div id="mvKeyState" class="muted" style="font-size:12px;margin-top:6px">No metadata key saved for Groq.</div>
 </div>
 <div class="rpCard">
-  <div class="rpCardTitle">GENERATE METADATA</div>
-  <label for="mvFile">Video file name (with extension)</label>
-  <input id="mvFile" placeholder="golden-particles-loop.mp4" value="video.mp4">
-  <label for="mvBrief" style="margin-top:8px">Video brief</label>
-  <textarea id="mvBrief" rows="3" placeholder="Example: slow golden particles floating on a dark luxury background, seamless loop"></textarea>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-    <div style="flex:1 1 180px"><label for="mvStyle">Style / mood (optional)</label><input id="mvStyle" placeholder="cinematic, luxury, calm"></div>
-    <div style="flex:0 0 110px"><label for="mvCount">Keywords</label><select id="mvCount"><option>25</option><option selected>35</option><option>50</option></select></div>
+  <div class="rpCardTitle">VIDEO FRAMES → METADATA</div>
+  <div id="mvDrop" tabindex="0" role="button" style="border:1.5px dashed var(--line);border-radius:12px;padding:18px 10px;text-align:center;cursor:pointer;background:rgba(255,255,255,.02)">
+    <div style="font-weight:800;font-size:13px">Drop a video here or click to choose</div>
+    <div class="muted" style="font-size:12px;margin-top:4px">MP4 / MOV / WebM &middot; frames are analyzed, the video is not uploaded</div>
   </div>
-  <button type="button" id="mvGo" class="gold" style="margin-top:10px;width:100%">Generate Metadata</button>
+  <input type="file" id="mvVideo" accept="video/*" style="display:none">
+  <div id="mvFileInfo" class="muted" style="font-size:12px;margin-top:6px;display:none"></div>
+  <div id="mvThumbs" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:flex-end">
+    <div style="flex:0 0 110px"><label for="mvCount">Keywords</label><select id="mvCount"><option>25</option><option selected>35</option><option>50</option></select></div>
+    <div style="flex:1 1 140px"><button type="button" id="mvUseLast" class="ghost" style="width:100%;margin:0">Use Last Render</button></div>
+  </div>
+  <button type="button" id="mvGo" class="gold" style="margin-top:10px;width:100%">Analyze Frames & Generate</button>
   <div id="mvStatus" class="rpStatus" style="margin-top:8px"></div>
 </div>
 <div class="rpCard" id="mvResults" style="display:none">
@@ -8213,14 +8216,15 @@ async function gemTextTask(kind) {
 (function () {
   var q = function (id) { return document.getElementById(id); };
   var PROVIDERS = {
-    groq: { label: "Groq", keyUrl: "https://console.groq.com/keys", models: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"] },
-    openrouter: { label: "OpenRouter", keyUrl: "https://openrouter.ai/keys", models: ["meta-llama/llama-3.3-70b-instruct:free", "google/gemini-2.0-flash-exp:free", "deepseek/deepseek-chat-v3-0324:free"] },
-    gemini: { label: "Gemini", keyUrl: "https://aistudio.google.com/apikey", models: ["gemini-2.5-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash"] }
+    groq: { label: "Groq", keyUrl: "https://console.groq.com/keys", models: ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"] },
+    openrouter: { label: "OpenRouter", keyUrl: "https://openrouter.ai/keys", models: ["google/gemini-2.0-flash-exp:free", "meta-llama/llama-4-maverick:free", "qwen/qwen2.5-vl-72b-instruct:free"] },
+    gemini: { label: "Gemini", keyUrl: "https://aistudio.google.com/apikey", models: ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"] }
   };
   var prov = "groq";
   try { prov = localStorage.getItem("ms_meta_provider") || "groq"; } catch (e) {}
   if (!PROVIDERS[prov]) prov = "groq";
-  var state = null, busy = false;
+  var state = null, busy = false, frameBusy = false;
+  var videoFile = null, videoName = "", videoDur = 0, videoW = 0, videoH = 0, frames = [];
 
   var memoryKeys = {};
   function storeKey(p) { return "ms_meta_key_" + p; }
@@ -8228,6 +8232,111 @@ async function gemTextTask(kind) {
   function setKey(p, k) { memoryKeys[p] = k; try { if (k) localStorage.setItem(storeKey(p), k); else localStorage.removeItem(storeKey(p)); } catch (e) {} }
   function mask(k) { return k.length > 10 ? k.slice(0, 4) + "••••" + k.slice(-4) : "••••"; }
   function setStatus(t, isErr) { var el = q("mvStatus"); if (!el) return; el.textContent = t || ""; el.style.color = isErr ? "#f87171" : ""; }
+
+  function mb(n) { return (Number(n || 0) / 1048576).toFixed(1); }
+  function setVideoInfo(txt) { var el = q("mvFileInfo"); if (!el) return; el.style.display = txt ? "" : "none"; el.textContent = txt || ""; }
+  function setThumbs(list) {
+    var box = q("mvThumbs"); if (!box) return;
+    box.innerHTML = list.map(function (src) {
+      return '<img src="' + src + '" alt="video frame" style="width:64px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--line)">';
+    }).join("");
+  }
+  function probeVideo(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var v = document.createElement("video");
+      v.preload = "auto"; v.muted = true; v.playsInline = true;
+      v.style.cssText = "position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+      document.body.appendChild(v);
+      var settled = false, timer = setTimeout(function () { fail(new Error("Video load timed out - try a smaller MP4/MOV.")); }, 25000);
+      function cleanup() {
+        clearTimeout(timer);
+        try { v.pause(); } catch (e) {}
+        try { v.removeAttribute("src"); v.load(); } catch (e) {}
+        v.remove(); URL.revokeObjectURL(url);
+      }
+      function fail(e) { if (settled) return; settled = true; cleanup(); reject(e); }
+      function ready() {
+        if (settled) return;
+        var d = Number(v.duration);
+        if (!v.videoWidth || !v.videoHeight || !isFinite(d) || d <= 0) return;
+        settled = true; clearTimeout(timer);
+        resolve({ video: v, url: url, name: file.name || "", duration: d, width: v.videoWidth, height: v.videoHeight, cleanup: cleanup });
+      }
+      v.addEventListener("loadedmetadata", ready);
+      v.addEventListener("loadeddata", ready);
+      v.addEventListener("canplay", ready);
+      v.addEventListener("durationchange", ready);
+      v.onerror = function () { fail(new Error("This video format is not supported by this browser.")); };
+      v.src = url;
+    });
+  }
+  function seekVideo(v, t) {
+    return new Promise(function (resolve, reject) {
+      var done = false, timer = null;
+      function finish(err) {
+        if (done) return; done = true;
+        if (timer) clearTimeout(timer);
+        v.removeEventListener("seeked", ok);
+        if (err) reject(err); else resolve();
+      }
+      function ok() { finish(); }
+      if (Math.abs(v.currentTime - t) < 0.03) { setTimeout(function () { finish(); }, 80); return; }
+      timer = setTimeout(function () { finish(new Error("Video seek timed out.")); }, 12000);
+      v.addEventListener("seeked", ok);
+      try { v.currentTime = t; } catch (e) { finish(e); }
+    });
+  }
+  async function extractFrames(v, count) {
+    var dur = Number(v.duration);
+    if (!isFinite(dur) || dur <= 0) throw new Error("Could not read the video duration.");
+    var n = Math.max(3, Math.min(5, count || 4));
+    var times = [];
+    for (var i = 0; i < n; i++) times.push(Math.max(0, Math.min(dur - 0.05, dur * (0.06 + 0.88 * i / (n - 1)))));
+    var scale = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight));
+    var cv = document.createElement("canvas");
+    cv.width = Math.max(2, Math.round(v.videoWidth * scale));
+    cv.height = Math.max(2, Math.round(v.videoHeight * scale));
+    var ctx = cv.getContext("2d");
+    var out = [];
+    for (var k = 0; k < times.length; k++) {
+      await seekVideo(v, times[k]);
+      ctx.drawImage(v, 0, 0, cv.width, cv.height);
+      out.push(cv.toDataURL("image/jpeg", 0.8));
+    }
+    return out;
+  }
+  async function handleVideo(file, forcedName) {
+    if (!file || frameBusy || busy) return;
+    var name = forcedName || file.name || "video.mp4";
+    var ok = /^video\//i.test(file.type || "") || /\.(mp4|mov|m4v|webm|ogv|avi|mkv)$/i.test(name);
+    if (!ok) { setStatus("Please choose a video file (MP4, MOV or WebM).", true); return; }
+    frameBusy = true;
+    videoFile = null; videoName = name; videoDur = 0; videoW = 0; videoH = 0; frames = []; state = null;
+    setThumbs([]); setVideoInfo(name + " · " + mb(file.size) + " MB · reading...");
+    if (q("mvResults")) q("mvResults").style.display = "none";
+    if (q("mvOut")) q("mvOut").innerHTML = "";
+    setStatus("Reading video...");
+    var info = null;
+    try {
+      info = await probeVideo(file);
+      videoFile = file; videoName = name; videoDur = info.duration; videoW = info.width; videoH = info.height;
+      setVideoInfo(videoName + " · " + mb(file.size) + " MB · " + videoW + "x" + videoH + " · " + videoDur.toFixed(1) + "s");
+      setStatus("Extracting frames...");
+      frames = await extractFrames(info.video, 5);
+      if (!frames.length) throw new Error("No frames could be extracted.");
+      setThumbs(frames);
+      setStatus("Frames ready (" + frames.length + "). Press Analyze Frames & Generate.");
+    } catch (e) {
+      videoFile = null; frames = [];
+      setThumbs([]);
+      setVideoInfo(name + " · " + mb(file.size) + " MB · unreadable");
+      setStatus("Video could not be read: " + (e && e.message ? e.message : e), true);
+    } finally {
+      if (info) info.cleanup();
+      frameBusy = false;
+    }
+  }
 
   function refreshKeyUi() {
     var d = PROVIDERS[prov], key = getKey(prov);
@@ -8275,17 +8384,19 @@ async function gemTextTask(kind) {
     if (btn) btn.disabled = false;
   }
 
-  function promptText(file, brief, style, count) {
+  function promptText(file, dur, w, h, count, frameCount) {
     return "You are an expert stock-video metadata writer for Adobe Stock and Shutterstock.\n\n" +
-      "Video file: " + file + "\nVideo brief: " + brief + "\n" + (style ? "Style / mood: " + style + "\n" : "") +
-      "\nReturn ONLY valid JSON in exactly this shape (no markdown):\n" +
+      "You are shown " + frameCount + " frames sampled evenly from ONE video. Treat them as a single video sequence, not as separate images.\n" +
+      "Video file: " + file + "\nDuration: " + Number(dur || 0).toFixed(1) + "s" + (w && h ? " | Resolution: " + w + "x" + h : "") + "\n\n" +
+      "Look carefully at the frames and describe only what is visibly present. Do not invent people, brands, locations or events. If the video is abstract, describe colors, shapes, motion, texture and mood.\n\n" +
+      "Return ONLY valid JSON in exactly this shape (no markdown):\n" +
       '{"adobe":{"title":"","description":"","keywords":[]},"shutterstock":{"title":"","description":"","keywords":[]}}\n\n' +
       "Rules:\n" +
       "- Adobe title: one clear searchable sentence, max 70 characters, no comma, no special characters, no technical/camera data.\n" +
-      "- Adobe description: 1-2 natural English sentences, max 200 characters.\n" +
+      "- Adobe description: 1-2 natural English sentences, max 200 characters, describing the visible content and motion.\n" +
       "- Shutterstock title: max 100 characters.\n" +
       "- Shutterstock description: natural English, max 200 characters, subject + action + setting.\n" +
-      "- keywords: exactly " + count + " unique lowercase keywords or short phrases, ordered by importance, no duplicates, no brand names, no technical metadata. Cover subject, action, setting, colors, mood, style and concepts.\n" +
+      "- keywords: exactly " + count + " unique lowercase keywords or short phrases, ordered by importance, no duplicates, no brand names, no technical metadata. Cover subject, action, setting, colors, mood, style and concepts visible in the frames.\n" +
       "- Never put double quotes inside any string value.\n- JSON only.";
   }
 
@@ -8331,19 +8442,20 @@ async function gemTextTask(kind) {
         if (r.ok) {
           j = await r.json();
           var all = (j.data || []).map(function (m) { return m.id; }).filter(function (id) { return id && !/whisper|tts|guard|embed|moderation/i.test(id); });
-          var pref = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3-32b"];
-          ids = pref.filter(function (id) { return all.indexOf(id) >= 0; });
-          all.forEach(function (id) { if (ids.indexOf(id) < 0 && ids.length < 4) ids.push(id); });
+          var pref = ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"].filter(function (id) { return all.indexOf(id) >= 0; });
+          var vis = all.filter(function (id) { return /llama-4|vision|scout|maverick|qwen.*vl|gemma-3/i.test(id) && pref.indexOf(id) < 0; });
+          ids = pref.concat(vis).slice(0, 4);
         }
       } else if (p === "openrouter") {
         r = await fetch("https://openrouter.ai/api/v1/models");
         if (r.ok) {
           j = await r.json();
           var free = (j.data || []).filter(function (m) {
-            return m && m.id && /:free$/.test(m.id) && m.pricing && parseFloat(m.pricing.prompt || "1") === 0;
+            var inputs = m && m.architecture && m.architecture.input_modalities || [];
+            return m && m.id && /:free$/.test(m.id) && inputs.indexOf("image") >= 0;
           }).map(function (m) { return m.id; });
-          var good = free.filter(function (id) { return /(gemini|llama-3\.3|deepseek|qwen|mistral|gpt-oss)/i.test(id); });
-          ids = (good.length ? good : free).slice(0, 5);
+          var good = free.filter(function (id) { return /(gemini|llama-4|qwen.*vl|gemma-3|pixtral)/i.test(id); });
+          ids = (good.length ? good : free).slice(0, 4);
         }
       } else {
         r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key));
@@ -8359,14 +8471,14 @@ async function gemTextTask(kind) {
     if (ids && ids.length) { modelCache[p] = { ids: ids, t: Date.now() }; return ids; }
     return null;
   }
-  async function callProvider(userPrompt, count) {
+  async function callProvider(userPrompt, count, frameList) {
     var key = getKey(prov);
     if (!key) throw new Error("Save your " + PROVIDERS[prov].label + " metadata API key first.");
     var models = (await discoverModels(prov, key)) || PROVIDERS[prov].models;
     var lastErr = null;
     for (var m = 0; m < models.length; m++) {
       try {
-        var raw = prov === "gemini" ? await callGemini(key, models[m], userPrompt) : await callOpenAiLike(prov, key, models[m], userPrompt);
+        var raw = prov === "gemini" ? await callGemini(key, models[m], userPrompt, frameList) : await callOpenAiLike(prov, key, models[m], userPrompt, frameList);
         var adobeRaw = raw.adobe || raw["Adobe Stock"] || raw;
         var shutterRaw = raw.shutterstock || raw["Shutterstock"] || raw.shutter || adobeRaw;
         var adobeMeta = normMarket(adobeRaw, count, 70);
@@ -8382,14 +8494,16 @@ async function gemTextTask(kind) {
     }
     throw lastErr || new Error("Request failed.");
   }
-  async function callOpenAiLike(p, key, model, userPrompt) {
+  async function callOpenAiLike(p, key, model, userPrompt, frameList) {
     var url = p === "groq" ? "https://api.groq.com/openai/v1/chat/completions" : "https://openrouter.ai/api/v1/chat/completions";
     var headers = { "Content-Type": "application/json", "Authorization": "Bearer " + key };
     if (p === "openrouter") { headers["HTTP-Referer"] = location.href; headers["X-Title"] = "Ruhul Pro Metadata"; }
+    var content = [{ type: "text", text: userPrompt }];
+    (frameList || []).forEach(function (u) { content.push({ type: "image_url", image_url: { url: u } }); });
     var body = {
       model: model,
-      messages: [{ role: "system", content: "You write stock video metadata. Reply with valid JSON only." }, { role: "user", content: userPrompt }],
-      temperature: 0.7,
+      messages: [{ role: "system", content: "You write stock video metadata from the supplied video frames. Reply with valid JSON only." }, { role: "user", content: content }],
+      temperature: 0.6,
       max_tokens: 2000
     };
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 90000), r;
@@ -8400,22 +8514,29 @@ async function gemTextTask(kind) {
     } finally { clearTimeout(timer); }
     if (!r.ok) {
       var t = ""; try { t = await r.text(); } catch (e) {}
-      throw new Error((p === "groq" ? "Groq" : "OpenRouter") + " HTTP " + r.status + (t ? ": " + t.slice(0, 220) : ""));
+      var extra = "";
+      if (p === "openrouter" && r.status === 404 && /data policy|no endpoints/i.test(t)) extra = " - Open openrouter.ai/settings/privacy and allow free model access, then retry.";
+      throw new Error((p === "groq" ? "Groq" : "OpenRouter") + " HTTP " + r.status + (t ? ": " + t.slice(0, 220) : "") + extra);
     }
     var j = await r.json();
     var txt = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
     if (!txt) throw new Error("Empty response from " + (p === "groq" ? "Groq" : "OpenRouter") + ".");
     return extractJson(txt);
   }
-  async function callGemini(key, model, userPrompt) {
+  async function callGemini(key, model, userPrompt, frameList) {
+    var parts = [{ text: userPrompt }];
+    (frameList || []).forEach(function (u) {
+      var m = /^data:([^;]+);base64,(.*)$/.exec(u);
+      if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+    });
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 90000), r;
     try {
       r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: userPrompt }] }],
-          generationConfig: { temperature: 0.8, responseMimeType: "application/json", maxOutputTokens: 2048 }
+          contents: [{ parts: parts }],
+          generationConfig: { temperature: 0.6, responseMimeType: "application/json", maxOutputTokens: 2048 }
         }),
         signal: ctl.signal
       });
@@ -8460,17 +8581,16 @@ async function gemTextTask(kind) {
 
   async function generate() {
     if (busy) return;
-    var file = (q("mvFile").value || "").trim() || "video.mp4";
-    var brief = (q("mvBrief").value || "").trim();
-    var style = (q("mvStyle").value || "").trim();
+    if (frameBusy) { setStatus("Still reading the video - wait a moment.", true); return; }
+    var file = videoName || "video.mp4";
     var count = parseInt(q("mvCount").value, 10) || 35;
-    if (!brief) { setStatus("Write a short video brief first.", true); q("mvBrief").focus(); return; }
+    if (!frames.length) { setStatus("Choose a video first - the AI analyzes its frames to write the metadata.", true); if (q("mvDrop")) q("mvDrop").focus(); return; }
     if (!getKey(prov)) { setStatus("Save your " + PROVIDERS[prov].label + " metadata API key first.", true); return; }
     busy = true;
-    var btn = q("mvGo"); if (btn) { btn.disabled = true; btn.textContent = "Generating..."; }
-    setStatus("Generating metadata with " + PROVIDERS[prov].label + "...");
+    var btn = q("mvGo"); if (btn) { btn.disabled = true; btn.textContent = "Analyzing frames..."; }
+    setStatus("Sending " + frames.length + " frames to " + PROVIDERS[prov].label + "...");
     try {
-      var meta = await callProvider(promptText(file, brief, style, count), count);
+      var meta = await callProvider(promptText(file, videoDur, videoW, videoH, count, frames.length), count, frames);
       state = { file: file, prov: PROVIDERS[prov].label, adobe: meta.adobe, shutterstock: meta.shutterstock };
       render();
       setStatus("Done. Review the fields, edit if needed, then download the CSV.");
@@ -8478,7 +8598,7 @@ async function gemTextTask(kind) {
       setStatus("Metadata failed: " + (e && e.message ? e.message : e), true);
     }
     busy = false;
-    if (btn) { btn.disabled = false; btn.textContent = "Generate Metadata"; }
+    if (btn) { btn.disabled = false; btn.textContent = "Analyze Frames & Generate"; }
   }
 
   function csvCell(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
@@ -8505,6 +8625,39 @@ async function gemTextTask(kind) {
     if (!state) return;
     download(baseName() + "-shutterstock.csv", csv([["Filename", "Description", "Keywords", "Categories", "Editorial", "Mature Content"], [state.file, state.shutterstock.description, state.shutterstock.keywords.join(", "), "", "No", "No"]]));
   }
+
+  var drop = q("mvDrop"), vidInput = q("mvVideo");
+  if (drop && vidInput) {
+    drop.addEventListener("click", function () { vidInput.click(); });
+    drop.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vidInput.click(); }
+    });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); drop.style.borderColor = "#22c1e6"; drop.style.background = "rgba(34,193,230,.08)"; });
+    });
+    ["dragleave", "dragend"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.style.borderColor = ""; drop.style.background = ""; });
+    });
+    drop.addEventListener("drop", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      drop.style.borderColor = ""; drop.style.background = "";
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleVideo(f);
+    });
+    vidInput.addEventListener("change", function () {
+      var f = vidInput.files && vidInput.files[0];
+      vidInput.value = "";
+      if (f) handleVideo(f);
+    });
+  }
+  if (q("mvUseLast")) q("mvUseLast").addEventListener("click", function () {
+    var blob = null;
+    try { blob = typeof lastFile !== "undefined" ? lastFile : null; } catch (e) { blob = null; }
+    if (!blob) { setStatus("Render a video first, then press Use Last Render.", true); return; }
+    var name = "rendered-video." + (typeof lastFmt !== "undefined" && lastFmt ? lastFmt : "mp4");
+    try { var dl = q("dl"); if (dl && dl.download) name = dl.download; } catch (e) {}
+    handleVideo(blob, name);
+  });
 
   document.querySelectorAll("#mvProviders .mvProv").forEach(function (b) {
     b.addEventListener("click", function () { selectProvider(b.getAttribute("data-mvprov")); });
