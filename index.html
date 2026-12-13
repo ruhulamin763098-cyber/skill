@@ -2618,7 +2618,7 @@ input[type=range]{accent-color:#22c1e6}
   <div class="rpCardTitle">GENERATE METADATA</div>
   <label for="mvFile">Video file name (with extension)</label>
   <input id="mvFile" placeholder="golden-particles-loop.mp4" value="video.mp4">
-  <label for="mvBrief" style="margin-top:8px">Video topic / brief</label>
+  <label for="mvBrief" style="margin-top:8px">Video brief</label>
   <textarea id="mvBrief" rows="3" placeholder="Example: slow golden particles floating on a dark luxury background, seamless loop"></textarea>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
     <div style="flex:1 1 180px"><label for="mvStyle">Style / mood (optional)</label><input id="mvStyle" placeholder="cinematic, luxury, calm"></div>
@@ -8277,7 +8277,7 @@ async function gemTextTask(kind) {
 
   function promptText(file, brief, style, count) {
     return "You are an expert stock-video metadata writer for Adobe Stock and Shutterstock.\n\n" +
-      "Video file: " + file + "\nTopic / brief: " + brief + "\n" + (style ? "Style / mood: " + style + "\n" : "") +
+      "Video file: " + file + "\nVideo brief: " + brief + "\n" + (style ? "Style / mood: " + style + "\n" : "") +
       "\nReturn ONLY valid JSON in exactly this shape (no markdown):\n" +
       '{"adobe":{"title":"","description":"","keywords":[]},"shutterstock":{"title":"","description":"","keywords":[]}}\n\n' +
       "Rules:\n" +
@@ -8464,7 +8464,7 @@ async function gemTextTask(kind) {
     var brief = (q("mvBrief").value || "").trim();
     var style = (q("mvStyle").value || "").trim();
     var count = parseInt(q("mvCount").value, 10) || 35;
-    if (!brief) { setStatus("Write a short video topic / brief first.", true); q("mvBrief").focus(); return; }
+    if (!brief) { setStatus("Write a short video brief first.", true); q("mvBrief").focus(); return; }
     if (!getKey(prov)) { setStatus("Save your " + PROVIDERS[prov].label + " metadata API key first.", true); return; }
     busy = true;
     var btn = q("mvGo"); if (btn) { btn.disabled = true; btn.textContent = "Generating..."; }
