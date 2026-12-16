@@ -2270,6 +2270,56 @@ input[type=range]{accent-color:#22c1e6}
 .rpHead{padding-bottom:12px;border-bottom:1px solid #1d1d23}
 .rpTop button{border-radius:10px!important}
 
+/* ===== metadata v2 ===== */
+#mvResults{animation:mvFade .28s ease}
+@keyframes mvFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rpPane .mvCopyBtn{height:26px!important;padding:0 9px!important;font-size:10.5px!important;border-radius:7px!important;letter-spacing:.03em!important;text-transform:uppercase;flex:0 0 auto}
+.rpPane .mvCopyBtn:active{transform:scale(.96)}
+#mvStatus.mvBusy::after{content:"";display:inline-block;width:9px;height:9px;margin-left:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mvSpin .65s linear infinite;vertical-align:-1px;opacity:.8}
+@keyframes mvSpin{to{transform:rotate(360deg)}}
+
+/* ===== metadata soft professional ===== */
+.rpPane[data-pane="meta"]>.rpCard{background:linear-gradient(180deg,rgba(255,255,255,.034),rgba(255,255,255,.008))!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:18px!important;padding:18px!important;margin-bottom:14px!important;box-shadow:0 24px 50px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.045)!important}
+.rpPane[data-pane="meta"]>.rpCard>.rpCardTitle{display:flex;align-items:center;gap:10px;margin:0 0 14px!important;padding:0 0 11px!important;border-bottom:1px solid rgba(255,255,255,.07);font-size:10.5px!important;letter-spacing:.12em!important;color:#cbd0df!important}
+.rpPane[data-pane="meta"]>.rpCard>.rpCardTitle::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(34,193,230,.5),rgba(34,193,230,0))}
+.rpPane[data-pane="meta"] input[type=text],.rpPane[data-pane="meta"] input:not([type]),.rpPane[data-pane="meta"] select,.rpPane[data-pane="meta"] textarea{background:#0e0f14!important;border:1px solid rgba(255,255,255,.085)!important;border-radius:12px!important;color:#eceef5!important;font-size:13px!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.35);transition:border-color .18s,box-shadow .18s,background .18s}
+.rpPane[data-pane="meta"] input[type=text],.rpPane[data-pane="meta"] input:not([type]),.rpPane[data-pane="meta"] select{height:38px!important;padding:0 13px!important}
+.rpPane[data-pane="meta"] textarea{padding:11px 13px!important;line-height:1.55!important;resize:vertical}
+.rpPane[data-pane="meta"] input:hover,.rpPane[data-pane="meta"] select:hover,.rpPane[data-pane="meta"] textarea:hover{border-color:rgba(255,255,255,.14)!important}
+.rpPane[data-pane="meta"] input:focus,.rpPane[data-pane="meta"] select:focus,.rpPane[data-pane="meta"] textarea:focus{border-color:rgba(34,193,230,.7)!important;box-shadow:0 0 0 3px rgba(34,193,230,.1),inset 0 1px 3px rgba(0,0,0,.35)!important;background:#101218!important}
+.rpPane[data-pane="meta"] ::placeholder{color:#616576!important;opacity:1}
+.rpPane[data-pane="meta"] label{font-size:10px!important;font-weight:650!important;letter-spacing:.085em!important;color:#8d92a5!important;margin:0 0 6px!important}
+.rpPane[data-pane="meta"] .mvProv{height:32px!important;padding:0 14px!important;border-radius:999px!important;font-size:12px!important;font-weight:600!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.085)!important;color:#cfd3e0!important;box-shadow:none!important}
+.rpPane[data-pane="meta"] .mvProv:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important;color:#fff!important}
+.rpPane[data-pane="meta"] .mvProv.gold{background:linear-gradient(135deg,rgba(34,193,230,.22),rgba(59,130,246,.18))!important;border-color:rgba(34,193,230,.55)!important;color:#bff4ff!important;box-shadow:0 0 0 3px rgba(34,193,230,.07),inset 0 1px 0 rgba(255,255,255,.1)!important}
+.rpPane[data-pane="meta"] button{height:38px!important;border-radius:11px!important;font-size:12.5px!important;letter-spacing:.015em!important}
+.rpPane[data-pane="meta"] button.gold{background:linear-gradient(135deg,#2cc9ee,#3f86f7)!important;color:#04181f!important;box-shadow:0 12px 26px -16px rgba(34,193,230,.85),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.rpPane[data-pane="meta"] button.ghost{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.09)!important;color:#d9dce6!important}
+.rpPane[data-pane="meta"] button.ghost:hover{background:rgba(255,255,255,.065)!important;border-color:rgba(255,255,255,.16)!important}
+.rpPane[data-pane="meta"] .mvCopyBtn{height:27px!important;padding:0 10px!important;border-radius:8px!important;font-size:10px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.09)!important;color:#aeb3c2!important;letter-spacing:.06em!important}
+.rpPane[data-pane="meta"] .mvCopyBtn:hover{background:rgba(34,193,230,.1)!important;border-color:rgba(34,193,230,.35)!important;color:#d8f7ff!important}
+.rpPane[data-pane="meta"] #mvKeyLink{display:inline-flex!important;align-items:center;justify-content:center;height:38px!important;padding:0 14px!important;border-radius:11px!important;border:1px solid rgba(255,255,255,.09)!important;background:rgba(255,255,255,.035)!important;color:#d9dce6!important;font-size:12.5px!important;font-weight:600!important;text-decoration:none!important}
+.rpPane[data-pane="meta"] #mvKeyLink:hover{background:rgba(255,255,255,.065)!important;border-color:rgba(255,255,255,.16)!important;color:#fff!important}
+#mvKeyState{padding:8px 11px;border:1px solid rgba(255,255,255,.06);border-radius:10px;background:rgba(255,255,255,.018);color:#8d92a5!important}
+#mvKeyState b{color:#9fe9f8}
+#mvDrop{border:1px dashed rgba(255,255,255,.15)!important;border-radius:16px!important;padding:20px 14px!important;background:radial-gradient(120% 160% at 50% 0%,rgba(34,193,230,.06),rgba(255,255,255,.012) 60%)!important;transition:border-color .2s,background .2s,box-shadow .2s,transform .15s}
+#mvDrop:hover{border-color:rgba(34,193,230,.5)!important;background:radial-gradient(120% 160% at 50% 0%,rgba(34,193,230,.11),rgba(255,255,255,.02) 60%)!important;box-shadow:0 0 0 3px rgba(34,193,230,.06)}
+#mvDrop:focus-visible{outline:0;border-color:rgba(34,193,230,.7)!important;box-shadow:0 0 0 3px rgba(34,193,230,.14)}
+#mvDrop.mvDrag{border-color:#22c1e6!important;background:radial-gradient(120% 160% at 50% 0%,rgba(34,193,230,.18),rgba(255,255,255,.03) 60%)!important;box-shadow:0 0 0 4px rgba(34,193,230,.1);transform:scale(1.004)}
+#mvThumbs img{border-radius:8px!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 6px 14px -10px #000;width:66px!important;height:41px!important;transition:transform .15s,border-color .15s}
+#mvThumbs img:hover{transform:translateY(-2px);border-color:rgba(34,193,230,.4)!important}
+#mvStatus{background:linear-gradient(180deg,rgba(34,193,230,.055),rgba(34,193,230,.02))!important;border:1px solid rgba(34,193,230,.16)!important;border-radius:12px!important;color:#a9dbe8!important;padding:10px 12px!important}
+#mvFileInfo{color:#8f95a8!important;letter-spacing:.01em}
+#mvOut .mvMarketCard{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.006))!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:15px!important;padding:14px!important;margin-bottom:12px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+#mvOut .mvMarketHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.06)}
+#mvOut .mvMarketHead .rpCardTitle{font-size:10.5px!important;letter-spacing:.1em!important;color:#cbd0df!important;margin:0!important}
+#mvOut .mvFieldHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+#mvOut .mvFieldHead.first{margin-top:0}
+#mvOut .mvFieldHead label{margin:0!important}
+.mvActions{display:flex!important;gap:8px!important;flex-wrap:wrap!important}
+.mvActions #mvCsvAll{flex:1 1 100%}
+.rpPane[data-pane="meta"] button:focus-visible{outline:2px solid rgba(34,193,230,.5);outline-offset:2px}
+
 /* ===== buttons v2 ===== */
 .rpPane button,.rpTop button{font-family:inherit;line-height:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0 16px!important;font-size:12.5px!important;font-weight:600!important;border-radius:9px!important;letter-spacing:.01em;cursor:pointer;transition:background .15s,border-color .15s,transform .1s,box-shadow .15s}
 .rpPane button.ghost,.rpTop button.ghost{background:#15151a!important;border:1px solid #2c2c35!important;color:#d6d6de!important;box-shadow:none!important}
@@ -2634,7 +2684,8 @@ input[type=range]{accent-color:#22c1e6}
   <div class="rpCardTitle">RESULTS <small id="mvMetaInfo"></small></div>
   <div id="mvOut"></div>
   <div class="muted" style="font-size:12px;margin:8px 0">Tip: edit any field before downloading. Adobe's own CSV uses Title + Keywords; the combined CSV also includes Description.</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <div class="mvActions">
+    <button type="button" id="mvCopyBoth" class="ghost">Copy Both</button>
     <button type="button" id="mvCsvAll" class="gold">Download CSV (Both)</button>
     <button type="button" id="mvCsvAdobe" class="ghost">Adobe Stock CSV</button>
     <button type="button" id="mvCsvShutter" class="ghost">Shutterstock CSV</button>
@@ -8312,6 +8363,7 @@ async function gemTextTask(kind) {
     var ok = /^video\//i.test(file.type || "") || /\.(mp4|mov|m4v|webm|ogv|avi|mkv)$/i.test(name);
     if (!ok) { setStatus("Please choose a video file (MP4, MOV or WebM).", true); return; }
     frameBusy = true;
+    setBusy(true);
     videoFile = null; videoName = name; videoDur = 0; videoW = 0; videoH = 0; frames = []; state = null;
     setThumbs([]); setVideoInfo(name + " · " + mb(file.size) + " MB · reading...");
     if (q("mvResults")) q("mvResults").style.display = "none";
@@ -8335,6 +8387,7 @@ async function gemTextTask(kind) {
     } finally {
       if (info) info.cleanup();
       frameBusy = false;
+      setBusy(false);
     }
   }
 
@@ -8553,18 +8606,85 @@ async function gemTextTask(kind) {
   }
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function copyText(txt) {
+    txt = String(txt == null ? "" : txt);
+    if (!txt.trim()) return Promise.reject(new Error("Nothing to copy in this field."));
+    function fallback() {
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, ta.value.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        ok ? resolve() : reject(new Error("Copy failed - select the text and press Ctrl+C."));
+      });
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).catch(fallback);
+    return fallback();
+  }
+  function copyBtnFeedback(btn, task) {
+    if (!btn || btn.getAttribute("data-copybusy")) return;
+    var old = btn.textContent;
+    btn.setAttribute("data-copybusy", "1");
+    Promise.resolve().then(task).then(function () {
+      btn.textContent = "Copied!"; btn.style.color = "#4ade80"; btn.style.borderColor = "rgba(74,222,128,.5)";
+    }).catch(function (e) {
+      btn.textContent = "Copy failed"; btn.style.color = "#f87171";
+      setStatus(e && e.message ? e.message : "Copy failed.", true);
+    }).then(function () {
+      setTimeout(function () {
+        btn.removeAttribute("data-copybusy");
+        btn.textContent = old; btn.style.color = ""; btn.style.borderColor = "";
+      }, 1200);
+    });
+  }
+  function fieldValue(id, field) {
+    var el = document.querySelector('#mvOut [data-mvf="' + id + '.' + field + '"]');
+    if (el) return el.value;
+    var d = state && state[id];
+    if (!d) return "";
+    if (field === "single") return d.keywords.join("\n");
+    if (field === "keywords") return d.keywords.join(", ");
+    return d[field] || "";
+  }
+  function copyMeta(id, field) {
+    if (field === "all") {
+      return copyText("Title: " + fieldValue(id, "title") + "\n\nDescription: " + fieldValue(id, "description") + "\n\nKeywords: " + fieldValue(id, "keywords") + "\n\nSingle keywords: " + fieldValue(id, "single").replace(/\n/g, ", "));
+    }
+    return copyText(fieldValue(id, field));
+  }
+  function copyBoth() {
+    if (!state) return Promise.reject(new Error("Generate metadata first."));
+    var one = function (id, label) {
+      return "=== " + label + " ===\nTitle: " + fieldValue(id, "title") + "\nDescription: " + fieldValue(id, "description") + "\nKeywords: " + fieldValue(id, "keywords") + "\nSingle keywords: " + fieldValue(id, "single").replace(/\n/g, ", ");
+    };
+    return copyText(one("adobe", "ADOBE STOCK") + "\n\n" + one("shutterstock", "SHUTTERSTOCK"));
+  }
+  function setBusy(on) { var el = q("mvStatus"); if (el) el.classList[on ? "add" : "remove"]("mvBusy"); }
   function render() {
     var box = q("mvOut"); if (!box || !state) return;
     q("mvResults").style.display = "";
     q("mvMetaInfo").textContent = state.file + " · " + state.prov;
+    var head = function (id, field, label, first) {
+      return '<div class="mvFieldHead' + (first ? " first" : "") + '">' +
+        "<label>" + label + "</label>" +
+        '<button type="button" class="ghost mvCopyBtn" data-mvcopy="' + id + "." + field + '">Copy</button>' +
+        "</div>";
+    };
     var mk = function (id, label) {
       var d = state[id];
-      return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px">' +
-        '<div class="rpCardTitle" style="margin-bottom:8px">' + label + "</div>" +
-        '<label>Title</label><input data-mvf="' + id + '.title" value="' + esc(d.title) + '">' +
-        '<label style="margin-top:8px">Description</label><textarea data-mvf="' + id + '.description" rows="2">' + esc(d.description) + "</textarea>" +
-        '<label style="margin-top:8px">Keywords (comma separated)</label><textarea data-mvf="' + id + '.keywords" rows="3">' + esc(d.keywords.join(", ")) + "</textarea>" +
-        '<label style="margin-top:8px">Single keywords (one per line)</label><textarea data-mvf="' + id + '.single" rows="3">' + esc(d.keywords.join("\n")) + "</textarea>" +
+      return '<div class="mvMarketCard">' +
+        '<div class="mvMarketHead">' +
+          '<div class="rpCardTitle">' + label + "</div>" +
+          '<button type="button" class="ghost mvCopyBtn" data-mvcopy="' + id + '.all">Copy all</button>' +
+        "</div>" +
+        head(id, "title", "Title", true) + '<input data-mvf="' + id + '.title" value="' + esc(d.title) + '">' +
+        head(id, "description", "Description") + '<textarea data-mvf="' + id + '.description" rows="2">' + esc(d.description) + "</textarea>" +
+        head(id, "keywords", "Keywords (comma separated)") + '<textarea data-mvf="' + id + '.keywords" rows="3">' + esc(d.keywords.join(", ")) + "</textarea>" +
+        head(id, "single", "Single keywords (one per line)") + '<textarea data-mvf="' + id + '.single" rows="3">' + esc(d.keywords.join("\n")) + "</textarea>" +
         "</div>";
     };
     box.innerHTML = mk("adobe", "ADOBE STOCK") + mk("shutterstock", "SHUTTERSTOCK");
@@ -8577,6 +8697,13 @@ async function gemTextTask(kind) {
         else if (f === "single") state[id].keywords = v.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
       });
     });
+    box.querySelectorAll("[data-mvcopy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var p = btn.getAttribute("data-mvcopy").split("."), id = p[0], f = p[1];
+        copyBtnFeedback(btn, function () { return copyMeta(id, f); });
+      });
+    });
+    try { q("mvResults").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
   }
 
   async function generate() {
@@ -8589,6 +8716,7 @@ async function gemTextTask(kind) {
     busy = true;
     var btn = q("mvGo"); if (btn) { btn.disabled = true; btn.textContent = "Analyzing frames..."; }
     setStatus("Sending " + frames.length + " frames to " + PROVIDERS[prov].label + "...");
+    setBusy(true);
     try {
       var meta = await callProvider(promptText(file, videoDur, videoW, videoH, count, frames.length), count, frames);
       state = { file: file, prov: PROVIDERS[prov].label, adobe: meta.adobe, shutterstock: meta.shutterstock };
@@ -8598,6 +8726,7 @@ async function gemTextTask(kind) {
       setStatus("Metadata failed: " + (e && e.message ? e.message : e), true);
     }
     busy = false;
+    setBusy(false);
     if (btn) { btn.disabled = false; btn.textContent = "Analyze Frames & Generate"; }
   }
 
@@ -8633,14 +8762,14 @@ async function gemTextTask(kind) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vidInput.click(); }
     });
     ["dragenter", "dragover"].forEach(function (ev) {
-      drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); drop.style.borderColor = "#22c1e6"; drop.style.background = "rgba(34,193,230,.08)"; });
+      drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); drop.classList.add("mvDrag"); });
     });
     ["dragleave", "dragend"].forEach(function (ev) {
-      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.style.borderColor = ""; drop.style.background = ""; });
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("mvDrag"); });
     });
     drop.addEventListener("drop", function (e) {
       e.preventDefault(); e.stopPropagation();
-      drop.style.borderColor = ""; drop.style.background = "";
+      drop.classList.remove("mvDrag");
       var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (f) handleVideo(f);
     });
@@ -8668,6 +8797,7 @@ async function gemTextTask(kind) {
   if (q("mvCsvAll")) q("mvCsvAll").addEventListener("click", csvAll);
   if (q("mvCsvAdobe")) q("mvCsvAdobe").addEventListener("click", csvAdobe);
   if (q("mvCsvShutter")) q("mvCsvShutter").addEventListener("click", csvShutter);
+  if (q("mvCopyBoth")) q("mvCopyBoth").addEventListener("click", function () { copyBtnFeedback(q("mvCopyBoth"), copyBoth); });
   refreshKeyUi();
 })();
 <\/script>
