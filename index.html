@@ -9765,11 +9765,11 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 }
                 // ====================================================================
 
-                firebase.initializeApp(firebaseConfig);
-                var auth = firebase.auth();
-                var db = firebase.firestore();
+                var oldApp = firebase.initializeApp(firebaseConfig, 'old');
+                var auth = oldApp.auth();
+                var db = oldApp.firestore();
                 // New Firebase (front login) — admin panel grants here too, single login session shared from dashboard
-                var newApp = firebase.initializeApp({apiKey:"AIzaSyBKX_fYSfScMxcIcbEuR-w9TZ_Gd35a-OA",authDomain:"skill-itbt-tool.firebaseapp.com",projectId:"skill-itbt-tool",storageBucket:"skill-itbt-tool.firebasestorage.app",messagingSenderId:"309209049683",appId:"1:309209049683:web:48e48e54dbc490048e74a6"},'skillNew');
+                var newApp = firebase.initializeApp({apiKey:"AIzaSyBKX_fYSfScMxcIcbEuR-w9TZ_Gd35a-OA",authDomain:"skill-itbt-tool.firebaseapp.com",projectId:"skill-itbt-tool",storageBucket:"skill-itbt-tool.firebasestorage.app",messagingSenderId:"309209049683",appId:"1:309209049683:web:48e48e54dbc490048e74a6"});
                 var newDb = newApp.firestore();
                 var newAuth = newApp.auth();
                 var provider = new firebase.auth.GoogleAuthProvider();
@@ -10179,13 +10179,15 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     });
                 }
 
-                function buildAccessData(days, plan) {
+                function buildAccessData(days, plan, email) {
                     var expiresAt = null;
                     if (days > 0) {
                         expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + days * 86400000);
                     }
                     return {
+                        email: email || '',
                         allowed: true,
+                        approved: true,
                         status: 'approved',
                         role: 'user',
                         plan: plan || 'monthly',
@@ -10195,18 +10197,52 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     };
                 }
 
+
+                function ensureAdminAuth() {
+                    function check(user) {
+                        if (user && isAdminEmail(user.email)) return user;
+                        return null;
+                    }
+                    if (check(newAuth.currentUser)) return Promise.resolve(newAuth.currentUser);
+                    return new Promise(function(resolve) {
+                        var done = false;
+                        var unsub = newAuth.onAuthStateChanged(function(user) {
+                            if (done) return; done = true; unsub();
+                            resolve(check(user));
+                        });
+                        setTimeout(function(){ if(!done){done=true;unsub();resolve(check(newAuth.currentUser));} }, 3000);
+                    }).then(function(user) {
+                        if (user) return user;
+                        adminSetMsg('Admin Google sign-in lagbe — popup e admin Gmail diye sign in korun…', '#fbbf24');
+                        return newAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(res) {
+                            if (!check(res.user)) throw new Error('Ei Gmail admin na: ' + (res.user && res.user.email) + ' — ruhulamin763098@gmail.com ba raniusarue@gmail.com diye sign in korun.');
+                            return res.user;
+                        });
+                    });
+                }
+                function grantError(e) {
+                    var m = (e && e.message) || String(e);
+                    if (e && e.code === 'permission-denied') m += ' — Firestore rules e admin nai. ruhulamin763098@gmail.com / raniusarue@gmail.com diye sign in kore grant korun (junayadmirdha6478@gmail.com new rules e admin na).';
+                    return new Error(m);
+                }
+
                 function grantAccessDoc(email, days, plan) {
-                    var data = buildAccessData(days, plan);
+                    return ensureAdminAuth().then(function() {
+                    var data = buildAccessData(days, plan, email);
                     return Promise.allSettled([
                         newDb.collection('access').doc(email).set(data, {merge: true}),
                         db.collection('access').doc(email).set(data, {merge: true})
                     ]).then(function(r){
-                        if (r.every(function(x){return x.status==='rejected';})) throw r[0].reason;
+                        if (r[0].status==='rejected') throw grantError(r[0].reason);
+                    });
                     });
                 }
 
                 // Firestore allows max 500 writes per batch — 400 keeps us safely under it.
                 function runBatch(emails, makeData, onProgress) {
+                    return ensureAdminAuth().then(function() { return runBatchInner(emails, makeData, onProgress); });
+                }
+                function runBatchInner(emails, makeData, onProgress) {
                     var CHUNK = 400
                       , i = 0;
                     function next() {
@@ -10216,12 +10252,12 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                           , batchNew = newDb.batch()
                           , chunk = emails.slice(i, i + CHUNK);
                         chunk.forEach(function(em) {
-                            var _d = makeData();
+                            var _d = makeData(em);
                             batch.set(db.collection('access').doc(em), _d, {merge: true});
                             batchNew.set(newDb.collection('access').doc(em), _d, {merge: true});
                         });
                         return Promise.allSettled([batchNew.commit(), batch.commit()]).then(function(r){
-                            if (r.every(function(x){return x.status==='rejected';})) throw r[0].reason;
+                            if (r[0].status==='rejected') throw grantError(r[0].reason);
                         }).then(function() {
                             i += chunk.length;
                             if (onProgress)
@@ -10233,15 +10269,17 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 }
 
                 function grantMany(emails, days, plan, onProgress) {
-                    return runBatch(emails, function() {
-                        return buildAccessData(days, plan);
+                    return runBatch(emails, function(em) {
+                        return buildAccessData(days, plan, em);
                     }, onProgress);
                 }
 
                 function revokeMany(emails, onProgress) {
-                    return runBatch(emails, function() {
+                    return runBatch(emails, function(em) {
                         return {
+                            email: em,
                             allowed: false,
+                            approved: false,
                             status: 'revoked',
                             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
                             updatedBy: actingAdminEmail()
