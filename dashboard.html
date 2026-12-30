@@ -90,12 +90,26 @@ iframe{display:block;width:100%;height:calc(100vh - 58px);border:0;background:#f
 .modal input{width:100%;background:#1f2937;border:1px solid #374151;color:#fff;border-radius:10px;padding:12px;font:inherit}
 #modalVerify{margin-top:18px;width:100%;background:#22c55e;color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;cursor:pointer}
 .plan{cursor:pointer}.plan:hover{border-color:#22d3ee}
-body{background:#000!important}#authGate{background:#000!important}.orb{opacity:.12!important;animation:none!important;filter:blur(60px)}#gatePricingPanel,.view-pricing-btn{display:none!important}.plans{grid-template-columns:repeat(3,1fr)}@media(max-width:640px){.plans{grid-template-columns:1fr}}.plan.selected{border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.35)}</style>
+body{background:#000!important}#authGate{background:#000!important}.orb{opacity:.12!important;animation:none!important;filter:blur(60px)}#gatePricingPanel,.view-pricing-btn{display:none!important}.plans{grid-template-columns:repeat(3,1fr)}@media(max-width:640px){.plans{grid-template-columns:1fr}}.plan.selected{border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.35)}
+/* login page = dashboard look */
+.orb{opacity:1!important;animation:orbGlow 2.2s ease-in-out infinite alternate!important;filter:blur(2px)!important;width:220px;height:220px;z-index:0}
+.orb-l{left:-90px}.orb-r{right:-90px}
+#authGate{background:#000!important;position:relative;z-index:1;padding:28px 20px}
+.gate-card{max-width:680px;background:rgba(20,20,20,.92);border:1px solid #262626;border-radius:18px;padding:28px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.gate-brand{display:flex;align-items:center;gap:12px;margin-bottom:56px}
+.gate-brand img{width:34px;height:34px;border-radius:9px}
+.gate-brand span{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.gate-card h1{font-size:52px;line-height:1.05;font-weight:700;letter-spacing:-.03em;margin:0}
+.gate-card p{margin:16px 0 0;font-size:16px;line-height:1.6;color:#9ca3af;max-width:560px}
+#googleBtn{margin:28px 0 0;width:auto;min-width:280px;background:#fff;color:#000;font-size:15px;padding:13px 26px}
+#googleBtn:hover{background:#e5e5e5}
+@media(max-width:760px){.gate-card h1{font-size:38px}.gate-brand{margin-bottom:40px}#googleBtn{width:100%}}
+</style>
 </head>
 <body><div class="orb orb-l"></div><div class="orb orb-r"></div>
 <section id="authGate"><div class="gate-card">
-<img src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo">
-<h1 id="gateTitle">SKILL LIGHT PRO</h1>
+<div class="gate-brand"><img src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo"><span>SKILL ITBT TOOL</span></div>
+<h1 id="gateTitle">Welcome back</h1>
 <p id="gateMsg">Sign in with Google to continue. Access needs admin approval.</p>
 <button id="googleBtn" type="button">Google দিয়ে সাইন-ইন করুন</button>
 <!-- pricing shown after login only -->
