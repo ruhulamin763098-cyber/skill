@@ -35,11 +35,32 @@ footer{padding-top:56px;font-size:13px;color:#6b7280}
 iframe{display:block;width:100%;height:calc(100vh - 58px);border:0;background:#fff}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.wrap{padding:22px 20px 56px}.hero{padding:56px 0 32px}h1{font-size:38px}.grid{grid-template-columns:1fr}}
+
+#authGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#000}
+.gate-card{width:100%;max-width:420px;background:#141414;border:1px solid #262626;border-radius:20px;padding:36px 32px;text-align:center}
+.gate-card img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+.gate-card h1{font-size:28px;margin:20px 0 8px}
+.gate-card p{color:#9ca3af;line-height:1.6;font-size:15px}
+#googleBtn{margin-top:22px;width:100%;background:#fff;color:#111;border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer}
+#googleBtn:disabled{opacity:.6}
+.gate-actions{display:none;gap:10px;margin-top:18px;justify-content:center;flex-wrap:wrap}
+.gate-actions button,.gate-actions a{background:#1f1f1f;color:#fff;border:1px solid #333;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#home,#toolView{display:none}
+#signOutBtn{margin-left:auto;background:#171717;color:#fff;border:1px solid #2c2c2c;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
+<section id="authGate"><div class="gate-card">
+<img src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo">
+<h1 id="gateTitle">Skill ITBT Tool</h1>
+<p id="gateMsg">Sign in with Google to continue. Access needs admin approval.</p>
+<button id="googleBtn" type="button">Google দিয়ে সাইন-ইন করুন</button>
+<div class="gate-actions" id="gateActions">
+<a id="requestBtn" href="#">Request access</a>
+<button id="gateSignOut" type="button">Sign out</button>
+</div></div></section>
 <main id="home" class="wrap">
-<header><img class="logo" src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo"><span class="brand">Skill ITBT Tool</span></header>
+<header><img class="logo" src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo"><span class="brand">Skill ITBT Tool</span><button id="signOutBtn" type="button">Sign out</button></header>
 <section class="hero"><h1>Choose a tool</h1><p class="sub">Launch the Motion and Risk Checker, create a PNG asset, or build in 3D.</p></section>
 <section class="grid">
 <article class="card">
@@ -77,7 +98,8 @@ const home=document.getElementById("home");
 const toolView=document.getElementById("toolView");
 const toolFrame=document.getElementById("toolFrame");
 const toolTitle=document.getElementById("toolTitle");
-function route(){
+let approved=false;
+function route(){ if(!approved){home.style.display="none";toolView.style.display="none";return;}
   const key=location.hash.replace("#","");
   const tool=tools[key];
   if(tool){
@@ -94,6 +116,63 @@ function route(){
 document.getElementById("backBtn").addEventListener("click",()=>{location.hash="";});
 window.addEventListener("hashchange",route);
 route();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+ const ADMIN_EMAILS=["junayadmirdha6478@gmail.com","ruhulamin763098@gmail.com","raniusarue@gmail.com"];
+ firebase.initializeApp({"apiKey": "AIzaSyBIb8vTfG1vwEXirJw2YukCOkb1q-U6uFk", "authDomain": "motion-139bb.firebaseapp.com", "projectId": "motion-139bb", "storageBucket": "motion-139bb.firebasestorage.app", "messagingSenderId": "981381483516", "appId": "1:981381483516:web:9c3d1159cfe8bbc7ad0079"});
+ const auth=firebase.auth(), db=firebase.firestore();
+ const gate=document.getElementById("authGate"), msg=document.getElementById("gateMsg"), title=document.getElementById("gateTitle");
+ const btn=document.getElementById("googleBtn"), actions=document.getElementById("gateActions"), req=document.getElementById("requestBtn");
+ function deny(user,text){
+   approved=false; gate.style.display="flex"; home.style.display="none"; toolView.style.display="none";
+   title.textContent="Access pending"; msg.textContent=text;
+   btn.style.display="none"; actions.style.display="flex";
+   req.href="mailto:ruhulamin763098@gmail.com?subject="+encodeURIComponent("Skill ITBT Tool access request")+"&body="+encodeURIComponent("Please approve my access. My Google email: "+(user.email||""));
+ }
+ function grant(){ approved=true; gate.style.display="none"; route(); }
+ btn.onclick=async()=>{
+   btn.disabled=true; msg.textContent="Opening Google sign-in...";
+   const provider=new firebase.auth.GoogleAuthProvider();
+   try{ await auth.signInWithPopup(provider); }
+   catch(e){
+     if(["auth/popup-blocked","auth/popup-closed-by-user","auth/cancelled-popup-request","auth/operation-not-supported"].includes(e.code)){
+       try{ await auth.signInWithRedirect(provider); return; }catch(_){}
+     }
+     btn.disabled=false;
+     msg.textContent = e.code==="auth/unauthorized-domain"
+       ? "This domain is not authorized yet. Admin: Firebase Console > Authentication > Settings > Authorized domains > add skillitbt.vercel.app"
+       : "Google sign-in failed. Please open in Chrome and try again. ("+(e.code||"error")+")";
+   }
+ };
+ document.getElementById("gateSignOut").onclick=()=>auth.signOut();
+ document.getElementById("signOutBtn").onclick=()=>auth.signOut();
+ auth.getRedirectResult().catch(()=>{});
+ auth.onAuthStateChanged(async user=>{
+   if(!user){
+     approved=false; gate.style.display="flex"; home.style.display="none"; toolView.style.display="none";
+     title.textContent="Skill ITBT Tool"; msg.textContent="Sign in with Google to continue. Access needs admin approval.";
+     btn.style.display=""; btn.disabled=false; actions.style.display="none"; return;
+   }
+   const email=(user.email||"").toLowerCase();
+   if(ADMIN_EMAILS.includes(email)){ grant(); return; }
+   msg.textContent="Checking admin approval for "+email+"..."; btn.style.display="none";
+   try{
+     const doc=await db.collection("access").doc(email).get();
+     const data=doc.exists?doc.data():null;
+     const exp=data&&data.expiresAt&&data.expiresAt.toMillis?data.expiresAt.toMillis():0;
+     if(data&&data.allowed&&(!exp||exp>Date.now())){ grant(); return; }
+     db.collection("accessRequests").doc(email).set({email:email,name:user.displayName||"",requestedAt:firebase.firestore.FieldValue.serverTimestamp(),status:"pending"},{merge:true}).catch(()=>{});
+     deny(user, exp&&exp<=Date.now()
+       ? "Your access has expired. Please request renewal from admin."
+       : "Signed in as "+email+". Your access is pending admin approval. Tap Request access, admin will approve you.");
+   }catch(e){ deny(user,"Could not check approval. Please contact admin. ("+(e.code||e.message)+")"); }
+ });
+})();
 </script>
 </body>
 </html>
