@@ -9808,8 +9808,15 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 }
                 ;
 
+                // Single login: dashboard already approved this user
+                try{
+                  var _se=localStorage.getItem('skill_itbt_email');
+                  var _sr=localStorage.getItem('skill_itbt_role');
+                  if(_se){ userEmailLabel.textContent=_se; setTimeout(function(){ grantAccess(_sr==='Admin',0); },0); }
+                }catch(e){}
                 auth.onAuthStateChanged(function(user) {
                     if (!user) {
+                        try{ if(localStorage.getItem('skill_itbt_email')){ gate.style.display='none'; appShell.style.display='flex'; return; } }catch(e){}
                         stopExpiryWatch();
                         accessExpiresAt = 0;
                         accessPlan = '';

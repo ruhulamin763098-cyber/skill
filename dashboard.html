@@ -147,8 +147,11 @@ route();
 <script>
 (function(){
  const ADMIN_EMAILS=["junayadmirdha6478@gmail.com","ruhulamin763098@gmail.com","raniusarue@gmail.com"];
- firebase.initializeApp({"apiKey": "AIzaSyBIb8vTfG1vwEXirJw2YukCOkb1q-U6uFk", "authDomain": "motion-139bb.firebaseapp.com", "projectId": "motion-139bb", "storageBucket": "motion-139bb.firebasestorage.app", "messagingSenderId": "981381483516", "appId": "1:981381483516:web:9c3d1159cfe8bbc7ad0079"});
+ firebase.initializeApp({apiKey:"AIzaSyBKX_fYSfScMxcIcbEuR-w9TZ_Gd35a-OA",authDomain:"skill-itbt-tool.firebaseapp.com",projectId:"skill-itbt-tool",storageBucket:"skill-itbt-tool.firebasestorage.app",messagingSenderId:"309209049683",appId:"1:309209049683:web:48e48e54dbc490048e74a6"});
  const auth=firebase.auth(), db=firebase.firestore();
+ // Old project kept ONLY to preserve existing approved users (dual-check)
+ const oldApp=firebase.initializeApp({"apiKey":"AIzaSyBIb8vTfG1vwEXirJw2YukCOkb1q-U6uFk","authDomain":"motion-139bb.firebaseapp.com","projectId":"motion-139bb","storageBucket":"motion-139bb.firebasestorage.app","messagingSenderId":"981381483516","appId":"1:981381483516:web:9c3d1159cfe8bbc7ad0079"},"old");
+ const oldAuth=oldApp.auth(), oldDb=oldApp.firestore();
  const gate=document.getElementById("authGate"), msg=document.getElementById("gateMsg"), title=document.getElementById("gateTitle");
  const btn=document.getElementById("googleBtn"), actions=document.getElementById("gateActions"), req=document.getElementById("requestBtn");
  let currentEmail="";
@@ -178,8 +181,8 @@ route();
  let authSeq=0;
  function expiryMs(v){ if(v==null) return 0; if(typeof v.toMillis==="function") return v.toMillis(); if(typeof v==="number") return v; if(typeof v==="string"){const t=Date.parse(v); return isNaN(t)?-1:t;} if(v.seconds) return v.seconds*1000; return -1; }
  function isApprovedData(data){ if(!data||data.allowed!==true) return false; const exp=expiryMs(data.expiresAt); return exp===0||exp>Date.now(); }
- function grant(email,role){ approved=true; currentEmail=email; document.getElementById("userChip").innerHTML=email+" &middot; <b>"+role+"</b>"; gate.style.display="none"; route(); }
- function lock(){ approved=false; currentEmail=""; document.getElementById("userChip").textContent=""; home.style.display="none"; toolView.style.display="none"; toolFrame.removeAttribute("src"); if(location.hash) history.replaceState(null,"",location.pathname); }
+ function grant(email,role){ approved=true; try{localStorage.setItem("skill_itbt_email",email);localStorage.setItem("skill_itbt_role",role);}catch(e){} currentEmail=email; document.getElementById("userChip").innerHTML=email+" &middot; <b>"+role+"</b>"; gate.style.display="none"; route(); }
+ function lock(){ approved=false; try{localStorage.removeItem("skill_itbt_email");localStorage.removeItem("skill_itbt_role");}catch(e){} currentEmail=""; document.getElementById("userChip").textContent=""; home.style.display="none"; toolView.style.display="none"; toolFrame.removeAttribute("src"); if(location.hash) history.replaceState(null,"",location.pathname); }
  btn.onclick=async()=>{
    btn.disabled=true; msg.textContent="Opening Google sign-in...";
    const provider=new firebase.auth.GoogleAuthProvider();
@@ -194,8 +197,8 @@ route();
        : "Google sign-in failed. Please open in Chrome and try again. ("+(e.code||"error")+")";
    }
  };
- document.getElementById("gateSignOut").onclick=()=>{lock();auth.signOut();};
- document.getElementById("signOutBtn").onclick=()=>{lock();auth.signOut();};
+ document.getElementById("gateSignOut").onclick=()=>{lock();auth.signOut(); oldAuth.signOut().catch(()=>{});};
+ document.getElementById("signOutBtn").onclick=()=>{lock();auth.signOut(); oldAuth.signOut().catch(()=>{});};
  auth.getRedirectResult().catch(()=>{});
  auth.onAuthStateChanged(async user=>{
    const seq=++authSeq;
@@ -211,12 +214,29 @@ route();
    title.textContent="Checking access..."; msg.textContent="আপনার মেইল: "+email+" — admin approval check হচ্ছে..."; btn.style.display="none";
    const _t=setTimeout(()=>{ if(!approved) showPending(user,"Signed in as "+email+". Admin access এখনো পাওয়া যায়নি। নিচে WhatsApp এ যোগাযোগ করুন।"); },8000);
    try{
-     const doc=await db.collection("access").doc(email).get();
+     const doc=await db.collection("access").doc(email).get().catch(()=>null);
      if(seq!==authSeq) return;
-     const data=doc.exists?doc.data():null;
+     const data=doc&&doc.exists?doc.data():null;
      const exp=data?expiryMs(data.expiresAt):0;
-     if(isApprovedData(data)){ clearTimeout(_t); grant(email,"Approved"); return; } clearTimeout(_t);
-     db.collection("accessRequests").doc(email).set({email:email,name:user.displayName||"",requestedAt:firebase.firestore.FieldValue.serverTimestamp(),status:"pending"},{merge:true}).catch(()=>{});
+     const newOk=data&&(data.role==="admin"||data.status==="approved"||data.approved===true||isApprovedData(data))&&!(exp&&exp<=Date.now());
+     if(newOk){ clearTimeout(_t); grant(email,data.role==="admin"?"Admin":"Approved"); return; }
+     // Preserve existing users: old Firebase approval still counts
+     let oldData=null;
+     try{
+       let ou=oldAuth.currentUser;
+       if(!ou||(ou.email||"").toLowerCase()!==email){
+         // try silent persisted session wait
+         ou=await new Promise(r=>{const un=oldAuth.onAuthStateChanged(u=>{un();r(u);}); setTimeout(()=>r(oldAuth.currentUser),1500);});
+       }
+       if(ou&&(ou.email||"").toLowerCase()===email){
+         const od=await oldDb.collection("access").doc(email).get();
+         oldData=od.exists?od.data():null;
+       }
+     }catch(e){}
+     if(seq!==authSeq) return;
+     if(isApprovedData(oldData)){ clearTimeout(_t); grant(email,"Approved"); return; }
+     clearTimeout(_t);
+     db.collection("access").doc(email).set({email:email,name:user.displayName||"",status:"pending",role:"user",requestedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});
      deny(user, exp&&exp<=Date.now()
        ? "Your access has expired. Please request renewal from admin."
        : "Signed in as "+email+". Your access is pending admin approval. Tap Request access, admin will approve you.");
