@@ -1,86 +1,33 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D Maker - Skill ITBT Tool</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:#0a0a0a;color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;display:flex}
-#panel{width:300px;flex:0 0 300px;padding:24px;border-right:1px solid #262626;background:#111;overflow:auto}
-h1{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:#9ca3af;font-size:13px;line-height:1.6;margin:0 0 22px}
-label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d4d4d4;margin:18px 0 8px}
-select,input[type=color],input[type=file]{width:100%;background:#1c1c1c;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;font:inherit;font-size:14px}
-input[type=range]{width:100%;accent-color:#fff}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:14px}
-button{width:100%;margin-top:22px;background:#fff;color:#000;border:0;border-radius:999px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
-button:hover{background:#e5e5e5}.ghost{background:#1c1c1c;color:#fff;border:1px solid #333}
-#stage{flex:1;position:relative;min-width:0}canvas{display:block}
-.hint{position:absolute;left:18px;bottom:16px;color:#a3a3a3;font-size:13px;background:rgba(0,0,0,.55);padding:8px 12px;border-radius:999px;pointer-events:none}
-@media(max-width:760px){body{flex-direction:column}#panel{width:100%;flex:none;border-right:0;border-bottom:1px solid #262626}#stage{min-height:60vh}}
-</style>
-</head>
-<body>
-<aside id="panel">
-<h1>3D Maker</h1>
-<p class="sub">Pick a shape, style it, drag to rotate, then export a PNG.</p>
-<label for="shape">Shape</label>
-<select id="shape">
-<option value="knot">Torus knot</option><option value="box">Cube</option><option value="sphere">Sphere</option>
-<option value="cylinder">Cylinder</option><option value="cone">Cone</option><option value="torus">Torus</option><option value="star">Extruded star</option>
-</select>
-<label for="color">Color</label><input id="color" type="color" value="#7c5cff">
-<label for="texture">Image texture (optional)</label><input id="texture" type="file" accept="image/*">
-<label for="size">Size</label><input id="size" type="range" min="50" max="160" value="100">
-<label for="metal">Metalness</label><input id="metal" type="range" min="0" max="100" value="35">
-<label for="rough">Roughness</label><input id="rough" type="range" min="0" max="100" value="30">
-<div class="row"><span>Auto-rotate</span><input id="spin" type="checkbox" checked></div>
-<div class="row"><span>Wireframe</span><input id="wire" type="checkbox"></div>
-<button id="exportBtn" type="button">Export PNG</button>
-<button id="resetBtn" class="ghost" type="button">Reset view</button>
-</aside>
-<main id="stage"><div class="hint">Drag to rotate &middot; Scroll to zoom</div></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script>
-const stage=document.getElementById("stage");
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0a0a);
-const camera=new THREE.PerspectiveCamera(45,1,0.1,100);camera.position.set(0,1.6,7);
-const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-stage.appendChild(renderer.domElement);
-const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
-scene.add(new THREE.AmbientLight(0xffffff,0.55));
-const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(4,6,5);scene.add(key);
-const rim=new THREE.PointLight(0x7c5cff,1.2);rim.position.set(-5,-2,-4);scene.add(rim);
-const material=new THREE.MeshStandardMaterial({color:0x7c5cff,metalness:0.35,roughness:0.3});
-let mesh=null;
-function geometryFor(name){
-  if(name==="box")return new THREE.BoxGeometry(2.2,2.2,2.2);
-  if(name==="sphere")return new THREE.SphereGeometry(1.5,48,32);
-  if(name==="cylinder")return new THREE.CylinderGeometry(1.2,1.2,2.6,48);
-  if(name==="cone")return new THREE.ConeGeometry(1.5,2.8,48);
-  if(name==="torus")return new THREE.TorusGeometry(1.4,0.55,24,80);
-  if(name==="star"){const s=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?0.75:1.7,a=i*Math.PI/5-Math.PI/2,x=Math.cos(a)*r,y=Math.sin(a)*r;i?s.lineTo(x,y):s.moveTo(x,y);}s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:0.7,bevelEnabled:true,bevelThickness:0.12,bevelSize:0.1,bevelSegments:3});g.center();return g;}
-  return new THREE.TorusKnotGeometry(1.25,0.42,180,28);
-}
-function build(){
-  if(mesh){scene.remove(mesh);mesh.geometry.dispose();}
-  mesh=new THREE.Mesh(geometryFor(document.getElementById("shape").value),material);
-  const sc=document.getElementById("size").value/100;mesh.scale.set(sc,sc,sc);scene.add(mesh);
-}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight||window.innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
-window.addEventListener("resize",resize);
-document.getElementById("shape").addEventListener("change",build);
-document.getElementById("color").addEventListener("input",e=>{material.color.set(e.target.value);material.map=null;material.needsUpdate=true;});
-document.getElementById("size").addEventListener("input",build);
-document.getElementById("metal").addEventListener("input",e=>material.metalness=e.target.value/100);
-document.getElementById("rough").addEventListener("input",e=>material.roughness=e.target.value/100);
-document.getElementById("wire").addEventListener("change",e=>material.wireframe=e.target.checked);
-document.getElementById("texture").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);new THREE.TextureLoader().load(url,t=>{material.map=t;material.color.set(0xffffff);material.needsUpdate=true;});});
-document.getElementById("resetBtn").addEventListener("click",()=>{camera.position.set(0,1.6,7);controls.target.set(0,0,0);if(mesh)mesh.rotation.set(0,0,0);});
-document.getElementById("exportBtn").addEventListener("click",()=>{renderer.render(scene,camera);const a=document.createElement("a");a.download="skill-3d.png";a.href=renderer.domElement.toDataURL("image/png");a.click();});
-build();resize();
-(function animate(){requestAnimationFrame(animate);if(mesh&&document.getElementById("spin").checked)mesh.rotation.y+=0.008;controls.update();renderer.render(scene,camera);})();
-</script>
-</body>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" />
+    <title>3D Maker - Skill ITBT Tool</title>
+    <meta name="description" content="Professional PNG and JPG to smooth 3D modeling and rendering studio with real-time extrusion, bevels, materials, studio lighting, and PNG/GLB/STL export. Create high-quality 3D models from 2D logos and illustrations." />
+    <meta property="og:title" content="Skill ITBT Tool" />
+    <meta property="og:description" content="Professional PNG and JPG to smooth 3D modeling and rendering studio with real-time extrusion, bevels, materials, studio lighting, and PNG/GLB/STL export." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('skill_itbt_3der_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch(e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-D-xfG-N6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-VvGf3WfX.css">
+  </head>
+  <body class="bg-slate-100 text-slate-900 dark:bg-[#0b0d11] dark:text-slate-100 antialiased selection:bg-cyan-500/20">
+    <div id="root"></div>
+  </body>
 </html>
+
