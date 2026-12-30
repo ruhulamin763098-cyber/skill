@@ -36,12 +36,12 @@ iframe{display:block;width:100%;height:calc(100vh - 58px);border:0;background:#f
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.wrap{padding:22px 20px 56px}.hero{padding:56px 0 32px}h1{font-size:38px}.grid{grid-template-columns:1fr}}
 
-#authGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#000}
-.gate-card{width:100%;max-width:420px;background:#141414;border:1px solid #262626;border-radius:20px;padding:36px 32px;text-align:center}
-.gate-card img{width:64px;height:64px;border-radius:16px;object-fit:cover}
-.gate-card h1{font-size:28px;margin:20px 0 8px}
-.gate-card p{color:#9ca3af;line-height:1.6;font-size:15px}
-#googleBtn{margin-top:22px;width:100%;background:#fff;color:#111;border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer}
+#authGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px;background:radial-gradient(900px 500px at 50% -10%,#1e293b 0%,#000 60%)}
+.gate-card{width:100%;max-width:780px;background:linear-gradient(180deg,#161616,#101010);border:1px solid #2a2a2a;border-radius:24px;padding:30px 34px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.gate-card img{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.gate-card h1{font-size:30px;margin:14px 0 6px}
+.gate-card p{color:#9ca3af;line-height:1.55;font-size:15px;margin:6px auto;max-width:560px}
+#googleBtn{margin:18px auto 0;width:100%;max-width:420px;display:block;background:#fff;color:#111;border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer}
 #googleBtn:disabled{opacity:.6}
 .gate-actions{display:none;gap:10px;margin-top:18px;justify-content:center;flex-wrap:wrap}
 .gate-actions button,.gate-actions a{background:#1f1f1f;color:#fff;border:1px solid #333;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -59,6 +59,20 @@ iframe{display:block;width:100%;height:calc(100vh - 58px);border:0;background:#f
 .warn{background:#3a2a05;border:1px solid #a16207;color:#fde68a;border-radius:12px;padding:12px;margin-top:12px;font-size:14px;line-height:1.6}
 #verifyBtn{margin-top:18px;width:100%;background:#374151;color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
 #userChip{margin-left:auto;color:#d1d5db;font-size:13px;border:1px solid #2c2c2c;border-radius:999px;padding:7px 13px;background:#0a0a0a}#userChip b{color:#22c55e}#signOutBtn{margin-left:10px;background:#171717;color:#fff;border:1px solid #2c2c2c;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+
+.pricing-btn{margin:14px auto 0;display:inline-block;border:1px solid #22d3ee;background:transparent;color:#22d3ee;font:inherit;font-size:15px;font-weight:700;padding:11px 30px;border-radius:999px;cursor:pointer}
+.pricing-btn:hover{background:rgba(34,211,238,.12)}
+.pricing-panel{display:none;margin-top:18px;text-align:left}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{background:#0b1220;border:1px solid #1f3a4d;border-radius:16px;padding:20px}
+.plan.hot{border-color:#22d3ee;background:linear-gradient(180deg,#0b1c2c,#0b1220)}
+.plan .pname{font-size:14px;font-weight:700;color:#e5e7eb}
+.plan .pprice{color:#22d3ee;font-size:30px;font-weight:800;margin:6px 0 2px}
+.plan .pdesc{color:#9ca3af;font-size:14px;line-height:1.55;margin:0}
+.plan .wa-link{display:inline-block;margin-top:14px;background:#22c55e;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;font-size:14px}
+.pay{margin-top:18px}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.plans,.pay-grid{grid-template-columns:1fr}.gate-card{padding:24px 18px}}
 </style>
 </head>
 <body>
@@ -67,11 +81,19 @@ iframe{display:block;width:100%;height:calc(100vh - 58px);border:0;background:#f
 <h1 id="gateTitle">Skill ITBT Tool</h1>
 <p id="gateMsg">Sign in with Google to continue. Access needs admin approval.</p>
 <button id="googleBtn" type="button">Google দিয়ে সাইন-ইন করুন</button>
+<button type="button" class="view-pricing-btn pricing-btn" data-target="gatePricingPanel">View Pricing</button>
+<div class="pricing-panel" id="gatePricingPanel"><div class="plans">
+<div class="plan"><div class="pname">Basic Plan · Motion and Risk Checker</div><div class="pprice">৳200 BDT</div><p class="pdesc">6,000 Credits · 30 days</p></div>
+<div class="plan hot"><div class="pname">Light Effect Creator</div><div class="pprice">৳450 BDT</div><p class="pdesc">Glowing light-effect text &amp; shape assets</p><a class="wa-link" href="https://wa.me/8801601674115?text=%2ASKILL%20LIGHT%20PRO%2A%0A%0ALight%20Effect%20Creator%0AAmount%3A%20%E0%A7%B3450%0A%0APlease%20give%20me%20access%20to%20this%20tool." target="_blank" rel="noopener">WhatsApp এ যোগাযোগ করুন</a></div>
+</div></div>
 <div class="email-box" id="emailBox"><span id="loggedEmail"></span><button id="copyEmail" type="button">Copy</button></div>
 <p id="waText" style="display:none">এই মেইলটির জন্য admin access দরকার। WhatsApp এ যোগাযোগ করুন: <b>+880 1601-674115</b></p>
 <a class="wa-btn" id="waBtn" style="display:none" target="_blank" rel="noopener">WhatsApp এ যোগাযোগ করুন</a>
 <div class="pay" id="payCard">
-<h2>Basic Plan</h2><div class="price">৳200 BDT</div><p>6,000 Credits · 30 days</p><button type="button" class="view-pricing-btn" data-target="lightPricingPay" style="appearance:none;border:1px solid #22d3ee;background:transparent;color:#22d3ee;font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;margin-top:14px">View Pricing</button><div id="lightPricingPay" style="display:none;margin-top:16px;background:#0a0a0a;border:1px solid #2c2c2c;border-radius:12px;padding:16px;text-align:left"><div style="font-size:13px;color:#9ca3af">Light Effect Creator</div><div style="font-size:26px;font-weight:800;color:#22d3ee;margin:4px 0">৳450 BDT</div><a href="https://wa.me/8801601674115?text=%2ASKILL%20LIGHT%20PRO%2A%0A%0ALight%20Effect%20Creator%0AAmount%3A%20%E0%A7%B3450%0A%0APlease%20give%20me%20access%20to%20this%20tool." target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;background:#22c55e;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px">WhatsApp এ যোগাযোগ করুন</a></div>
+<div class="plans">
+<div class="plan"><div class="pname">Basic Plan · Motion and Risk Checker</div><div class="pprice">৳200 BDT</div><p class="pdesc">6,000 Credits · 30 days</p></div>
+<div class="plan hot"><div class="pname">Light Effect Creator</div><div class="pprice">৳450 BDT</div><p class="pdesc">Glowing light-effect text &amp; shape assets</p><a class="wa-link" href="https://wa.me/8801601674115?text=%2ASKILL%20LIGHT%20PRO%2A%0A%0ALight%20Effect%20Creator%0AAmount%3A%20%E0%A7%B3450%0A%0APlease%20give%20me%20access%20to%20this%20tool." target="_blank" rel="noopener">WhatsApp এ যোগাযোগ করুন</a></div>
+</div>
 <div class="bkash"><span style="background:#e2136e;border-radius:50%;padding:8px;font-weight:800">bK</span><b>01601674115<br><small>বিকাশে পেমেন্ট করুন</small></b><button id="copyBkash" type="button">Copy</button></div>
 <div class="warn"><b>01601674115 বিকাশে পেমেন্ট করুন।</b><br>বি: দ্র: Send Money হবে না, Payment করবেন।</div>
 <label>Phone Number (Optional)</label><input id="payPhone" placeholder="Enter your phone number">
