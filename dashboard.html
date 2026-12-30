@@ -73,9 +73,26 @@ iframe{display:block;width:100%;height:calc(100vh - 58px);border:0;background:#f
 .pay{margin-top:18px}
 .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:640px){.plans,.pay-grid{grid-template-columns:1fr}.gate-card{padding:24px 18px}}
+
+.orb{position:fixed;top:50%;width:180px;height:180px;border-radius:50%;pointer-events:none;z-index:0;filter:blur(2px);animation:orbGlow 2.2s ease-in-out infinite alternate}
+.orb-l{left:-70px;background:radial-gradient(circle at 35% 35%,#fff,#22d3ee 35%,#7c3aed 65%,transparent 72%);box-shadow:0 0 80px 30px rgba(34,211,238,.55)}
+.orb-r{right:-70px;background:radial-gradient(circle at 35% 35%,#fff,#e2136e 35%,#f59e0b 65%,transparent 72%);box-shadow:0 0 80px 30px rgba(226,19,110,.55);animation-delay:1.1s}
+@keyframes orbGlow{from{transform:translateY(-50%) scale(.9);opacity:.65}to{transform:translateY(-50%) scale(1.15);opacity:1}}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);z-index:50;align-items:center;justify-content:center;padding:18px}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:460px;background:#0f172a;border:1px solid #1f2937;border-radius:22px;padding:26px;position:relative;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7);max-height:92vh;overflow:auto}
+.modal.wide{max-width:640px}
+.modal .x{position:absolute;top:12px;right:16px;background:none;border:0;color:#9ca3af;font-size:22px;cursor:pointer}
+.modal h2{margin:6px 0;font-size:24px}.modal .mprice{color:#22d3ee;font-size:30px;font-weight:800;margin:4px 0}
+.modal .msub{color:#9ca3af;font-size:14px}
+.modal .wallet{width:58px;height:58px;border-radius:50%;background:#e2136e;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:26px}
+.modal label{display:block;text-align:left;font-size:13px;color:#d1d5db;margin:14px 0 6px}
+.modal input{width:100%;background:#1f2937;border:1px solid #374151;color:#fff;border-radius:10px;padding:12px;font:inherit}
+#modalVerify{margin-top:18px;width:100%;background:#22c55e;color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;cursor:pointer}
+.plan{cursor:pointer}.plan:hover{border-color:#22d3ee}
 </style>
 </head>
-<body>
+<body><div class="orb orb-l"></div><div class="orb orb-r"></div>
 <section id="authGate"><div class="gate-card">
 <img src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo">
 <h1 id="gateTitle">Skill ITBT Tool</h1>
@@ -266,5 +283,75 @@ route();
  });
 })();
 </script>
-<script>document.querySelectorAll('.view-pricing-btn').forEach(function(b){b.addEventListener('click',function(){var p=document.getElementById(b.getAttribute('data-target'));if(p){p.style.display=p.style.display==='none'||!p.style.display?'block':'none';}});});</script> </body>
+<script>document.querySelectorAll('.view-pricing-btn').forEach(function(b){b.addEventListener('click',function(){var p=document.getElementById(b.getAttribute('data-target'));if(p){p.style.display=p.style.display==='none'||!p.style.display?'block':'none';}});});</script> 
+<div class="modal-bg" id="planModal"><div class="modal wide"><button class="x" data-close="planModal">×</button><h2>Choose Your Plan</h2><div class="plans" style="margin-top:18px;text-align:left">
+<div class="plan" data-plan="basic"><div class="pname">Basic Plan · Motion and Risk Checker</div><div class="pprice">৳200 BDT</div><p class="pdesc">6,000 Credits · 30 days</p></div>
+<div class="plan hot" data-plan="light"><div class="pname">Light Effect Creator</div><div class="pprice">৳450 BDT</div><p class="pdesc">Glowing light-effect text &amp; shape assets</p></div>
+</div></div></div>
+<div class="modal-bg" id="payModal"><div class="modal"><button class="x" data-close="payModal">×</button><div class="wallet">👛</div><h2 id="modalPlanName">Basic Plan</h2><div class="mprice" id="modalPlanPrice">৳200 BDT</div><div class="msub" id="modalPlanSub">6,000 Credits · 30 days</div>
+<div class="bkash"><span style="background:#e2136e;border-radius:50%;padding:8px;font-weight:800">bK</span><b style="text-align:left">01601674115<br><small>বিকাশে পেমেন্ট করুন</small></b><button id="modalCopyBkash" type="button">Copy</button></div>
+<div class="warn" style="text-align:left"><b>01601674115 বিকাশে পেমেন্ট করুন।</b><br>বি: দ্র: Send Money হবে না, Payment করবেন।</div>
+<label>Phone Number (Optional)</label><input id="modalPhone" placeholder="Enter your phone number">
+<label>Transaction ID</label><input id="modalTxn" placeholder="Enter bKash transaction ID">
+<button id="modalVerify" type="button">➤ Verify Payment</button></div></div>
+<script>
+(function(){var cur='basic';
+function open(id){document.getElementById(id).classList.add('open')}
+function close(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){close(b.getAttribute('data-close'))}});
+document.querySelectorAll('.modal-bg').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open')})});
+document.querySelectorAll('.view-pricing-btn').forEach(function(b){b.addEventListener('click',function(e){e.stopImmediatePropagation();open('planModal')},true)});
+function pick(plan){cur=plan;close('planModal');
+ if(plan==='light'){document.getElementById('modalPlanName').textContent='Light Effect Creator';document.getElementById('modalPlanPrice').textContent='৳450 BDT';document.getElementById('modalPlanSub').textContent='SKILL LIGHT PRO';}
+ else{document.getElementById('modalPlanName').textContent='Basic Plan';document.getElementById('modalPlanPrice').textContent='৳200 BDT';document.getElementById('modalPlanSub').textContent='6,000 Credits · 30 days';}
+ open('payModal');}
+document.querySelectorAll('[data-plan]').forEach(function(c){c.onclick=function(){pick(c.getAttribute('data-plan'))}});
+document.querySelectorAll('.plan').forEach(function(c){if(!c.getAttribute('data-plan'))c.onclick=function(){pick(c.textContent.indexOf('450')>-1?'light':'basic')}});
+document.getElementById('modalCopyBkash').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('01601674115');this.textContent='Copied'};
+document.getElementById('modalVerify').onclick=function(){
+ var email=(document.getElementById('loggedEmail')||{}).textContent||'';
+ var phone=document.getElementById('modalPhone').value.trim();
+ var txn=document.getElementById('modalTxn').value.trim();
+ var msg;
+ if(cur==='light'){msg='*SKILL LIGHT PRO*\n\n*Payment Verification Request*\n\n*Plan:* Light Effect Creator\n*Amount:* ৳450\n*Payment Method:* bKash\n\n*Customer Details:*\n• Email: '+email+'\n• Phone: '+phone+'\n\n*Transaction ID:* '+txn+'\n\nPlease verify my payment. Thank you!';}
+ else{msg='*Payment Verification Request*\n\n*Plan:* Basic Plan (1 Month)\n*Amount:* ৳200\n*Payment Method:* bKash\n\n*Customer Details:*\n• Email: '+email+'\n• Phone: '+phone+'\n\n*Transaction ID:* '+txn+'\n\nSkill ITBT Pro Tools subscription needed\n\nPlease verify my payment. Thank you!';}
+ window.open('https://wa.me/8801601674115?text='+encodeURIComponent(msg),'_blank');};
+})();
+</script>
+</body>
+
+<div class="modal-bg" id="planModal"><div class="modal wide"><button class="x" data-close="planModal">×</button><h2>Choose Your Plan</h2><div class="plans" style="margin-top:18px;text-align:left">
+<div class="plan" data-plan="basic"><div class="pname">Basic Plan · Motion and Risk Checker</div><div class="pprice">৳200 BDT</div><p class="pdesc">6,000 Credits · 30 days</p></div>
+<div class="plan hot" data-plan="light"><div class="pname">Light Effect Creator</div><div class="pprice">৳450 BDT</div><p class="pdesc">Glowing light-effect text &amp; shape assets</p></div>
+</div></div></div>
+<div class="modal-bg" id="payModal"><div class="modal"><button class="x" data-close="payModal">×</button><div class="wallet">👛</div><h2 id="modalPlanName">Basic Plan</h2><div class="mprice" id="modalPlanPrice">৳200 BDT</div><div class="msub" id="modalPlanSub">6,000 Credits · 30 days</div>
+<div class="bkash"><span style="background:#e2136e;border-radius:50%;padding:8px;font-weight:800">bK</span><b style="text-align:left">01601674115<br><small>বিকাশে পেমেন্ট করুন</small></b><button id="modalCopyBkash" type="button">Copy</button></div>
+<div class="warn" style="text-align:left"><b>01601674115 বিকাশে পেমেন্ট করুন।</b><br>বি: দ্র: Send Money হবে না, Payment করবেন।</div>
+<label>Phone Number (Optional)</label><input id="modalPhone" placeholder="Enter your phone number">
+<label>Transaction ID</label><input id="modalTxn" placeholder="Enter bKash transaction ID">
+<button id="modalVerify" type="button">➤ Verify Payment</button></div></div>
+<script>
+(function(){var cur='basic';
+function open(id){document.getElementById(id).classList.add('open')}
+function close(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){close(b.getAttribute('data-close'))}});
+document.querySelectorAll('.modal-bg').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open')})});
+document.querySelectorAll('.view-pricing-btn').forEach(function(b){b.addEventListener('click',function(e){e.stopImmediatePropagation();open('planModal')},true)});
+function pick(plan){cur=plan;close('planModal');
+ if(plan==='light'){document.getElementById('modalPlanName').textContent='Light Effect Creator';document.getElementById('modalPlanPrice').textContent='৳450 BDT';document.getElementById('modalPlanSub').textContent='SKILL LIGHT PRO';}
+ else{document.getElementById('modalPlanName').textContent='Basic Plan';document.getElementById('modalPlanPrice').textContent='৳200 BDT';document.getElementById('modalPlanSub').textContent='6,000 Credits · 30 days';}
+ open('payModal');}
+document.querySelectorAll('[data-plan]').forEach(function(c){c.onclick=function(){pick(c.getAttribute('data-plan'))}});
+document.querySelectorAll('.plan').forEach(function(c){if(!c.getAttribute('data-plan'))c.onclick=function(){pick(c.textContent.indexOf('450')>-1?'light':'basic')}});
+document.getElementById('modalCopyBkash').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('01601674115');this.textContent='Copied'};
+document.getElementById('modalVerify').onclick=function(){
+ var email=(document.getElementById('loggedEmail')||{}).textContent||'';
+ var phone=document.getElementById('modalPhone').value.trim();
+ var txn=document.getElementById('modalTxn').value.trim();
+ var msg;
+ if(cur==='light'){msg='*SKILL LIGHT PRO*\n\n*Payment Verification Request*\n\n*Plan:* Light Effect Creator\n*Amount:* ৳450\n*Payment Method:* bKash\n\n*Customer Details:*\n• Email: '+email+'\n• Phone: '+phone+'\n\n*Transaction ID:* '+txn+'\n\nPlease verify my payment. Thank you!';}
+ else{msg='*Payment Verification Request*\n\n*Plan:* Basic Plan (1 Month)\n*Amount:* ৳200\n*Payment Method:* bKash\n\n*Customer Details:*\n• Email: '+email+'\n• Phone: '+phone+'\n\n*Transaction ID:* '+txn+'\n\nSkill ITBT Pro Tools subscription needed\n\nPlease verify my payment. Thank you!';}
+ window.open('https://wa.me/8801601674115?text='+encodeURIComponent(msg),'_blank');};
+})();
+</script>
 </body></html>
