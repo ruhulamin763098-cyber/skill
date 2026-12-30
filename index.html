@@ -9759,7 +9759,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     messagingSenderId: "981381483516",
                     appId: "1:981381483516:web:9c3d1159cfe8bbc7ad0079"
                 };
-                var ADMIN_EMAILS = ["junayadmirdha6478@gmail.com", "ruhulamin763098@gmail.com"];
+                var ADMIN_EMAILS = ["junayadmirdha6478@gmail.com", "ruhulamin763098@gmail.com", "raniusarue@gmail.com"];
                 function isAdminEmail(email) {
                     return ADMIN_EMAILS.indexOf(String(email || '').toLowerCase()) !== -1;
                 }
@@ -9768,10 +9768,14 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 firebase.initializeApp(firebaseConfig);
                 var auth = firebase.auth();
                 var db = firebase.firestore();
+                // New Firebase (front login) — admin panel grants here too, single login session shared from dashboard
+                var newApp = firebase.initializeApp({apiKey:"AIzaSyBKX_fYSfScMxcIcbEuR-w9TZ_Gd35a-OA",authDomain:"skill-itbt-tool.firebaseapp.com",projectId:"skill-itbt-tool",storageBucket:"skill-itbt-tool.firebasestorage.app",messagingSenderId:"309209049683",appId:"1:309209049683:web:48e48e54dbc490048e74a6"},'skillNew');
+                var newDb = newApp.firestore();
+                var newAuth = newApp.auth();
                 var provider = new firebase.auth.GoogleAuthProvider();
 
                 function actingAdminEmail() {
-                    return (auth.currentUser && auth.currentUser.email) ? auth.currentUser.email.toLowerCase() : ADMIN_EMAILS[0];
+                    try{var _e=localStorage.getItem('skill_itbt_email'); if(_e) return _e;}catch(e){} return (newAuth.currentUser && newAuth.currentUser.email) ? newAuth.currentUser.email.toLowerCase() : ((auth.currentUser && auth.currentUser.email) ? auth.currentUser.email.toLowerCase() : ADMIN_EMAILS[0]);
                 }
 
                 var gate = document.getElementById('gate');
@@ -10182,6 +10186,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     }
                     return {
                         allowed: true,
+                        status: 'approved',
+                        role: 'user',
                         plan: plan || 'monthly',
                         expiresAt: expiresAt,
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -10190,8 +10196,12 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 }
 
                 function grantAccessDoc(email, days, plan) {
-                    return db.collection('access').doc(email).set(buildAccessData(days, plan), {
-                        merge: true
+                    var data = buildAccessData(days, plan);
+                    return Promise.allSettled([
+                        newDb.collection('access').doc(email).set(data, {merge: true}),
+                        db.collection('access').doc(email).set(data, {merge: true})
+                    ]).then(function(r){
+                        if (r.every(function(x){return x.status==='rejected';})) throw r[0].reason;
                     });
                 }
 
@@ -10203,13 +10213,16 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                         if (i >= emails.length)
                             return Promise.resolve();
                         var batch = db.batch()
+                          , batchNew = newDb.batch()
                           , chunk = emails.slice(i, i + CHUNK);
                         chunk.forEach(function(em) {
-                            batch.set(db.collection('access').doc(em), makeData(), {
-                                merge: true
-                            });
+                            var _d = makeData();
+                            batch.set(db.collection('access').doc(em), _d, {merge: true});
+                            batchNew.set(newDb.collection('access').doc(em), _d, {merge: true});
                         });
-                        return batch.commit().then(function() {
+                        return Promise.allSettled([batchNew.commit(), batch.commit()]).then(function(r){
+                            if (r.every(function(x){return x.status==='rejected';})) throw r[0].reason;
+                        }).then(function() {
                             i += chunk.length;
                             if (onProgress)
                                 onProgress(i, emails.length);
@@ -10229,6 +10242,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     return runBatch(emails, function() {
                         return {
                             allowed: false,
+                            status: 'revoked',
                             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
                             updatedBy: actingAdminEmail()
                         };
@@ -10551,12 +10565,16 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     if (!listEl)
                         return;
                     listEl.innerHTML = 'লোড হচ্ছে...';
-                    db.collection('access').get().then(function(snap) {
+                    Promise.allSettled([newDb.collection('access').get(), db.collection('access').get()]).then(function(results) {
                         adminRows = [];
-                        snap.forEach(function(doc) {
+                        var _seen = {};
+                        results.forEach(function(res){
+                        if (res.status !== 'fulfilled') return;
+                        res.value.forEach(function(doc) {
+                            if (_seen[doc.id]) return; _seen[doc.id]=1;
                             var d = doc.data() || {};
                             var expMs = d.expiresAt && typeof d.expiresAt.toMillis === 'function' ? d.expiresAt.toMillis() : 0;
-                            var allowed = !!d.allowed;
+                            var allowed = !!d.allowed || d.status==='approved' || d.role==='admin';
                             var expired = allowed && !!expMs && expMs < Date.now();
                             var active = allowed && !expired;
                             var revoked = !allowed;
@@ -10569,6 +10587,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                                 expired: expired,
                                 active: active
                             });
+                        });
                         });
                         adminRows.sort(function(a, b) {
                             return a.email < b.email ? -1 : a.email > b.email ? 1 : 0;
