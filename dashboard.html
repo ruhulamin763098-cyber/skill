@@ -58,7 +58,7 @@ iframe{display:block;width:100%;height:calc(100vh - 58px);border:0;background:#f
 .bkash b{flex:1}.bkash button{background:#e2136e;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
 .warn{background:#3a2a05;border:1px solid #a16207;color:#fde68a;border-radius:12px;padding:12px;margin-top:12px;font-size:14px;line-height:1.6}
 #verifyBtn{margin-top:18px;width:100%;background:#374151;color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
-#signOutBtn{margin-left:auto;background:#171717;color:#fff;border:1px solid #2c2c2c;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+#userChip{margin-left:auto;color:#d1d5db;font-size:13px;border:1px solid #2c2c2c;border-radius:999px;padding:7px 13px;background:#0a0a0a}#userChip b{color:#22c55e}#signOutBtn{margin-left:10px;background:#171717;color:#fff;border:1px solid #2c2c2c;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -83,7 +83,7 @@ iframe{display:block;width:100%;height:calc(100vh - 58px);border:0;background:#f
 <button id="gateSignOut" type="button">Sign out</button>
 </div></div></section>
 <main id="home" class="wrap">
-<header><img class="logo" src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo"><span class="brand">Skill ITBT Tool</span><button id="signOutBtn" type="button">Sign out</button></header>
+<header><img class="logo" src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo"><span class="brand">Skill ITBT Tool</span><span id="userChip"></span><button id="signOutBtn" type="button">Sign out</button></header>
 <section class="hero"><h1>Choose a tool</h1><p class="sub">Launch the Motion and Risk Checker, create a PNG asset, or build in 3D.</p></section>
 <section class="grid">
 <article class="card">
@@ -122,7 +122,7 @@ const toolView=document.getElementById("toolView");
 const toolFrame=document.getElementById("toolFrame");
 const toolTitle=document.getElementById("toolTitle");
 let approved=false;
-function route(){ if(!approved){home.style.display="none";toolView.style.display="none";return;}
+function route(){ if(!approved){home.style.display="none";toolView.style.display="none";toolFrame.removeAttribute("src");return;}
   const key=location.hash.replace("#","");
   const tool=tools[key];
   if(tool){
@@ -175,7 +175,11 @@ route();
    const m="*Payment Verification Request*\n\n*Plan:* Basic Plan (1 Month)\n*Amount:* ৳200\n*Payment Method:* bKash\n\n*Customer Details:*\n• Email: "+currentEmail+"\n• Phone: "+phone+"\n\n*Transaction ID:* "+txn+"\n\nSkill ITBT Pro Tools subscription needed\n\nPlease verify my payment. Thank you!";
    window.open("https://wa.me/8801601674115?text="+encodeURIComponent(m),"_blank");
  };
- function grant(){ approved=true; gate.style.display="none"; route(); }
+ let authSeq=0;
+ function expiryMs(v){ if(v==null) return 0; if(typeof v.toMillis==="function") return v.toMillis(); if(typeof v==="number") return v; if(typeof v==="string"){const t=Date.parse(v); return isNaN(t)?-1:t;} if(v.seconds) return v.seconds*1000; return -1; }
+ function isApprovedData(data){ if(!data||data.allowed!==true) return false; const exp=expiryMs(data.expiresAt); return exp===0||exp>Date.now(); }
+ function grant(email,role){ approved=true; currentEmail=email; document.getElementById("userChip").innerHTML=email+" &middot; <b>"+role+"</b>"; gate.style.display="none"; route(); }
+ function lock(){ approved=false; currentEmail=""; document.getElementById("userChip").textContent=""; home.style.display="none"; toolView.style.display="none"; toolFrame.removeAttribute("src"); if(location.hash) history.replaceState(null,"",location.pathname); }
  btn.onclick=async()=>{
    btn.disabled=true; msg.textContent="Opening Google sign-in...";
    const provider=new firebase.auth.GoogleAuthProvider();
@@ -190,29 +194,33 @@ route();
        : "Google sign-in failed. Please open in Chrome and try again. ("+(e.code||"error")+")";
    }
  };
- document.getElementById("gateSignOut").onclick=()=>auth.signOut();
- document.getElementById("signOutBtn").onclick=()=>auth.signOut();
+ document.getElementById("gateSignOut").onclick=()=>{lock();auth.signOut();};
+ document.getElementById("signOutBtn").onclick=()=>{lock();auth.signOut();};
  auth.getRedirectResult().catch(()=>{});
  auth.onAuthStateChanged(async user=>{
+   const seq=++authSeq;
    if(!user){
-     approved=false; gate.style.display="flex"; home.style.display="none"; toolView.style.display="none";
+     lock(); gate.style.display="flex"; home.style.display="none"; toolView.style.display="none";
      title.textContent="Skill ITBT Tool"; msg.textContent="Sign in with Google to continue. Access needs admin approval.";
      btn.style.display=""; btn.disabled=false; actions.style.display="none"; document.getElementById("emailBox").style.display="none"; document.getElementById("payCard").style.display="none"; document.getElementById("waText").style.display="none"; document.getElementById("waBtn").style.display="none"; return;
    }
-   const email=(user.email||"").toLowerCase();
-   if(ADMIN_EMAILS.includes(email)){ grant(); return; }
+   const email=(user.email||"").trim().toLowerCase();
+   if(!email||user.emailVerified===false){ showPending(user,"Google email verified না। Verified Google account দিয়ে sign in করুন।"); return; }
+   if(ADMIN_EMAILS.includes(email)){ grant(email,"Admin"); return; }
+   approved=false; gate.style.display="flex"; home.style.display="none"; toolView.style.display="none"; toolFrame.removeAttribute("src");
    title.textContent="Checking access..."; msg.textContent="আপনার মেইল: "+email+" — admin approval check হচ্ছে..."; btn.style.display="none";
    const _t=setTimeout(()=>{ if(!approved) showPending(user,"Signed in as "+email+". Admin access এখনো পাওয়া যায়নি। নিচে WhatsApp এ যোগাযোগ করুন।"); },8000);
    try{
      const doc=await db.collection("access").doc(email).get();
+     if(seq!==authSeq) return;
      const data=doc.exists?doc.data():null;
-     const exp=data&&data.expiresAt&&data.expiresAt.toMillis?data.expiresAt.toMillis():0;
-     if(data&&data.allowed&&(!exp||exp>Date.now())){ clearTimeout(_t); grant(); return; } clearTimeout(_t);
+     const exp=data?expiryMs(data.expiresAt):0;
+     if(isApprovedData(data)){ clearTimeout(_t); grant(email,"Approved"); return; } clearTimeout(_t);
      db.collection("accessRequests").doc(email).set({email:email,name:user.displayName||"",requestedAt:firebase.firestore.FieldValue.serverTimestamp(),status:"pending"},{merge:true}).catch(()=>{});
      deny(user, exp&&exp<=Date.now()
        ? "Your access has expired. Please request renewal from admin."
        : "Signed in as "+email+". Your access is pending admin approval. Tap Request access, admin will approve you.");
-   }catch(e){ clearTimeout(_t); deny(user,"Could not check approval. Please contact admin. ("+(e.code||e.message)+")"); }
+   }catch(e){ clearTimeout(_t); if(seq!==authSeq) return; deny(user,"Could not check approval. Please contact admin. ("+(e.code||e.message)+")"); }
  });
 })();
 </script>
