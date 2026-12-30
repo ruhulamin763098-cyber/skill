@@ -1860,7 +1860,7 @@ export function RightInspector({
                   <input
                     id="export-include-shadow"
                     type="checkbox"
-                    checked={exportSettings.includeShadow ?? true}
+                    checked={exportSettings.includeShadow ?? false}
                     onChange={(e) =>
                       onUpdateExportSettings({
                         includeShadow: e.target.checked,
@@ -1870,7 +1870,7 @@ export function RightInspector({
                   />
                 </label>
 
-                {(exportSettings.includeShadow ?? true) && (
+                {(exportSettings.includeShadow ?? false) && (
                   <div className="space-y-2.5 pt-1 border-t border-slate-200 dark:border-white/[0.06]">
                     {exportSettings.format === 'png' && (
                       <div className="space-y-1">

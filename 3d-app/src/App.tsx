@@ -2029,7 +2029,7 @@ export default function App() {
           sourceWidth,
           sourceHeight,
           pngDpi: exportSettings.pngDpi ?? 72,
-          includeShadow: exportSettings.includeShadow ?? true,
+          includeShadow: exportSettings.includeShadow ?? false,
           shadowIntensity: exportSettings.shadowIntensity ?? 0.35,
           shadowMode: exportSettings.shadowMode ?? 'both',
         });
@@ -2039,7 +2039,7 @@ export default function App() {
           exportSettings.scope,
           scene.selectedObjectId,
           {
-            includeShadow: exportSettings.includeShadow ?? true,
+            includeShadow: exportSettings.includeShadow ?? false,
             shadowIntensity: exportSettings.shadowIntensity ?? 0.35,
           },
         );

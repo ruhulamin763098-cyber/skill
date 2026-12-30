@@ -1536,7 +1536,7 @@ export class StudioEngine {
     },
   ): Promise<Blob> {
     const baseTarget = this.getExportTargetRoot(scope, selectedObjectId);
-    const includeShadow = shadowOptions?.includeShadow ?? true;
+    const includeShadow = shadowOptions?.includeShadow ?? false;
     const shadowIntensity = Math.max(
       0,
       Math.min(1, shadowOptions?.shadowIntensity ?? 0.35),

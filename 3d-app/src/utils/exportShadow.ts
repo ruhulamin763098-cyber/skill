@@ -7,7 +7,7 @@ export interface ExportShadowOptions {
 }
 
 export const DEFAULT_EXPORT_SHADOW_OPTIONS: ExportShadowOptions = {
-  includeShadow: true,
+  includeShadow: false,
   shadowIntensity: 0.35,
   shadowMode: 'floor',
 };

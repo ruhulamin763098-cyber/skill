@@ -512,7 +512,7 @@ export function createDefaultExportSettings(): ExportSettings {
     highQuality10to20Mb: true,
     artboardPreset: 'resolution',
     pngDpi: 72,
-    includeShadow: true,
+    includeShadow: false,
     shadowIntensity: 0.35,
     shadowMode: 'both',
   };
