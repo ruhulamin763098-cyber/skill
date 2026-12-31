@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motion - SKILL LIGHT PRO</title>
+<style>html,body{margin:0;padding:0;height:100%;background:#0f1226}iframe{display:block;border:0;width:100%;height:100dvh}</style>
+</head>
+<body>
+<!-- Motion ONLY: Risk Checker tab and pane are hidden. Admin (Access Manager) tab is kept for admins. -->
+<iframe id="tool" src="index.html?view=motion#mo" title="Motion"></iframe>
+<script>
+var f=document.getElementById('tool');
+function applySeparateView(){
+  try{
+    var d=f.contentDocument;
+    if(!d||!d.body)return;
+    d.body.setAttribute('data-tool-view','motion');
+    var s=d.getElementById('separateViewStyle');
+    if(!s){s=d.createElement('style');s.id='separateViewStyle';(d.head||d.body).appendChild(s);}
+    s.textContent='.tab[data-t="ck"],#pck{display:none!important}';
+    d.title='Motion - SKILL LIGHT PRO';
+  }catch(e){}
+}
+f.addEventListener('load',applySeparateView);
+applySeparateView();
+setInterval(applySeparateView,500);
+</script>
+</body>
+</html>
