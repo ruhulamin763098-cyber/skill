@@ -419,3 +419,7 @@ fix();var gateEl=$('authGate');if(gateEl&&window.MutationObserver){new MutationO
 
 <style>#authGate{background:transparent!important;z-index:auto!important}.orb{z-index:1!important;pointer-events:none}.gate-card{position:relative;z-index:2}</style>
 </style>
+<style>#emailBox,#waBtn{display:none!important}</style>
+<script>
+(function(){function $(i){return document.getElementById(i)}var v=$('modalVerify');if(!v)return;v.onclick=function(){var ph=(($('modalPhone')||{}).value||'').trim(),tx=(($('modalTxn')||{}).value||'').trim();if(!ph||!tx){alert('Please enter your bKash number and Transaction ID.');return}var plan=(($('modalPlanName')||{}).textContent||'').trim().replace(/\s+Plan$/i,'');var amount=(($('modalPlanPrice')||{}).textContent||'').replace(/[^0-9]/g,'');var email=(($('loggedEmail')||{}).textContent||'').trim();var msg=['SKILL ITBT TOOL','','Payment Verification Request','','Plan: '+plan,'Amount: ৳'+amount,'Payment Method: bKash','','Customer Details:','Email: '+email,'Phone: '+ph,'Transaction ID: '+tx].join('\n');window.open('https://wa.me/8801601674115?text='+encodeURIComponent(msg),'_blank')}})();
+</script>
