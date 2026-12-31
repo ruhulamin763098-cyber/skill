@@ -10097,7 +10097,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     if (window.rpOnAccessChange)
                         window.rpOnAccessChange();
                     if (isAdmin && window.rpShow)
-                        window.rpShow('admin');
+                        window.rpShow((function(){var h=(location.hash||'').replace('#','');if(h==='motion')h='mo';if(h==='risk')h='ck';if((h==='mo'||h==='ck')&&!window.__rpHashUsed){window.__rpHashUsed=true;return h;}return 'admin';})());
                 }
 
                 function denyAccess(errMsg, expired, expiresAt, plan, emailOverride) {
