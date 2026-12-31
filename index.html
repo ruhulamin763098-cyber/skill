@@ -9752,7 +9752,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                     messagingSenderId: "981381483516",
                     appId: "1:981381483516:web:9c3d1159cfe8bbc7ad0079"
                 };
-                var ADMIN_EMAILS = ["junayadmirdha6478@gmail.com", "ruhulamin763098@gmail.com", "raniusarue@gmail.com"];
+                var ADMIN_EMAILS = ["junayadmirdha6478@gmail.com", "nehalahmed00018@gmail.com", "ruhulamin763098@gmail.com", "raniusarue@gmail.com"];
                 function isAdminEmail(email) {
                     return ADMIN_EMAILS.indexOf(String(email || '').toLowerCase()) !== -1;
                 }
@@ -10215,7 +10215,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 }
                 function grantError(e) {
                     var m = (e && e.message) || String(e);
-                    if (e && e.code === 'permission-denied') m += ' — Firestore rules e admin nai. ruhulamin763098@gmail.com / raniusarue@gmail.com diye sign in kore grant korun (junayadmirdha6478@gmail.com new rules e admin na).';
+                    if (e && e.code === 'permission-denied') m += ' — Firestore rules e admin nai. ruhulamin763098@gmail.com / raniusarue@gmail.com diye sign in kore grant korun.';
                     return new Error(m);
                 }
 
