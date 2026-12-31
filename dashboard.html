@@ -16,7 +16,7 @@ header{display:flex;align-items:center;gap:12px}
 .hero{padding:84px 0 44px}
 h1{margin:0;font-size:52px;line-height:1.05;font-weight:700;letter-spacing:-.03em}
 .sub{margin:16px 0 0;font-size:16px;line-height:1.6;color:#9ca3af;max-width:620px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .card{background:#141414;border:1px solid #262626;border-radius:18px;padding:28px;min-height:248px;display:flex;flex-direction:column}
 .card:hover{border-color:#3a3a3a;background:#171717}
 .tile{width:46px;height:46px;border-radius:12px;background:#1f1f1f;border:1px solid #2c2c2c;display:flex;align-items:center;justify-content:center;color:#fff}
@@ -137,13 +137,13 @@ body{background:#000!important}#authGate{background:#000!important}.orb{opacity:
 </div></div></section>
 <main id="home" class="wrap">
 <header><img class="logo" src="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg" alt="Skill ITBT logo"><span class="brand">SKILL LIGHT PRO</span><span id="userChip"></span><button id="signOutBtn" type="button">Sign out</button></header>
-<section class="hero"><h1>Choose a tool</h1><p class="sub">Launch the Motion and Risk Checker, create a PNG asset, or build in 3D.</p></section>
+<section class="hero"><h1>Choose a tool</h1><p class="sub">Launch Motion, Risk Checker, create a PNG asset, or build in 3D.</p></section>
 <section class="grid">
 <article class="card">
 <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m10 8 6 4-6 4z"></path></svg></div>
-<h2>Motion and Risk Checker</h2>
-<p>Check motion and risk signals in a video before you publish.</p>
-<div class="launch"><a href="#motion">Launch <span aria-hidden="true">&rarr;</span></a></div>
+<h2>Motion</h2>
+<p>Check motion signals in a video before you publish.</p>
+<div class="launch"><a href="#motion">Launch <span aria-hidden="true">&rarr;</span></a></div></article><article class="card"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></div><h2>Risk Checker</h2><p>Check copyright and risk signals in a video before you publish.</p><div class="launch"><a href="#risk">Launch <span aria-hidden="true">&rarr;</span></a></div>
 </article>
 <article class="card">
 <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-4.5-4.5L6 21"></path></svg></div>
@@ -166,7 +166,7 @@ body{background:#000!important}#authGate{background:#000!important}.orb{opacity:
 </section>
 <script>
 const tools={
-  motion:{title:"Motion and Risk Checker",src:"index.html"},
+  motion:{title:"Motion",src:"index.html#mo"},risk:{title:"Risk Checker",src:"index.html#ck"},
   png:{title:"Light Effect Creator",src:"Skill_ITBD_PNG_Generator.html"},
   "3d":{title:"3D Maker",src:"3d.html"}
 };

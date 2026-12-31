@@ -1631,13 +1631,6 @@
                     </svg>
                     Risk Checker
                 </button>
-                <button class="tab" id="subTabBtn" type="button" onclick="rpOpenSubscription()">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="5" width="18" height="14" rx="2"/>
-                        <path d="M3 10h18M7 15h4"/>
-                    </svg>
-                    Subscription
-                </button>
                 <button class="tab" data-t="admin" id="adminTabBtn" style="display:none;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/>
@@ -9741,7 +9734,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
                 try {
                     t0 = localStorage.getItem('rpcombo_tab') || 'mo'
                 } catch (e) {}
-                show(t0 === 'admin' ? 'mo' : (t0 === 'ck' ? 'ck' : 'mo'));
+                var h0=(location.hash||'').replace('#','');if(h0==='motion')h0='mo';if(h0==='risk')h0='ck';show(h0==='ck'||h0==='mo'?h0:(t0==='admin'?'mo':(t0==='ck'?'ck':'mo')));window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(h==='motion')h='mo';if(h==='risk')h='ck';if(h==='mo'||h==='ck')show(h);});
             }
             )();
         </script>
