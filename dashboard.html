@@ -415,3 +415,6 @@ var v=$('modalVerify');if(v)v.onclick=function(){var ph=(($('modalPhone')||{}).v
 function fix(){var gate=$('authGate'),t=$('gateTitle'),msg=$('gateMsg');var gateOn=gate&&getComputedStyle(gate).display!=='none';if(lp)lp.style.display=gateOn?'block':'none';if(t&&gateOn)t.textContent='Sign up or Login';if(msg){var bad=/Signed in as|pending admin approval|already paid|Admin access|access is pending/i.test(msg.textContent);msg.style.display=bad?'none':''}var w=$('waText');if(w)w.style.display='none';var pc=$('payCard');if(pc)pc.style.display='none'}
 fix();setInterval(fix,250);ready();})();
 </script>
+
+<style>#authGate{background:transparent!important;z-index:auto!important}.orb{z-index:1!important;pointer-events:none}.gate-card{position:relative;z-index:2}</style>
+</style>
