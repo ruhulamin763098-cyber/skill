@@ -39,7 +39,7 @@ export function rgbToHex(r: number, g: number, b: number): string {
   return `#${toByte(r)}${toByte(g)}${toByte(b)}`;
 }
 
-export function sanitizeFileName(name: string, fallback = 'skill-itbt'): string {
+export function sanitizeFileName(name: string, fallback = 'skill-itbd'): string {
   const cleaned = name
     .trim()
     .replace(/[<>:"/\\|?*\x00-\x1f]/g, '-')

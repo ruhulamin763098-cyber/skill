@@ -146,7 +146,7 @@ export function exportProjectConfigJson(project: StudioProject): Blob {
 export function parseImportedProjectJson(rawText: string): StudioProject {
   const parsed = JSON.parse(rawText);
   if (!validateProjectImport(parsed)) {
-    throw new Error('Invalid SKILL ITBT project configuration JSON file.');
+    throw new Error('Invalid SKILL ITBD project configuration JSON file.');
   }
   return {
     ...parsed,

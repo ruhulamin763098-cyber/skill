@@ -135,7 +135,7 @@ export function ViewportCanvas({
               WebGL Is Unavailable
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              SKILL ITBT requires WebGL to render 3D extruded models. Enable
+              SKILL ITBD requires WebGL to render 3D extruded models. Enable
               hardware acceleration or WebGL in your browser settings and
               reload.
             </p>

@@ -58,12 +58,12 @@ export function TopToolbar({
           <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 dark:border-white/15 flex items-center justify-center overflow-hidden p-0.5 shrink-0 shadow-xs">
             <img
               src="/WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg"
-              alt="SKILL ITBT"
+              alt="SKILL ITBD"
               className="w-full h-full object-contain"
             />
           </div>
           <span className="font-display font-bold text-xs sm:text-sm tracking-[0.015em] text-slate-900 dark:text-slate-100 whitespace-nowrap truncate">
-            SKILL ITBT
+            SKILL ITBD
           </span>
         </div>
 

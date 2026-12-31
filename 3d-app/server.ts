@@ -1164,7 +1164,7 @@ CRITICAL THREE.JS AXIS ORIENTATION RULES (FOLLOW EXACTLY!):
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SKILL ITBT server running on port ${PORT}`);
+    console.log(`SKILL ITBD server running on port ${PORT}`);
   });
 }
 

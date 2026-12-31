@@ -46,7 +46,7 @@ export function HomeModal({
             <div className="w-10 h-10 rounded-lg bg-white border border-slate-200 dark:border-white/15 flex items-center justify-center overflow-hidden p-0.5 shrink-0 shadow-xs">
               <img
                 src="/WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg"
-                alt="SKILL ITBT"
+                alt="SKILL ITBD"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -55,7 +55,7 @@ export function HomeModal({
                 id="home-modal-title"
                 className="font-display text-base font-bold text-slate-900 dark:text-white"
               >
-                SKILL ITBT
+                SKILL ITBD
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                 Transform PNG and JPG artwork into smooth, full-color 3D models —

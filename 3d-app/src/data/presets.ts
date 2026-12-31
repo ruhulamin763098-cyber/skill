@@ -502,7 +502,7 @@ export function createDefaultViewport(): ViewportOptions {
 
 export function createDefaultExportSettings(): ExportSettings {
   return {
-    fileName: 'skill-itbt',
+    fileName: 'skill-itbd',
     format: 'png',
     resolution: '8k',
     scope: 'scene',

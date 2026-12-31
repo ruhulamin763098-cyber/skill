@@ -1604,7 +1604,7 @@ export function RightInspector({
                 onChange={(e) =>
                   onUpdateExportSettings({ fileName: e.target.value })
                 }
-                placeholder="skill-itbt"
+                placeholder="skill-itbd"
                 className="w-full bg-slate-100 dark:bg-[#171b24] border border-slate-200 dark:border-white/[0.08] rounded-md px-2.5 py-2 text-xs text-slate-900 dark:text-slate-200 focus:outline-none focus:border-cyan-600 dark:focus:border-cyan-400/60"
               />
             </div>
