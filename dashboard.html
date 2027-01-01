@@ -425,3 +425,82 @@ fix();var gateEl=$('authGate');if(gateEl&&window.MutationObserver){new MutationO
 </script>
 <style>.orb{display:none!important}#toolView{position:relative;z-index:2;background:#000}</style>
 <script>(function(){function upd(){var tv=document.getElementById('toolView');var open=tv&&tv.style.display==='block';document.body.classList.toggle('tool-open',!!open)}window.addEventListener('hashchange',function(){setTimeout(upd,0)});var tv=document.getElementById('toolView');if(tv&&window.MutationObserver)new MutationObserver(upd).observe(tv,{attributes:true,attributeFilter:['style']});upd()})();</script>
+
+<!-- Dashboard pricing view: View Pricing hides the tool cards and shows the premium plans; Back to tools restores them. Reuses the existing bKash popup. -->
+<style>
+#dashboardViewPricing{margin-top:28px;background:#fff;color:#000;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+#dashboardViewPricing:hover{background:#e5e5e5}
+#dashboardPricing{display:none;padding:44px 0 8px}
+#dashboardBackTools{background:#141414;color:#fff;border:1px solid #333;border-radius:999px;padding:10px 20px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#dashboardBackTools:hover{border-color:#22d3ee}
+#dashboardPricing .dp-title{color:#fff;font-size:34px;font-weight:800;text-align:center;margin:26px 0 26px;letter-spacing:-.02em}
+#dashboardPricing .dp-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+#dashboardPricing .dp-plan{position:relative;background:linear-gradient(180deg,#111,#000);border:1px solid #262626;border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;cursor:pointer}
+#dashboardPricing .dp-plan:hover{border-color:#22d3ee}
+#dashboardPricing .dp-plan.dp-hot{border-color:#e2136e;background:linear-gradient(180deg,#1a1024,#000)}
+#dashboardPricing .dp-pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#e2136e;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 14px;border-radius:999px}
+#dashboardPricing .dp-name{color:#e5e7eb;font-size:15px;font-weight:700}
+#dashboardPricing .dp-price{color:#22d3ee;font-size:34px;font-weight:800;margin:8px 0 4px}
+#dashboardPricing .dp-price span{color:#94a3b8;font-size:13px;font-weight:600}
+#dashboardPricing .dp-feats{list-style:none;margin:14px 0 18px;padding:0;color:#cbd5e1;font-size:14px}
+#dashboardPricing .dp-feats li{margin:8px 0;padding-left:24px;position:relative}
+#dashboardPricing .dp-feats li:before{content:'\2713';position:absolute;left:0;color:#22c55e;font-weight:800}
+#dashboardPricing .dp-pay{margin-top:auto;width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;cursor:pointer}
+#dashboardPricing .dp-pay:hover{background:#222;border-color:#e2136e}
+@media(max-width:760px){#dashboardPricing .dp-plans{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+var home=document.getElementById('home');
+if(!home||document.getElementById('dashboardViewPricing'))return;
+var hero=home.querySelector('.hero'),grid=home.querySelector('.grid');
+if(!hero||!grid)return;
+var PLANS={1:400,2:600,3:800};
+function label(m){return m+(m===1?' Month':' Months')}
+var btn=document.createElement('button');
+btn.id='dashboardViewPricing';btn.type='button';btn.textContent='View Pricing';
+hero.appendChild(btn);
+var sec=document.createElement('section');
+sec.id='dashboardPricing';
+sec.innerHTML='<button id="dashboardBackTools" type="button">\u2190 Back to tools</button>'
++'<div class="dp-title">Choose Your Plan</div><div class="dp-plans">'
++[1,2,3].map(function(m){return '<div class="dp-plan'+(m===2?' dp-hot':'')+'" data-dp-months="'+m+'">'
++(m===2?'<span class="dp-pop">POPULAR</span>':'')
++'<div class="dp-name">'+label(m)+'</div>'
++'<div class="dp-price">\u09F3'+PLANS[m]+' <span>/ '+m+(m===1?' month':' months')+'</span></div>'
++'<ul class="dp-feats"><li>Full access to all tools</li><li>Motion and Risk Checker</li><li>Light Effect Creator</li><li>3D Maker</li></ul>'
++'<button class="dp-pay" type="button">Pay with bKash</button></div>'}).join('')
++'</div>';
+grid.insertAdjacentElement('afterend',sec);
+var hidden=[];
+function showPricing(){
+ hidden=[];
+ Array.prototype.forEach.call(home.children,function(el){
+  if(el!==sec&&el.tagName!=='HEADER'){hidden.push([el,el.style.display]);el.style.display='none'}
+ });
+ sec.style.display='block';
+ window.scrollTo(0,0);
+}
+function showTools(){
+ hidden.forEach(function(pair){pair[0].style.display=pair[1]});
+ hidden=[];
+ sec.style.display='none';
+}
+btn.addEventListener('click',showPricing);
+document.getElementById('dashboardBackTools').addEventListener('click',showTools);
+function openPay(m){
+ var n=document.getElementById('modalPlanName'),pr=document.getElementById('modalPlanPrice');
+ if(n)n.textContent=label(m)+' Plan';
+ if(pr)pr.textContent='\u09F3'+PLANS[m]+' BDT';
+ document.querySelectorAll('.msub').forEach(function(e){e.textContent='Send Money to the number below, then submit your payment details for the '+label(m)+' Plan.'});
+ var modal=document.getElementById('payModal');
+ if(modal)modal.classList.add('open');
+}
+sec.querySelectorAll('.dp-plan').forEach(function(card){
+ card.addEventListener('click',function(){openPay(parseInt(card.getAttribute('data-dp-months'),10))});
+});
+window.addEventListener('hashchange',function(){
+ if(location.hash&&location.hash!=='#')showTools();
+});
+})();
+</script>
