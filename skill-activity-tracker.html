@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Activity Tracker - SKILL ITBT</title>
+<meta name="description" content="Adobe Stock keyword and contributor tracker: downloads, keywords, analytics, moodboard and CSV export.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#000;--panel:#141414;--line:#262626;--text:#f5f5f5;--muted:#9a9a9a;--btn:#fff;--btnText:#000;--input:#0d0d0d;--chip:#1f1f1f}
+html[data-theme=light]{--bg:#f5f5f5;--panel:#fff;--line:#e3e3e3;--text:#0a0a0a;--muted:#666;--btn:#000;--btnText:#fff;--input:#fff;--chip:#eee}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit}button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:16px 28px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+.brand b{letter-spacing:1.5px;font-size:15px;display:block}.brand span{font-size:11px;color:var(--muted)}
+.spacer{flex:1}.pill{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.primary{background:var(--btn);color:var(--btnText);border-color:var(--btn)}
+main{max-width:1220px;margin:0 auto;padding:42px 24px 70px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;text-align:center}
+h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-1.5px;text-align:center;margin:12px 0 10px}
+.sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 30px;line-height:1.6}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;cursor:pointer}.tab.on{background:var(--btn);color:var(--btnText)}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px}
+label{font-size:11px;font-weight:700;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:7px}
+input,select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.status{color:var(--muted);font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:#888;display:inline-block;margin-right:6px}.dot.ok{background:#32d583}.dot.bad{background:#ff3b30}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.stat b{font-size:30px;display:block}.stat span{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols h3{margin-bottom:14px;font-size:16px}
+.bar{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;font-size:13px;margin:9px 0}.bar i{display:block;height:9px;border-radius:99px;background:var(--btn);min-width:3px}.bar em{font-style:normal;color:var(--muted);text-align:right}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{flex:1;min-width:170px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);border-color:var(--muted)}
+.card img{width:100%;height:180px;object-fit:cover;background:var(--chip);display:block}
+.body{padding:18px}.body h3{font-size:15px;line-height:1.45;min-height:44px}.meta{color:var(--muted);font-size:12.5px;line-height:1.7;margin:10px 0}
+.nums{display:flex;gap:16px;font-weight:800}.nums span{color:var(--muted);font-size:11px;display:block;text-transform:uppercase;letter-spacing:.6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{background:var(--chip);border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:11.5px;cursor:pointer}
+.actions{display:flex;gap:8px}.actions button,.actions a{flex:1;text-align:center;padding:10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}.actions .save{background:var(--btn);color:var(--btnText)}
+.empty{text-align:center;color:var(--muted);padding:56px 20px;border:1px dashed var(--line);border-radius:18px;line-height:1.7}
+.mood{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.mood figure{position:relative}.mood img{width:100%;height:110px;object-fit:cover;border-radius:14px}.mood button{position:absolute;top:6px;right:6px;border:0;border-radius:50%;width:28px;height:28px;background:#000;color:#fff;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:36px}
+@media(max-width:900px){.form{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:560px){.form{grid-template-columns:1fr}header{padding:14px 16px}.brand span{display:none}main{padding:32px 16px 56px}}
+</style>
+<script>try{var t=localStorage.getItem('skill_itbt_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body>
+<header><div class="brand"><b>SKILL ITBT</b><span>Skill Activity Tracker</span></div><div class="spacer"></div><a class="pill" href="dashboard.html">&larr; Dashboard</a><button class="pill" id="themeBtn">Light</button></header>
+<main>
+<p class="eyebrow">Adobe Stock Activity</p><h1>Skill Activity Tracker</h1>
+<p class="sub">Search Adobe Stock by keyword or contributor, compare downloads and views, mine winning keywords, build a moodboard and export CSV.</p>
+<section class="panel">
+<div class="tabs"><button class="tab on" data-mode="keyword">Keyword search</button><button class="tab" data-mode="contributor">Contributor</button><button class="tab" data-mode="asset">Asset IDs</button></div>
+<div class="form">
+<div><label id="qLabel">Keyword</label><input id="query" placeholder="e.g. business teamwork"></div>
+<div><label>Asset type</label><select id="asset"><option value="photo">Photo</option><option value="illustration">Illustration</option><option value="vector">Vector</option><option value="video">Video</option><option value="3d">3D</option><option value="template">Template</option></select></div>
+<div><label>Sort order</label><select id="order"><option value="downloads">Downloads</option><option value="relevance">Relevance</option><option value="newest">Newest</option></select></div>
+<div><label>Generative AI</label><select id="ai"><option value="">Any</option><option value="only">AI only</option><option value="exclude">Exclude AI</option></select></div>
+<div><label>Max results</label><select id="maxItems"><option>24</option><option selected>48</option><option>100</option><option>250</option></select></div>
+</div>
+<div class="row"><button class="pill primary" id="searchBtn" style="padding:13px 28px">Search Adobe Stock</button><button class="pill" id="sampleBtn">Load sample preview</button><span class="status"><span class="dot" id="dot"></span><span id="health">Checking API...</span></span><span class="status" id="msg"></span></div>
+</section>
+<section class="stats"><div class="stat"><b id="sTotal">0</b><span>Assets found</span></div><div class="stat"><b id="sDownloads">0</b><span>Total downloads</span></div><div class="stat"><b id="sAvg">0</b><span>Avg downloads</span></div><div class="stat"><b id="sCreators">0</b><span>Contributors</span></div></section>
+<section class="cols"><div class="panel"><h3>Top keywords</h3><div id="kwChart"><p class="status">Search to see keyword analytics.</p></div></div><div class="panel"><h3>Top contributors</h3><div id="creatorChart"><p class="status">Search to see contributor analytics.</p></div></div></section>
+<div class="toolbar"><input id="filter" placeholder="Filter results by title, keyword or contributor..."><select id="sort"><option value="downloads">Sort: downloads</option><option value="views">Sort: views</option><option value="newest">Sort: newest</option><option value="title">Sort: title</option></select><button class="pill" id="csvBtn">Export CSV</button><button class="pill" id="copyKwBtn">Copy top keywords</button></div>
+<section class="grid" id="grid"></section>
+<div class="empty" id="empty">No results yet.<br>Enter a keyword or contributor ID and search, or load the sample preview.</div>
+<section class="panel" style="margin-top:22px"><div class="row" style="margin:0 0 14px"><h3>Moodboard (<span id="moodCount">0</span>)</h3><div class="spacer"></div><button class="pill" id="moodCsv">Export moodboard CSV</button><button class="pill" id="moodClear">Clear</button></div><div class="mood" id="mood"></div><p class="status" id="moodEmpty">Save assets from the results to build a moodboard. It is stored in this browser.</p></section>
+</main><footer>&copy; <span id="year"></span> SKILL ITBT &middot; Skill Activity Tracker &middot; Adobe Stock data via Apify, token stays on the server.</footer>
+<script>
+var $=function(id){return document.getElementById(id)},mode='keyword',items=[],mood=[];
+try{mood=JSON.parse(localStorage.getItem('skill_activity_moodboard')||'[]')}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(n){return Number(n||0).toLocaleString()}
+function kws(it){return (it.keywords||[]).map(function(k){return typeof k==='string'?k:k.name}).filter(Boolean)}
+function thumb(it){return it.thumbnail_500_url||it.thumbnail_url||it.thumbnail_1000_url||it.comp_url||''}
+function details(it){return it.details_url||('https://stock.adobe.com/images/id/'+it.id)}
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.mode;$('qLabel').textContent=mode==='keyword'?'Keyword':mode==='contributor'?'Contributor ID (creator_id)':'Asset IDs (comma separated)';$('query').placeholder=mode==='keyword'?'e.g. business teamwork':mode==='contributor'?'e.g. 205216144':'e.g. 2165133104, 2203652788'}});
+function payload(){var q=$('query').value.trim(),p={asset:$('asset').value,order:$('order').value,ai:$('ai').value,maxItems:Number($('maxItems').value)};if(mode==='contributor'){p.creatorId=Number(q);if(!p.creatorId)throw new Error('Enter a numeric contributor ID.')}else if(mode==='asset'){p.assetIds=q.split(/[^0-9]+/).filter(Boolean).map(Number);if(!p.assetIds.length)throw new Error('Enter at least one asset ID.')}else{if(!q)throw new Error('Enter a keyword.');p.query=q}return p}
+$('searchBtn').onclick=function(){var p;try{p=payload()}catch(e){$('msg').textContent=e.message;return}$('searchBtn').disabled=true;$('msg').textContent='Searching Adobe Stock... this can take a minute.';fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||('API error '+r.status));return d})}).then(function(d){items=d.items||d.results||d||[];$('msg').textContent=items.length+' assets loaded.';render()}).catch(function(e){$('msg').textContent=e.message}).finally(function(){$('searchBtn').disabled=false})};
+$('query').addEventListener('keydown',function(e){if(e.key==='Enter')$('searchBtn').click()});
+function top(map,n){return Object.entries(map).sort(function(a,b){return b[1]-a[1]}).slice(0,n)}
+function bars(el,rows){var max=rows.length?rows[0][1]:1;el.innerHTML=rows.length?rows.map(function(r){return '<div class="bar"><span>'+esc(r[0])+'</span><i style="width:'+Math.max(3,Math.round(r[1]/max*100))+'%"></i><em>'+num(r[1])+'</em></div>'}).join(''):'<p class="status">No data.</p>'}
+function analytics(){var kw={},cr={},dl=0;items.forEach(function(it){dl+=Number(it.nb_downloads||0);kws(it).forEach(function(k){kw[k]=(kw[k]||0)+1});if(it.creator_name)cr[it.creator_name]=(cr[it.creator_name]||0)+Number(it.nb_downloads||0)});$('sTotal').textContent=num(items.length);$('sDownloads').textContent=num(dl);$('sAvg').textContent=items.length?num(Math.round(dl/items.length)):'0';$('sCreators').textContent=num(Object.keys(cr).length);bars($('kwChart'),top(kw,10));bars($('creatorChart'),top(cr,10));return top(kw,30).map(function(r){return r[0]})}
+function render(){var topKw=analytics(),q=$('filter').value.toLowerCase(),sort=$('sort').value;var view=items.filter(function(it){return!q||(it.title+' '+it.creator_name+' '+kws(it).join(' ')).toLowerCase().indexOf(q)>-1});view.sort(function(a,b){if(sort==='views')return(b.nb_views||0)-(a.nb_views||0);if(sort==='newest')return String(b.creation_date||'').localeCompare(String(a.creation_date||''));if(sort==='title')return String(a.title||'').localeCompare(String(b.title||''));return(b.nb_downloads||0)-(a.nb_downloads||0)});
+$('grid').innerHTML=view.map(function(it){var saved=mood.some(function(m){return m.id===it.id});return '<article class="card"><img loading="lazy" src="'+esc(thumb(it))+'" alt=""><div class="body"><h3>'+esc(it.title||'Untitled')+'</h3><p class="meta">by <b>'+esc(it.creator_name||'Unknown')+'</b>'+(it.country_name?' &middot; '+esc(it.country_name):'')+'<br>'+esc(it.category&&it.category.name||it.content_type||'')+(it.is_gentech?' &middot; Generative AI':'')+'<br>'+esc(String(it.creation_date||'').slice(0,10))+' &middot; ID '+esc(it.id)+'</p><div class="nums"><div>'+num(it.nb_downloads)+'<span>Downloads</span></div><div>'+num(it.nb_views)+'<span>Views</span></div></div><div class="chips">'+kws(it).slice(0,8).map(function(k){return '<span class="chip" onclick="useKeyword(this)">'+esc(k)+'</span>'}).join('')+'</div><div class="actions"><button class="save" onclick="toggleMood('+it.id+')">'+(saved?'Saved ✓':'＋ Moodboard')+'</button><a href="'+esc(details(it))+'" target="_blank" rel="noopener">Open ↗</a></div></div></article>'}).join('');$('empty').style.display=view.length?'none':'block';renderMood()}
+function useKeyword(el){document.querySelector('[data-mode=keyword]').click();$('query').value=el.textContent;window.scrollTo({top:0,behavior:'smooth'})}
+function toggleMood(id){var it=items.find(function(x){return x.id===id});if(mood.some(function(m){return m.id===id}))mood=mood.filter(function(m){return m.id!==id});else if(it)mood.unshift(it);localStorage.setItem('skill_activity_moodboard',JSON.stringify(mood));render()}
+function renderMood(){$('moodCount').textContent=mood.length;$('moodEmpty').style.display=mood.length?'none':'block';$('mood').innerHTML=mood.map(function(it){return '<figure><img src="'+esc(thumb(it))+'" alt="'+esc(it.title||'')+'" title="'+esc(it.title||'')+'"><button onclick="toggleMood('+it.id+')" aria-label="Remove">×</button></figure>'}).join('')}
+$('moodClear').onclick=function(){mood=[];localStorage.removeItem('skill_activity_moodboard');render()};
+['filter','sort'].forEach(function(id){$(id).addEventListener('input',render)});
+function csv(list,name){fetch('/api/export/csv',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:list})}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){dl(b,name)}).catch(function(){var rows=[['id','title','creator_name','creator_id','downloads','views','category','creation_date','keywords','thumbnail_url','details_url']].concat(list.map(function(it){return[it.id,it.title,it.creator_name,it.creator_id,it.nb_downloads,it.nb_views,it.category&&it.category.name,it.creation_date,kws(it).join('; '),thumb(it),details(it)]}));dl(new Blob([rows.map(function(r){return r.map(function(c){return'"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n')],{type:'text/csv'}),name)})}
+function dl(b,name){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('csvBtn').onclick=function(){if(items.length)csv(items,'skill-activity-tracker.csv')};
+$('moodCsv').onclick=function(){if(mood.length)csv(mood,'skill-activity-moodboard.csv')};
+$('copyKwBtn').onclick=function(){var kw={};items.forEach(function(it){kws(it).forEach(function(k){kw[k]=(kw[k]||0)+1})});navigator.clipboard.writeText(top(kw,30).map(function(r){return r[0]}).join(', '));$('msg').textContent='Top keywords copied.'};
+$('sampleBtn').onclick=function(){items=[{id:349979908,title:'Multi ethnic people looking at camera collage mosaic banner',creator_name:'fizkes',creator_id:205271089,country_name:'Russian Federation',category:{name:'People'},creation_date:'2020-05-17',nb_downloads:5027,nb_views:0,keywords:[{name:'adult'},{name:'business'},{name:'people'},{name:'teamwork'}],thumbnail_500_url:'https://as2.ftcdn.net/v2/jpg/03/49/97/99/500_F_349979908_zOFuSYmAZ2d7kDt6YSKC4oQCHY.jpg'}];$('msg').textContent='Sample preview — run a search for live data.';render()};
+fetch('/api/health').then(function(r){return r.json()}).then(function(d){$('dot').className='dot '+(d.ok?'ok':'bad');$('health').textContent=d.ok?'API connected ('+d.tokens+' token'+(d.tokens===1?'':'s')+')':'API token not configured — set APIFY_TOKENS in Vercel env'}).catch(function(){$('dot').className='dot bad';$('health').textContent='API unavailable'});
+function syncTheme(){$('themeBtn').textContent=document.documentElement.dataset.theme==='light'?'🌙 Dark':'☀️ Light'}
+$('themeBtn').onclick=function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('skill_itbt_theme',n)}catch(e){}syncTheme()};
+$('year').textContent=new Date().getFullYear();syncTheme();render();
+</script></body></html>
