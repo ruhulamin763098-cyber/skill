@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Risk Checker - SKILL LIGHT PRO</title>
+<title>Risk Checker - SKILL LIGHT PRO</title><link rel="icon" type="image/jpeg" href="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg"><link rel="apple-touch-icon" href="WhatsApp_Image_2026-12-18_at_3.37.07_PM.jpeg">
 <style>html,body{margin:0;padding:0;height:100%;background:#0f1226}iframe{display:block;border:0;width:100%;height:100dvh}</style>
 </head>
 <body>
@@ -22,7 +22,7 @@ function applySeparateView(){
     d.title='Risk Checker - SKILL LIGHT PRO';
   }catch(e){}
 }
-function skillThemeSync(t){t=t==='light'?'light':'dark';try{localStorage.setItem('skill_itbt_theme',t);localStorage.setItem('ms_theme',t)}catch(e){}try{document.documentElement.dataset.theme=t;document.body.style.background=t==='light'?'#f6f7fb':'#0f1226';var d=f.contentDocument;if(d){d.documentElement.dataset.theme=t;if(!d.getElementById('skill-theme-js')){var s=d.createElement('script');s.id='skill-theme-js';s.src='skill-theme.js?v=1';(d.head||d.body).appendChild(s)}}if(f.contentWindow)f.contentWindow.postMessage({type:'skill-theme',theme:t},'*')}catch(e){}} window.addEventListener('message',function(e){if(e.data&&e.data.type==='skill-theme')skillThemeSync(e.data.theme)}); window.addEventListener('storage',function(e){if(e.key==='skill_itbt_theme'||e.key==='ms_theme')skillThemeSync(e.newValue)}); f.addEventListener('load',function(){applySeparateView();try{skillThemeSync(localStorage.getItem('skill_itbt_theme')||localStorage.getItem('ms_theme')||'dark')}catch(e){}});
+function skillThemeSync(t){t=t==='light'?'light':'dark';try{localStorage.setItem('skill_itbt_theme',t);localStorage.setItem('ms_theme',t)}catch(e){}try{document.documentElement.dataset.theme=t;document.body.style.background=t==='light'?'#f6f7fb':'#0f1226';var d=f.contentDocument;if(d){d.documentElement.dataset.theme=t;if(!d.getElementById('skill-theme-js')){var s=d.createElement('script');s.id='skill-theme-js';s.src='skill-theme.js?v=2';(d.head||d.body).appendChild(s)}}if(f.contentWindow)f.contentWindow.postMessage({type:'skill-theme',theme:t},'*')}catch(e){}} window.addEventListener('message',function(e){if(e.data&&e.data.type==='skill-theme')skillThemeSync(e.data.theme)}); window.addEventListener('storage',function(e){if(e.key==='skill_itbt_theme'||e.key==='ms_theme')skillThemeSync(e.newValue)}); f.addEventListener('load',function(){applySeparateView();try{skillThemeSync(localStorage.getItem('skill_itbt_theme')||localStorage.getItem('ms_theme')||'dark')}catch(e){}});
 applySeparateView();
 setInterval(applySeparateView,500);window.addEventListener('message',function(e){if(e.data&&e.data.type==='skill-theme')skillThemeSync(e.data.theme)});window.addEventListener('storage',function(e){if(e.key==='skill_itbt_theme'||e.key==='ms_theme')skillThemeSync(e.newValue)});f.addEventListener('load',function(){applySeparateView();try{skillThemeSync(localStorage.getItem('skill_itbt_theme')||localStorage.getItem('ms_theme')||'dark')}catch(e){}});try{skillThemeSync(localStorage.getItem('skill_itbt_theme')||localStorage.getItem('ms_theme')||'dark')}catch(e){}
 </script>
