@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ar-Razzaq Adobe Tracker - SKILL ITBT</title>
+<meta name="description" content="Track Adobe accounts, plans, renewals and expiry dates in SKILL ITBT.">
+<link rel="icon" href="assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#000;--panel:#141414;--panel2:#1a1a1a;--line:#262626;--text:#f5f5f5;--muted:#9a9a9a;--soft:#c9c9c9;--btn:#fff;--btnText:#000;--input:#0d0d0d;--red:#ff3b30;--amber:#ffb340;--green:#32d583}
+html[data-theme="light"]{--bg:#f5f5f5;--panel:#fff;--panel2:#fafafa;--line:#e3e3e3;--text:#0a0a0a;--muted:#666;--soft:#333;--btn:#000;--btnText:#fff;--input:#fff}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:16px 28px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+.logo{width:42px;height:42px;border-radius:11px;object-fit:cover;background:#fff}
+.brand b{font-size:15px;letter-spacing:1.5px;display:block}.brand span{font-size:11px;color:var(--muted);letter-spacing:.4px}
+.spacer{flex:1}.pill{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}.pill:hover{border-color:var(--muted)}
+.primary{background:var(--btn);color:var(--btnText);border-color:var(--btn)}
+main{max-width:1180px;margin:0 auto;padding:44px 24px 70px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;text-align:center}
+h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-1.5px;text-align:center;margin:12px 0 10px}
+.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 34px;line-height:1.6;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.stat b{font-size:32px;display:block}.stat span{color:var(--muted);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input,.toolbar select{flex:1;min-width:160px}
+input,select,textarea{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--muted)}
+label{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--muted);display:block;margin-bottom:7px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:var(--muted)}
+.cardTop{display:flex;gap:14px;align-items:center;margin-bottom:16px}.tile{width:54px;height:54px;border-radius:15px;background:var(--btn);color:var(--btnText);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;flex:none}
+.card h3{font-size:17px}.card .email{color:var(--muted);font-size:13px;word-break:break-all}
+.badge{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.6px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.badge.active{color:var(--green)}.badge.soon{color:var(--amber)}.badge.expired{color:var(--red)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}.rows span{color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+.notes{color:var(--soft);font-size:13px;line-height:1.55;margin-top:14px;white-space:pre-wrap}
+.actions{display:flex;gap:8px;margin-top:18px}.actions button{flex:1;padding:10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;cursor:pointer}.actions .edit{background:var(--btn);color:var(--btnText);border-color:var(--btn)}
+.empty{text-align:center;padding:64px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:18px}.empty b{color:var(--text);font-size:20px;display:block;margin-bottom:8px}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:20px;padding:0;width:min(680px,92vw);margin:auto}dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.form{padding:28px}.form h2{font-size:24px;margin-bottom:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}
+.formBtns{display:flex;gap:10px;margin-top:22px}.formBtns button{flex:1;padding:13px;border-radius:999px;font-weight:800;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 36px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--btn);color:var(--btnText);padding:12px 20px;border-radius:999px;font-weight:700;transition:.3s;z-index:50}.toast.show{transform:translate(-50%,0)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}header{padding:14px 16px}.brand span{display:none}main{padding:34px 16px 56px}}
+</style>
+<script>(function(){try{var t=localStorage.getItem('skill_itbt_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+<header>
+<img class="logo" src="assets/logo.png" alt="SKILL ITBT logo" onerror="this.style.display='none'">
+<div class="brand"><b>SKILL ITBT</b><span>Ar-Razzaq Adobe Tracker</span></div>
+<div class="spacer"></div>
+<a class="pill" href="dashboard.html">&larr; Dashboard</a>
+<button class="pill" id="themeBtn" type="button" aria-label="Toggle dark and light theme">&#9728;&#65039; Light</button>
+<button class="pill primary" id="addBtn" type="button">+ Add Adobe</button>
+</header>
+<main>
+<p class="eyebrow">Ar-Razzaq &middot; Adobe Tracker</p>
+<h1>Adobe accounts,<br>always in sight.</h1>
+<p class="sub">Track every Adobe account, plan, renewal and expiry date in one place. Your entries are saved privately in this browser.</p>
+<section class="stats">
+<div class="stat"><b id="stTotal">0</b><span>Total accounts</span></div>
+<div class="stat"><b id="stActive">0</b><span>Active</span></div>
+<div class="stat"><b id="stSoon">0</b><span>Expiring in 7 days</span></div>
+<div class="stat"><b id="stCost">&#2547;0</b><span>Total cost</span></div>
+</section>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search name, email, product or notes...">
+<select id="filterStatus"><option value="">All statuses</option><option value="active">Active</option><option value="soon">Expiring soon</option><option value="expired">Expired</option><option value="trial">Trial</option><option value="paused">Paused</option></select>
+<select id="sortBy"><option value="expiry">Sort: expiry first</option><option value="name">Sort: name</option><option value="new">Sort: recently added</option></select>
+<button class="pill" id="exportBtn" type="button">Export CSV</button>
+<button class="pill" id="backupBtn" type="button">Backup JSON</button>
+<label class="pill" for="importFile" style="margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text)">Import JSON</label>
+<input id="importFile" type="file" accept="application/json" hidden>
+</div>
+<section class="grid" id="list"></section>
+<div class="empty" id="empty" hidden><b>No Adobe accounts yet</b>Add your first Adobe account to start tracking its plan and expiry.<br><br><button class="pill primary" type="button" onclick="openForm()">+ Add Adobe account</button></div>
+</main>
+<footer>&copy; <span id="year"></span> SKILL ITBT &middot; Ar-Razzaq Adobe Tracker &middot; Data stays in your browser (localStorage).</footer>
+<dialog id="dlg"><form class="form" id="form" method="dialog">
+<h2 id="formTitle">Add Adobe account</h2>
+<input type="hidden" id="fId">
+<div class="fields">
+<div><label for="fName">Account / client name *</label><input id="fName" required placeholder="e.g. Ar-Razzaq Studio"></div>
+<div><label for="fEmail">Adobe email</label><input id="fEmail" type="email" placeholder="name@example.com"></div>
+<div><label for="fProduct">Product</label><select id="fProduct"><option>Creative Cloud All Apps</option><option>Photoshop</option><option>Illustrator</option><option>Premiere Pro</option><option>After Effects</option><option>Lightroom</option><option>Acrobat Pro</option><option>Adobe Express</option><option>Adobe Stock</option><option>Other</option></select></div>
+<div><label for="fPlan">Plan</label><select id="fPlan"><option>Monthly</option><option>Annual</option><option>Annual, paid monthly</option><option>Trial</option><option>Team</option><option>Student / Teacher</option><option>Other</option></select></div>
+<div><label for="fStatus">Status</label><select id="fStatus"><option value="active">Active</option><option value="trial">Trial</option><option value="paused">Paused</option><option value="expired">Expired</option></select></div>
+<div><label for="fCost">Cost (&#2547;)</label><input id="fCost" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="fStart">Start date</label><input id="fStart" type="date"></div>
+<div><label for="fExpiry">Expiry / renewal date</label><input id="fExpiry" type="date"></div>
+<div class="full"><label for="fNotes">Notes</label><textarea id="fNotes" rows="3" placeholder="Renewal reminder, payment method, seat details... (do not store passwords)"></textarea></div>
+</div>
+<div class="formBtns"><button type="button" id="cancelBtn">Cancel</button><button type="submit" class="primary" style="background:var(--btn);color:var(--btnText)">Save account</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+<script>
+var KEY='ar_razzaq_adobe_tracker_v1';
+var items=[];try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+var $=function(id){return document.getElementById(id)};
+function save(){localStorage.setItem(KEY,JSON.stringify(items))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function daysLeft(d){if(!d)return null;var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/86400000)}
+function state(it){var d=daysLeft(it.expiry);if(it.status==='expired'||(d!==null&&d<0))return['expired','Expired'];if(d!==null&&d<=7)return['soon',d===0?'Expires today':'Expires in '+d+'d'];if(it.status==='trial')return['soon','Trial'];if(it.status==='paused')return['','Paused'];return['active','Active']}
+function fmt(d){return d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'-'}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+function render(){
+ var q=$('search').value.toLowerCase(),fs=$('filterStatus').value,sort=$('sortBy').value;
+ var view=items.filter(function(it){var st=state(it)[0];var hay=(it.name+' '+it.email+' '+it.product+' '+it.plan+' '+it.notes).toLowerCase();return(!q||hay.indexOf(q)>-1)&&(!fs||st===fs||it.status===fs)});
+ view.sort(function(a,b){if(sort==='name')return a.name.localeCompare(b.name);if(sort==='new')return b.created-a.created;return(a.expiry||'9999')<(b.expiry||'9999')?-1:1});
+ $('list').innerHTML=view.map(function(it){var s=state(it),d=daysLeft(it.expiry);
+  return '<article class="card"><div class="cardTop"><div class="tile">A</div><div><h3>'+esc(it.name)+'</h3><div class="email">'+esc(it.email||'No email added')+'</div></div><span class="badge '+s[0]+'">'+s[1]+'</span></div>'
+  +'<div class="rows"><div><span>Product</span>'+esc(it.product)+'</div><div><span>Plan</span>'+esc(it.plan)+'</div><div><span>Start</span>'+fmt(it.start)+'</div><div><span>Expiry</span>'+fmt(it.expiry)+(d!==null?' ('+(d<0?Math.abs(d)+'d ago':d+'d left')+')':'')+'</div><div><span>Cost</span>&#2547;'+Number(it.cost||0).toLocaleString()+'</div><div><span>Status</span>'+esc(it.status)+'</div></div>'
+  +(it.notes?'<p class="notes">'+esc(it.notes)+'</p>':'')
+  +'<div class="actions"><button class="edit" onclick="editItem(\''+it.id+'\')">Edit</button><button onclick="dupItem(\''+it.id+'\')">Duplicate</button><button onclick="delItem(\''+it.id+'\')">Delete</button></div></article>'}).join('');
+ $('empty').hidden=view.length>0;
+ $('stTotal').textContent=items.length;
+ $('stActive').textContent=items.filter(function(i){return state(i)[0]==='active'}).length;
+ $('stSoon').textContent=items.filter(function(i){var d=daysLeft(i.expiry);return d!==null&&d>=0&&d<=7}).length;
+ $('stCost').innerHTML='&#2547;'+items.reduce(function(a,i){return a+Number(i.cost||0)},0).toLocaleString();
+}
+function openForm(it){$('form').reset();$('fId').value=it?it.id:'';$('formTitle').textContent=it?'Edit Adobe account':'Add Adobe account';if(it){$('fName').value=it.name;$('fEmail').value=it.email||'';$('fProduct').value=it.product;$('fPlan').value=it.plan;$('fStatus').value=it.status;$('fCost').value=it.cost||'';$('fStart').value=it.start||'';$('fExpiry').value=it.expiry||'';$('fNotes').value=it.notes||''}$('dlg').showModal();$('fName').focus()}
+function editItem(id){openForm(items.find(function(i){return i.id===id}))}
+function dupItem(id){var it=items.find(function(i){return i.id===id});if(!it)return;var c=JSON.parse(JSON.stringify(it));c.id=Date.now()+'';c.name+=' (copy)';c.created=Date.now();items.unshift(c);save();render();toast('Duplicated')}
+function delItem(id){if(!confirm('Delete this Adobe account?'))return;items=items.filter(function(i){return i.id!==id});save();render();toast('Deleted')}
+$('form').addEventListener('submit',function(e){e.preventDefault();var id=$('fId').value;var data={id:id||Date.now()+'',name:$('fName').value.trim(),email:$('fEmail').value.trim(),product:$('fProduct').value,plan:$('fPlan').value,status:$('fStatus').value,cost:$('fCost').value,start:$('fStart').value,expiry:$('fExpiry').value,notes:$('fNotes').value.trim(),created:id?(items.find(function(i){return i.id===id})||{}).created||Date.now():Date.now()};if(id){items=items.map(function(i){return i.id===id?data:i})}else{items.unshift(data)}save();render();$('dlg').close();toast('Adobe account saved')});
+$('addBtn').onclick=function(){openForm()};$('cancelBtn').onclick=function(){$('dlg').close()};
+['search','filterStatus','sortBy'].forEach(function(id){$(id).addEventListener('input',render)});
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('exportBtn').onclick=function(){var rows=[['Name','Email','Product','Plan','Status','Cost BDT','Start','Expiry','Notes']].concat(items.map(function(i){return[i.name,i.email,i.product,i.plan,i.status,i.cost,i.start,i.expiry,i.notes]}));download('ar-razzaq-adobe-tracker.csv',rows.map(function(r){return r.map(function(c){return'"'+String(c||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv');toast('CSV exported')};
+$('backupBtn').onclick=function(){download('ar-razzaq-adobe-tracker.json',JSON.stringify(items,null,2),'application/json');toast('Backup downloaded')};
+$('importFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var data=JSON.parse(t);if(!Array.isArray(data))throw 0;items=data;save();render();toast('Imported '+data.length+' accounts')}).catch(function(){alert('Invalid JSON backup file.')});e.target.value=''});
+function syncTheme(){var dark=document.documentElement.dataset.theme!=='light';$('themeBtn').innerHTML=dark?'&#9728;&#65039; Light':'&#127769; Dark'}
+$('themeBtn').onclick=function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('skill_itbt_theme',next)}catch(e){}syncTheme()};
+$('year').textContent=new Date().getFullYear();syncTheme();render();
+</script>
+</body>
+</html>
