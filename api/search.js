@@ -8,8 +8,8 @@ function tokens() {
 }
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-  const list = tokens();
-  if (!list.length) return res.status(503).json({ error: 'APIFY_TOKENS is not configured on the server. Add it in Vercel Project Settings > Environment Variables, then redeploy.' });
+  const body0 = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); const list = String(body0.apiTokens || '').split(',').map(s => s.trim()).filter(Boolean).concat(tokens());
+  if (!list.length) return res.status(503).json({ error: 'Add your Apify API token in the API box at the top of the tracker.' });
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const input = { maxItems: Math.min(Math.max(Number(b.maxItems) || 48, 1), 500) };
   if (Array.isArray(b.assetIds) && b.assetIds.length) input.assetIds = b.assetIds.map(Number).filter(Boolean);
