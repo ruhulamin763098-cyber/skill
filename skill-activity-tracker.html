@@ -20,7 +20,7 @@ main{max-width:1220px;margin:0 auto;padding:42px 24px 70px}
 h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-1.5px;text-align:center;margin:12px 0 10px}
 .sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 30px;line-height:1.6}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;cursor:pointer}.tab.on{background:var(--btn);color:var(--btnText)}
+main>section.panel:first-of-type{display:none}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;cursor:pointer}.tab.on{background:var(--btn);color:var(--btnText)}
 .form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px}
 label{font-size:11px;font-weight:700;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:7px}
 input,select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;outline:none}
@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:36px}
 <p class="sub">Search Adobe Stock by keyword or contributor, compare downloads and views, mine winning keywords, build a moodboard and export CSV.</p>
 <section class="panel">
 </section><section class="panel" id="apiPanel"><label for="apiTokens">Apify API Token</label><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="apiTokens" type="password" autocomplete="off" placeholder="Paste Apify API token (multiple tokens: comma separated)" style="flex:1;min-width:260px"><button class="pill primary" id="saveTokenBtn" type="button">Add API</button><button class="pill" id="testTokenBtn" type="button">Test API</button><button class="pill" id="clearTokenBtn" type="button">Remove</button></div><p class="status" id="tokenStatus" style="margin-top:10px">Token is saved only in this browser and sent securely with your search.</p></section><section class="panel"><div class="tabs"><button class="tab on" data-mode="keyword">Keyword search</button><button class="tab" data-mode="contributor">Contributor</button><button class="tab" data-mode="asset">Asset IDs</button></div>
-<div class="form">
+<div class="tabs"><button class="tab on" data-mode="keyword" type="button">Keyword search</button><button class="tab" data-mode="contributor" type="button">Contributor</button><button class="tab" data-mode="asset" type="button">Asset IDs</button></div><div class="form">
 <div><label id="qLabel">Keyword</label><input id="query" placeholder="e.g. business teamwork"></div>
 <div><label>Asset type</label><select id="asset"><option value="photo">Photo</option><option value="illustration">Illustration</option><option value="vector">Vector</option><option value="video">Video</option><option value="3d">3D</option><option value="template">Template</option></select></div>
 <div><label>Sort order</label><select id="order"><option value="downloads">Downloads</option><option value="relevance">Relevance</option><option value="newest">Newest</option></select></div>
