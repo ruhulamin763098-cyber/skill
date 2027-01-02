@@ -155,7 +155,7 @@ body{background:#000!important}#authGate{background:#000!important}.orb{opacity:
 <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"></path><path d="m3 7 9 5 9-5"></path><path d="M12 12v10"></path></svg></div>
 <h2>3D Maker</h2>
 <p>Turn shapes and text into a 3D model you can rotate, style, and export.</p>
-<div class="launch"><a href="#3d">Launch <span aria-hidden="true">&rarr;</span></a></div></article><article class="card"><div class="tile" aria-hidden="true"><span style="font-size:26px;font-weight:900">A</span></div><h2>Ar-Razzaq Adobe Tracker</h2><p>Track Adobe accounts, plans, renewals, cost and expiry dates in one place.</p><div class="launch"><a href="#adobe-tracker">Launch <span aria-hidden="true">&rarr;</span></a></div>
+<div class="launch"><a href="#3d">Launch <span aria-hidden="true">&rarr;</span></a></div></article><article class="card"><div class="tile" aria-hidden="true"><span style="font-size:24px">📈</span></div><h2>Skill Activity Tracker</h2><p>Adobe Stock keyword & contributor tracker — downloads, keywords, analytics, moodboard and CSV export.</p><div class="launch"><a href="#skill-activity-tracker">Launch <span aria-hidden="true">&rarr;</span></a></div>
 </article>
 </section>
 <div style="margin-top:28px;text-align:center"><button type="button" class="view-pricing-btn" data-target="lightPricingStandalone" style="appearance:none;border:1px solid #22d3ee;background:transparent;color:#22d3ee;font:inherit;font-size:15px;font-weight:700;padding:12px 28px;border-radius:999px;cursor:pointer">View Pricing</button><div id="lightPricingStandalone" style="display:none;margin:18px auto 0;max-width:420px;background:#141414;border:1px solid #262626;border-radius:16px;padding:22px;text-align:left"><div style="font-size:13px;color:#9ca3af">Light Effect Creator</div><div style="font-size:26px;font-weight:800;color:#22d3ee;margin:4px 0">৳450 BDT</div><a href="https://wa.me/8801601674115?text=%2ASKILL%20LIGHT%20PRO%2A%0A%0ALight%20Effect%20Creator%0AAmount%3A%20%E0%A7%B3450%0A%0APlease%20give%20me%20access%20to%20this%20tool." target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;background:#22c55e;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px">WhatsApp এ যোগাযোগ করুন</a></div></div> <footer>SKILL LIGHT PRO</footer>
@@ -168,7 +168,7 @@ body{background:#000!important}#authGate{background:#000!important}.orb{opacity:
 const tools={
   motion:{title:"Motion",src:"motion.html"},risk:{title:"Risk Checker",src:"risk-checker.html"},
   png:{title:"Light Effect Creator",src:"Skill_ITBD_PNG_Generator.html"},
-  "3d":{title:"3D Maker",src:"3d.html"},"adobe-tracker":{title:"Ar-Razzaq Adobe Tracker",src:"adobe-tracker.html"}
+  "3d":{title:"3D Maker",src:"3d.html"},"skill-activity-tracker":{title:"Skill Activity Tracker",src:"skill-activity-tracker.html"}
 };
 const home=document.getElementById("home");
 const toolView=document.getElementById("toolView");
@@ -524,8 +524,8 @@ function apply(t){document.documentElement.classList.toggle('skill-light',t==='l
 var btn=document.createElement('button');btn.id='skillThemeBtn';btn.type='button';btn.setAttribute('aria-label','Toggle dark and light theme');document.body.appendChild(btn);
 btn.addEventListener('click',function(){apply(document.documentElement.classList.contains('skill-light')?'dark':'light')});
 var saved='dark';try{saved=localStorage.getItem(KEY)||'dark'}catch(e){}apply(saved);
-document.querySelectorAll('.dp-feats').forEach(function(ul){if(ul.textContent.indexOf('Adobe Tracker')<0){var li=document.createElement('li');li.textContent='Ar-Razzaq Adobe Tracker';ul.appendChild(li)}});
-var sub=document.querySelector('.hero p');if(sub&&sub.textContent.indexOf('Adobe')<0)sub.textContent=sub.textContent.replace('3D Maker','3D Maker and Ar-Razzaq Adobe Tracker');
+document.querySelectorAll('.dp-feats').forEach(function(ul){if(ul.textContent.indexOf('Adobe Tracker')<0){var li=document.createElement('li');li.textContent='Skill Activity Tracker';ul.appendChild(li)}});
+var sub=document.querySelector('.hero p');if(sub&&sub.textContent.indexOf('Adobe')<0)sub.textContent=sub.textContent.replace('3D Maker','3D Maker and Skill Activity Tracker');
 })();
 </script>
 </body>
