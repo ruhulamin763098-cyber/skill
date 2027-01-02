@@ -22,7 +22,7 @@ function applySeparateView(){
     d.title='Motion - SKILL LIGHT PRO';
   }catch(e){}
 }
-f.addEventListener('load',applySeparateView);
+function skillThemeSync(t){t=t==='light'?'light':'dark';try{localStorage.setItem('skill_itbt_theme',t);localStorage.setItem('ms_theme',t)}catch(e){}try{document.documentElement.dataset.theme=t;document.body.style.background=t==='light'?'#f6f7fb':'#0f1226';var d=f.contentDocument;if(d){d.documentElement.dataset.theme=t;if(!d.getElementById('skill-theme-js')){var s=d.createElement('script');s.id='skill-theme-js';s.src='skill-theme.js?v=1';(d.head||d.body).appendChild(s)}}if(f.contentWindow)f.contentWindow.postMessage({type:'skill-theme',theme:t},'*')}catch(e){}} window.addEventListener('message',function(e){if(e.data&&e.data.type==='skill-theme')skillThemeSync(e.data.theme)}); window.addEventListener('storage',function(e){if(e.key==='skill_itbt_theme'||e.key==='ms_theme')skillThemeSync(e.newValue)}); f.addEventListener('load',function(){applySeparateView();try{skillThemeSync(localStorage.getItem('skill_itbt_theme')||localStorage.getItem('ms_theme')||'dark')}catch(e){}});
 applySeparateView();
 setInterval(applySeparateView,500);
 </script>
