@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
   for (let attempt = 0; attempt < list.length; attempt++) {
     const token = list[(cursor + attempt) % list.length];
     try {
-      const r = await fetch('https://api.apify.com/v2/acts/' + ACTOR + '/run-sync-get-dataset-items?token=' + encodeURIComponent(token) + '&timeout=110', {
+      const r = await fetch('https://api.apify.com/v2/acts/' + (/^[\w.-]+~[\w.-]+$/.test(b.actor||'') ? b.actor : ACTOR) + '/run-sync-get-dataset-items?token=' + encodeURIComponent(token) + '&timeout=110', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input)
       });
       if (r.ok) {
