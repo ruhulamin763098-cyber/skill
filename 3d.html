@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <script>
       try {
-        var savedTheme = localStorage.getItem('skill_itbt_3der_theme');
+        var savedTheme = localStorage.getItem('skill_itbt_theme') || localStorage.getItem('skill_itbt_3der_theme');
         if (savedTheme === 'light') {
           document.documentElement.classList.remove('dark');
         } else {
@@ -25,7 +25,7 @@
     </script>
     <script type="module" crossorigin src="/assets/index-DPXq7PwE.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DY0o23XY.css">
-  </head>
+  <script src="skill-theme.js?v=1"></script></head>
   <body class="bg-slate-100 text-slate-900 dark:bg-[#0b0d11] dark:text-slate-100 antialiased selection:bg-cyan-500/20">
     <div id="root"></div>
   </body>
